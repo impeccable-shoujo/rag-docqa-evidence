@@ -1,0 +1,27 @@
+{
+  "experiment": "rag-docqa-evidence",
+  "model": "deepseek-v4.1-flash-1214",
+  "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "max_tokens": 128,
+  "extra_body": {
+    "enable_thinking": false
+  },
+  "k": 5,
+  "max_context_chars": 6000,
+  "pricing": {
+    "currency": "CNY",
+    "unit": "per_1m_tokens",
+    "input_cache_miss": 2.0,
+    "input_cache_hit": 0.04,
+    "output": 8.0,
+    "note": "阿里云百炼 deepseek-v4.1-flash-1214 华北2（北京）官方单价：忙时（北京时间 8:00-22:00）输入未命中 2 / 缓存命中 0.04 / 输出 8 元每百万 token，闲时半价。缓存命中按 API 返回的 prompt_tokens_details.cached_tokens 折算，缺省按未命中计。"
+  },
+  "timeout_s": 60,
+  "max_retries": 3,
+  "max_workers": 4,
+  "refusal_token": "无法回答",
+  "citation_check_sample_size": 40,
+  "seed": 42
+}
