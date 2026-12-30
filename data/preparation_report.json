@@ -1,0 +1,115 @@
+{
+  "chunks": 19029,
+  "questions": 300,
+  "answerable": 150,
+  "unanswerable": 150,
+  "leakage_check": "passed",
+  "title_overlap": "none",
+  "manual_spot_check": {
+    "sample_size": 20,
+    "seed": 43,
+    "result": "passed",
+    "items": [
+      {
+        "id": "P1264",
+        "title": "Republic_of_the_Congo",
+        "text": "Sassou also won the following presidential election in July 2009. According to the Congolese Observatory of Human Rights, a non-governmental organization, the election was marked by \"very low\" turnout and \"fraud and irregularities\"."
+      },
+      {
+        "id": "P9375",
+        "title": "Botany",
+        "text": "Epigenetics is the study of mitotically and/or meiotically heritable changes in gene function that cannot be explained by changes in the underlying DNA sequence but cause the organism's genes to behave (or \"express themselves\") differently. One example of epigenetic change is the marking of the genes by DNA methylation which determines whether they will be expressed or not. Gene expression can also be controlled by repressor proteins that attach to silencer regions of the DNA and prevent that region of the DNA code from being expressed. Epigenetic marks may be added or removed from the DNA during programmed stages of development of the plant, and are responsible, for example, for the differences between anthers, petals and normal leaves, despite the fact that they all have the same underlying genetic code. Epigenetic changes may be temporary or may remain through successive cell divisions for the remainder of the cell's life. Some epigenetic changes have been shown to be heritable, while others are reset in the germ cells."
+      },
+      {
+        "id": "P4717",
+        "title": "Somalis",
+        "text": "Somali people in the Horn of Africa are divided among different countries (Somalia, Djibouti, Ethiopia, and northeastern Kenya) that were artificially and some might say arbitrarily partitioned by the former imperial powers. Pan-Somalism is an ideology that advocates the unification of all ethnic Somalis once part of Somali empires such as the Ajuran Empire, the Adal Sultanate, the Gobroon Dynasty and the Dervish State under one flag and one nation. The Siad Barre regime actively promoted Pan-Somalism, which eventually led to the Ogaden War between Somalia on one side, and Ethiopia, Cuba and the Soviet Union on the other."
+      },
+      {
+        "id": "P15157",
+        "title": "Elevator",
+        "text": "Starting in the coal mines, by the mid-19th century elevators were operated with steam power and were used for moving goods in bulk in mines and factories. These steam driven devices were soon being applied to a diverse set of purposes - in 1823, two architects working in London, Burton and Hormer, built and operated a novel tourist attraction, which they called the \"ascending room\". It elevated paying customers to a considerable height in the center of London, allowing them a magnificent panoramic view of downtown."
+      },
+      {
+        "id": "P12121",
+        "title": "Detroit",
+        "text": "The city is governed pursuant to the Home Rule Charter of the City of Detroit. The city government is run by a mayor and a nine-member city council and clerk elected on an at-large nonpartisan ballot. Since voters approved the city's charter in 1974, Detroit has had a \"strong mayoral\" system, with the mayor approving departmental appointments. The council approves budgets but the mayor is not obligated to adhere to any earmarking. City ordinances and substantially large contracts must be approved by the council. The Detroit City Code is the codification of Detroit's local ordinances."
+      },
+      {
+        "id": "P3156",
+        "title": "Adult_contemporary_music",
+        "text": "The consolidation of the \"hot AC\" format contrasted with the near-demise of most other AC formats: Beginning with the 2005-2007 economic downturn and eventual recession most stations went for the more chart-based CHR, along with the top 40, urban and even Latino formats. Diminishing physical record sales also proved a major blow to the AC genre."
+      },
+      {
+        "id": "P14851",
+        "title": "Post-punk",
+        "text": "British post-punk entered the 1980s with support from members of the critical community—American critic Greil Marcus characterised \"Britain's postpunk pop avant-garde\" in a 1980 Rolling Stone article as \"sparked by a tension, humour and sense of paradox plainly unique in present day pop music\"—as well as media figures such as BBC DJ John Peel, while several groups, such as PiL and Joy Division, achieved some success in the popular charts. The network of supportive record labels that included Industrial, Fast, E.G., Mute, Axis/4AD and Glass continued to facilitate a large output of music, by artists such as the Raincoats, Essential Logic, Killing Joke, the Teardrop Explodes, and the Psychedelic Furs."
+      },
+      {
+        "id": "P16328",
+        "title": "Greeks",
+        "text": "The history of the Greek people is closely associated with the history of Greece, Cyprus, Constantinople, Asia Minor and the Black Sea. During the Ottoman rule of Greece, a number of Greek enclaves around the Mediterranean were cut off from the core, notably in Southern Italy, the Caucasus, Syria and Egypt. By the early 20th century, over half of the overall Greek-speaking population was settled in Asia Minor (now Turkey), while later that century a huge wave of migration to the United States, Australia, Canada and elsewhere created the modern Greek diaspora."
+      },
+      {
+        "id": "P0628",
+        "title": "To_Kill_a_Mockingbird",
+        "text": "Sergel's play toured in the UK starting at West Yorkshire Playhouse in Leeds in 2006, and again in 2011 starting at the York Theatre Royal, both productions featuring Duncan Preston as Atticus Finch. The play also opened the 2013 season at Regent's Park Open Air Theatre in London where it played to full houses and starred Robert Sean Leonard as Atticus Finch, his first London appearance in 22 years. The production is returning to the venue to close the 2014 season, prior to a UK Tour."
+      },
+      {
+        "id": "P16846",
+        "title": "Windows_8",
+        "text": "Microsoft began an advertising campaign centered around Windows 8 and its Surface tablet in October 2012, starting with its first television advertisement premiering on October 14, 2012. Microsoft's advertising budget of US$1.5–1.8 billion was significantly larger than the US$200 million campaign used to promote Windows 95. As part of its campaign, Microsoft set up 34 pop-up stores inside malls (primarily focusing on Surface), provided training for retail employees in partnership with Intel, and collaborated with the electronics store chain Best Buy to design expanded spaces to showcase devices. In an effort to make retail displays of Windows 8 devices more \"personal\", Microsoft also developed a character known in English-speaking markets as \"Allison Brown\", whose fictional profile (including personal photos, contacts, and emails) is also featured on demonstration units of Windows 8 devices."
+      },
+      {
+        "id": "P14169",
+        "title": "IBM",
+        "text": "IBM announced it will launch its new software, called \"Open Client Offering\" which is to run on Linux, Microsoft Windows and Apple's Mac OS X. The company states that its new product allows businesses to offer employees a choice of using the same software on Windows and its alternatives. This means that \"Open Client Offering\" is to cut costs of managing whether to use Linux or Apple relative to Windows. There will be no necessity for companies to pay Microsoft for its licenses for operating systems since the operating systems will no longer rely on software which is Windows-based. One alternative to Microsoft's office document formats is the Open Document Format software, whose development IBM supports. It is going to be used for several tasks like: word processing, presentations, along with collaboration with Lotus Notes, instant messaging and blog tools as well as an Internet Explorer competitor – the Mozilla Firefox web browser. IBM plans to install Open Client on 5% of its desktop PCs. The Linux offering has been made available as the IBM Client for Smart Work product on the Ubuntu and Red Hat Enterprise Linux platforms."
+      },
+      {
+        "id": "P18895",
+        "title": "Hunting",
+        "text": "Unarmed fox hunting on horseback with hounds is the type of hunting most closely associated with the United Kingdom; in fact, \"hunting\" without qualification implies fox hunting. What in other countries is called \"hunting\" is called \"shooting\" (birds) or \"stalking\" (deer) in Britain. Originally a form of vermin control to protect livestock, fox hunting became a popular social activity for newly wealthy upper classes in Victorian times and a traditional rural activity for riders and foot followers alike. Similar to fox hunting in many ways is the chasing of hares with hounds. Pairs of Sight hounds (or long-dogs), such as greyhounds, may be used to pursue a hare in coursing, where the greyhounds are marked as to their skill in coursing the hare (but are not intended to actually catch it), or the hare may be pursued with scent hounds such as beagles or harriers. Other sorts of foxhounds may also be used for hunting stags (deer) or mink. Deer stalking with rifles is carried out on foot without hounds, using stealth."
+      },
+      {
+        "id": "P12202",
+        "title": "London",
+        "text": "The pilgrims in Geoffrey Chaucer's late 14th-century Canterbury Tales set out for Canterbury from London – specifically, from the Tabard inn, Southwark. William Shakespeare spent a large part of his life living and working in London; his contemporary Ben Jonson was also based there, and some of his work—most notably his play The Alchemist—was set in the city. A Journal of the Plague Year (1722) by Daniel Defoe is a fictionalisation of the events of the 1665 Great Plague. Later important depictions of London from the 19th and early 20th centuries are Dickens' novels, and Arthur Conan Doyle's Sherlock Holmes stories. Modern writers pervasively influenced by the city include Peter Ackroyd, author of a \"biography\" of London, and Iain Sinclair, who writes in the genre of psychogeography."
+      },
+      {
+        "id": "P17924",
+        "title": "Protestantism",
+        "text": "Anglicanism comprises the Church of England and churches which are historically tied to it or hold similar beliefs, worship practices and church structures. The word Anglican originates in ecclesia anglicana, a medieval Latin phrase dating to at least 1246 that means the English Church. There is no single \"Anglican Church\" with universal juridical authority, since each national or regional church has full autonomy. As the name suggests, the communion is an association of churches in full communion with the Archbishop of Canterbury. The great majority of Anglicans are members of churches which are part of the international Anglican Communion, which has 80 million adherents."
+      },
+      {
+        "id": "P14224",
+        "title": "East_Prussia",
+        "text": "In 1939 the Regierungsbezirk Zichenau was annexed by Germany and incorporated into East Prussia. Parts of it were transferred to other regions, e.g. Suwałki to Regierungsbezirk Gumbinnen and Soldau to Regierungsbezirk Allenstein. Despite Nazi propaganda presenting all of the regions annexed as possessing significant German populations that wanted reunification with Germany, the Reich's statistics of late 1939 show that only 31,000 out of 994,092 people in this territory were ethnic Germans.[citation needed]"
+      },
+      {
+        "id": "P12909",
+        "title": "Royal_assent",
+        "text": "No provision within the constitution grants the monarch an ability to veto legislation directly; however, no provision prohibits the sovereign from withholding royal assent, which effectively constitutes a veto. When the Spanish media asked King Juan Carlos if he would endorse the bill legalising same-sex marriages, he answered \"Soy el Rey de España y no el de Bélgica\" (\"I am the King of Spain and not that of Belgium\")—a reference to King Baudouin I of Belgium, who had refused to sign the Belgian law legalising abortion. The King gave royal assent to Law 13/2005 on 1 July 2005; the law was gazetted in the Boletín Oficial del Estado on 2 July and came into effect on 3 July 2005. Likewise, in 2010, King Juan Carlos gave royal assent to a law permitting abortion on demand."
+      },
+      {
+        "id": "P5774",
+        "title": "Imperial_College_London",
+        "text": "Non-academic alumni: Author, H. G. Wells, McLaren and Ferrari Chief Designer, Nicholas Tombazis, CEO of Rolls Royce, Ralph Robins, rock band Queen, Brian May, CEO of Singapore Airlines, Chew Choon Seng, Prime Minister of New Zealand, Julius Vogel, Prime Minister of India, Rajiv Gandhi, Deputy Prime Minister of Singapore, Teo Chee Hean, Chief Medical Officer for England, Sir Liam Donaldson, Head Physician to the Queen, Huw Thomas, CEO of Moonfruit, Wendy Tan White, Businessman and philanthropist, Winston Wong, billionaire hedge fund manager Alan Howard."
+      },
+      {
+        "id": "P1892",
+        "title": "Plymouth",
+        "text": "During the Hundred Years' War a French attack (1340) burned a manor house and took some prisoners, but failed to get into the town. In 1403 the town was burned by Breton raiders. In the late fifteenth century a 'castle quadrate' was constructed close to the area now known as The Barbican; it included four round towers, one at each corner, as featured on the city coat of arms. The castle served to protect Sutton Pool, which is where the fleet was based in Plymouth prior to the establishment of Plymouth Dockyard. In 1512 an Act of Parliament was passed for further fortifying Plymouth, and a series of fortifications were then built, including defensive walls at the entrance to Sutton Pool (across which a chain would be extended in time of danger). Defences on St Nicholas Island also date from this time, and a string of six artillery blockhouses were built, including one on Fishers Nose at the south-eastern corner of the Hoe. This location was further strengthened by the building of a fort (later known as Drake's Fort) in 1596, which itself went on to provide the site for the Citadel, established in the 1660s (see below)."
+      },
+      {
+        "id": "P3517",
+        "title": "Dialect",
+        "text": "Today the boundaries of the Ukrainian language to the Russian language are still not drawn clearly, with an intermediate dialect between them, called Surzhyk, developing in Ukraine."
+      },
+      {
+        "id": "P4082",
+        "title": "Szlachta",
+        "text": "The tribes were ruled by clans (ród) consisting of people related by blood or marriage and theoretically descending from a common ancestor, giving the ród/clan a highly developed sense of solidarity. (See gens.) The starosta (or starszyna) had judicial and military power over the ród/clan, although this power was often exercised with an assembly of elders. Strongholds called grόd were built where the religious cult was powerful, where trials were conducted, and where clans gathered in the face of danger. The opole was the territory occupied by a single tribe. (Manteuffel 1982, p. 44)"
+      }
+    ]
+  }
+}

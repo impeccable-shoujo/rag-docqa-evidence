@@ -3,10 +3,12 @@
 本分支负责流程表的阶段 1～3 与检索侧 Recall@K，与成员 B 通过 `schema.py` 对接。
 
 ① 下载 SQuAD 2.0 的 `train-v2.0.json`，放到 `data/raw/train-v2.0.json`（该目录已忽略，不提交大文件）。
-② 运行 `python -m src.retrieval.prepare --per-class 150`，生成 `corpus.jsonl`、`questions.json`、`gold_map.json` 与防泄漏自检报告。
-③ 在 `src/retrieval/bm25.py` 基础上实现 `results/retrieval_recall.md`，计算 BM25 的 Recall@K 并列出漏召回案例。
-④ 有余力再实现 `src/retrieval/vector.py`，保持 `retrieve(query, k)` 接口与 BM25 一致，向量只编码一次并缓存。
+② 运行 `python -m src.retrieval.prepare --per-class 150`，生成 `corpus.jsonl`、`questions.json`、`gold_map.json` 与含防泄漏自检、20 条抽查记录的 `preparation_report.json`。
+③ 运行 `python -m src.retrieval.evaluate_recall`，计算 BM25 的 Recall@K 并输出漏召回案例到 `results/cache/recall_details.json`。
+④ 进阶向量检索：`python -m src.retrieval.evaluate_recall --vector`，使用 `all-MiniLM-L6-v2` 编码语料并缓存到 `results/cache/vec_index.npy`，`VectorRetriever` 的 `retrieve(query, k)` 与 `BM25Retriever` 接口一致。
 
 ```bash
-python -m src.retrieval.prepare --per-class 150
+python -m src.retrieval.prepare --per-class 150 --seed 42
+python -m src.retrieval.evaluate_recall
+python -m src.retrieval.evaluate_recall --vector
 ```

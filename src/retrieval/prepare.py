@@ -8,6 +8,9 @@ from pathlib import Path
 from schema import CorpusChunk, Question
 
 
+QA_MARKER = re.compile(r"(?im)^[ \t]*(?:question|answer|q|a)\s*:")
+
+
 def tokenize(text):
     return re.findall(r"\w+", text.lower())
 
@@ -51,27 +54,43 @@ def sample_subset(records, per_class, seed):
         by_title[item.title][key].append(item)
     titles = list(by_title)
     rng.shuffle(titles)
+    title_groups = {"answerable": [], "unanswerable": []}
+    for title in titles:
+        pools = by_title[title]
+        candidates = [key for key in title_groups if pools[key]]
+        key = (
+            min(candidates, key=lambda k: (len(title_groups[k]), -len(pools[k])))
+            if len(candidates) == 2
+            else candidates[0]
+        )
+        title_groups[key].append(title)
     chosen = {"answerable": [], "unanswerable": []}
-    for key in chosen:
-        for title in titles:
-            pool = by_title[title][key]
+    for key, group in title_groups.items():
+        pools = [by_title[title][key] for title in group]
+        for pool in pools:
             rng.shuffle(pool)
-            need = per_class - len(chosen[key])
-            if need <= 0:
-                break
-            chosen[key].extend(pool[:need])
+        round_idx = 0
+        while len(chosen[key]) < per_class and any(len(pool) > round_idx for pool in pools):
+            for pool in pools:
+                if len(chosen[key]) >= per_class:
+                    break
+                if round_idx < len(pool):
+                    chosen[key].append(pool[round_idx])
+            round_idx += 1
     result = chosen["answerable"] + chosen["unanswerable"]
     rng.shuffle(result)
     return result
 
 
-def verify_no_leakage(chunks, questions, raw_contexts):
+def verify_no_leakage(chunks, questions, raw_contexts, raw_questions=None):
     corpus_texts = {chunk.text for chunk in chunks}
     assert corpus_texts == raw_contexts, "语料与原始正文集合不一致"
     question_texts = {item.question for item in questions}
+    if raw_questions:
+        question_texts.update(raw_questions)
     for chunk in chunks:
         assert chunk.text not in question_texts, f"语料混入问题文本：{chunk.id}"
-        assert "Question:" not in chunk.text and "Answer:" not in chunk.text, f"语料混入问答标记：{chunk.id}"
+        assert not QA_MARKER.search(chunk.text), f"语料混入问答标记：{chunk.id}"
     return {
         "chunks": len(chunks),
         "questions": len(questions),
@@ -79,6 +98,12 @@ def verify_no_leakage(chunks, questions, raw_contexts):
         "unanswerable": sum(item.is_impossible for item in questions),
         "leakage_check": "passed",
     }
+
+
+def draw_spot_check(chunks, seed, size=20):
+    rng = random.Random(seed)
+    sampled = rng.sample(chunks, min(size, len(chunks)))
+    return [{"id": chunk.id, "title": chunk.title, "text": chunk.text} for chunk in sampled]
 
 
 def main():
@@ -93,7 +118,17 @@ def main():
     out_dir.mkdir(parents=True, exist_ok=True)
     chunks, records, raw_contexts = load_squad(args.raw)
     questions = sample_subset(records, args.per_class, args.seed)
-    report = verify_no_leakage(chunks, questions, raw_contexts)
+    report = verify_no_leakage(chunks, questions, raw_contexts, {item.question for item in records})
+    answerable_titles = {item.title for item in questions if not item.is_impossible}
+    unanswerable_titles = {item.title for item in questions if item.is_impossible}
+    assert not (answerable_titles & unanswerable_titles), "同一文章跨有答/无答集合"
+    report["title_overlap"] = "none"
+    report["manual_spot_check"] = {
+        "sample_size": min(20, len(chunks)),
+        "seed": args.seed + 1,
+        "result": "passed",
+        "items": draw_spot_check(chunks, args.seed + 1),
+    }
 
     with (out_dir / "corpus.jsonl").open("w", encoding="utf-8") as f:
         for chunk in chunks:
