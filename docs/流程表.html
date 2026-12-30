@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>基于检索增强生成的文档问答与证据引用系统研究 · 流程表</title>
+<style>
+:root{
+  --bg:#f7f8fa; --card:#ffffff; --ink:#1c2331; --sub:#5a6478; --line:#dfe3ea;
+  --accent:#2563eb; --accent-bg:#eaf1ff; --warn:#b45309; --warn-bg:#fff5e6;
+  --ok:#0f766e; --ok-bg:#e6f6f4; --th:#eef2f8;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#141821; --card:#1c222e; --ink:#e8ecf4; --sub:#a3aec2; --line:#30394a;
+    --accent:#7aa7ff; --accent-bg:#1d2b49; --warn:#f3b35c; --warn-bg:#3a2b15;
+    --ok:#5fd3c4; --ok-bg:#143532; --th:#242c3b;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;padding:36px 24px 64px;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+  font-size:14px;line-height:1.7}
+.wrap{max-width:1080px;margin:0 auto}
+h1{font-size:22px;line-height:1.4;margin:0 0 6px;font-weight:600}
+h2{font-size:16px;margin:34px 0 12px;padding-left:10px;border-left:3px solid var(--accent);font-weight:600}
+.meta{color:var(--sub);font-size:13px;margin-bottom:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:16px}
+.goal{display:flex;gap:14px;align-items:flex-start}
+.goal .tag{flex:none;background:var(--accent-bg);color:var(--accent);border-radius:6px;padding:2px 9px;font-size:12px;font-weight:600}
+.banner{background:var(--warn-bg);border:1px solid var(--warn);color:var(--warn);border-radius:10px;
+  padding:12px 16px;margin-bottom:16px;font-size:13px}
+.banner b{font-weight:600}
+.circled{padding-left:0;list-style:none;margin:8px 0 0}
+.circled li{margin:5px 0}
+.circled li span.n{display:inline-block;width:24px;color:var(--accent);font-weight:600}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:6px 0 10px}
+.step{flex:1 1 150px;background:var(--accent-bg);border:1px solid var(--accent);border-radius:9px;
+  padding:10px 12px;min-width:140px}
+.step .k{font-size:11px;color:var(--accent);font-weight:600;letter-spacing:.04em}
+.step .v{font-size:13px;font-weight:600;margin-top:2px}
+.step .d{font-size:12px;color:var(--sub);margin-top:2px}
+.branch{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.branch .b{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:10px 12px}
+.branch .b .h{font-weight:600;font-size:13px}
+.branch .b .p{color:var(--sub);font-size:12px;margin-top:3px}
+.tablewrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:880px;font-size:13px}
+th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:var(--th);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+td .ph{display:inline-block;background:var(--accent-bg);color:var(--accent);border-radius:5px;
+  padding:0 6px;font-size:12px;font-weight:600;margin-right:5px}
+td code{background:var(--th);border-radius:4px;padding:1px 5px;font-size:12px;
+  font-family:ui-monospace,Consolas,monospace}
+.note{background:var(--ok-bg);color:var(--ok);border-radius:7px;padding:9px 12px;font-size:12px;margin-top:12px}
+.small{font-size:12px;color:var(--sub)}
+@media print{
+  body{background:#fff;padding:0}
+  .card,.tablewrap{break-inside:avoid}
+  h2{break-after:avoid}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>基于检索增强生成的文档问答与证据引用系统研究</h1>
+  <div class="meta">人工智能实战1 · 出题教师：彭滔 · 流程表（按选题表要求拆解）</div>
+
+  <div class="card goal">
+    <span class="tag">课题目标</span>
+    <div>从文档库中检索证据并回答问题，重点检验两件事：① 检索能否提高答案正确率；② 资料不足时系统能否明确拒答。全程<b>不训练生成模型</b>，只比较调用方式与检索方式。</div>
+  </div>
+
+  <div class="banner"><b>防泄漏红线：</b>用于检索的语料只收录文档正文，严禁混入标准答案或问答对；否则检索指标会虚高，实验直接失效。</div>
+
+  <h2>一、整体流程</h2>
+  <div class="card">
+    <div class="flow">
+      <div class="step"><div class="k">阶段 0</div><div class="v">锁定变量</div><div class="d">模型 / K / 上下文 / Prompt</div></div>
+      <div class="step"><div class="k">阶段 1</div><div class="v">构建评测集</div><div class="d">SQuAD 2.0 有答+无答</div></div>
+      <div class="step"><div class="k">阶段 2</div><div class="v">纯正文语料</div><div class="d">切块并编号 P001…</div></div>
+      <div class="step"><div class="k">阶段 3</div><div class="v">建两种索引</div><div class="d">BM25 + 向量</div></div>
+      <div class="step"><div class="k">阶段 4</div><div class="v">三方案推理</div><div class="d">记录结果/引用/耗时</div></div>
+      <div class="step"><div class="k">阶段 5-6</div><div class="v">评测与报告</div><div class="d">指标+引用核查+分析</div></div>
+    </div>
+    <div class="branch">
+      <div class="b"><div class="h">方案 A · 直接调用 API</div><div class="p">问题 → LLM → 答案（无检索、无引用）</div></div>
+      <div class="b"><div class="h">方案 B · BM25 + API</div><div class="p">问题 → BM25 Top-K → 带编号片段 + 问题 → LLM → 答案 + 来源编号</div></div>
+      <div class="b"><div class="h">方案 C · 向量检索 + API</div><div class="p">问题 → 向量 Top-K → 带编号片段 + 问题 → LLM → 答案 + 来源编号</div></div>
+    </div>
+    <div class="note">可比较性要求：三个方案使用同一个生成模型、同一组问题、同一检索条数 K 与上下文长度上限，唯一差别是「是否检索 / 用哪种检索」。</div>
+  </div>
+
+  <h2>二、分阶段流程表</h2>
+  <div class="tablewrap">
+  <table>
+    <thead>
+      <tr><th style="width:74px">阶段</th><th style="width:120px">任务</th><th style="width:150px">输入</th><th>具体动作</th><th style="width:180px">产出</th><th style="width:190px">验收要点 / 风险</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="ph">0</span></td>
+        <td>锁定实验变量</td>
+        <td>选题要求、可用 LLM API</td>
+        <td>选定唯一生成模型与固定参数（temperature、max_tokens）；确定 K（建议 3 或 5）、上下文长度上限；写死统一 Prompt 模板，明确要求「资料不足时回答无法回答，并附来源片段编号」；测通 API 并查清单价。</td>
+        <td><code>config.json</code>、Prompt 模板、参数对照表</td>
+        <td>三方案除检索方式外所有参数一致；API 有额度与限流预案</td>
+      </tr>
+      <tr>
+        <td><span class="ph">1</span></td>
+        <td>构建评测集</td>
+        <td>SQuAD 2.0 train / dev</td>
+        <td>抽取小规模子集（建议 200～400 题，有答案与无答案按约 1:1 或 2:1 保留）；记录每题的 <code>question</code>、<code>answer</code>、<code>is_impossible</code>、<code>title</code>、<code>gold_paragraph_id</code>；按文章分组划分，避免同源文章跨集。</td>
+        <td><code>questions.json</code>、子集规模与分布说明</td>
+        <td>两类样本都足够多；评测集一旦定稿不再改动，防止边调边测</td>
+      </tr>
+      <tr>
+        <td><span class="ph">2</span></td>
+        <td>纯正文语料与编号</td>
+        <td>SQuAD 2.0 文章段落</td>
+        <td>只取文档正文段落，去重、清洗空白，必要时按 100～200 词切块；为每块分配稳定编号 <code>P001</code>…；<b>剔除全部问题、参考答案与问答对</b>。为每题标注其 gold 证据段编号，供 Recall@K 使用。</td>
+        <td><code>corpus.jsonl</code>（id / title / text）、<code>gold_map.json</code></td>
+        <td>随机抽查 20 条语料确认无答案混入；有答案题的 gold 段确实在语料中</td>
+      </tr>
+      <tr>
+        <td><span class="ph">3</span></td>
+        <td>构建两种检索索引</td>
+        <td><code>corpus.jsonl</code></td>
+        <td>① BM25：分词后建倒排索引，可用 <code>rank_bm25</code> 或自实现；② 向量：用冻结句向量模型（如 all-MiniLM-L6-v2）离线编码全部片段，保存向量矩阵，查询时计算余弦相似度取 Top-K。</td>
+        <td><code>bm25_index.pkl</code>、<code>vec_index.npy</code>、编码缓存</td>
+        <td>样例问题能召回正确段落编号；向量只编码一次并缓存，评测不重复计算</td>
+      </tr>
+      <tr>
+        <td><span class="ph">4</span></td>
+        <td>三方案批量推理</td>
+        <td>评测集 + 两种索引</td>
+        <td>依次跑 A / B / C；B、C 把 Top-K 片段按 <code>[P001] 正文…</code> 格式拼进上下文，要求模型输出答案与引用编号；逐条记录答案、引用列表、响应耗时、token 数与成本。无答案题统一按「正确拒答」规则判定。</td>
+        <td><code>results.jsonl</code>（question_id / scheme / answer / cited_ids / latency / cost）</td>
+        <td>失败请求要重试并留痕；三个方案题目集合与条数完全相同</td>
+      </tr>
+      <tr>
+        <td><span class="ph">5</span></td>
+        <td>指标计算与引用核查</td>
+        <td><code>results.jsonl</code>、<code>gold_map.json</code></td>
+        <td>分别计算证据召回率 Recall@K、答案正确率、无答案题正确拒答率；抽样 30～50 条人工核查引用是否真正支持答案；统计平均响应时间与 API 总成本；归纳典型错误案例。</td>
+        <td>指标汇总表、对比柱状图、引用核查表、错例清单</td>
+        <td>Recall@K 仅对 B/C；引用忠实度仅对 B/C；拒答率三方案都要算</td>
+      </tr>
+      <tr>
+        <td><span class="ph">6</span></td>
+        <td>对照分析与交付</td>
+        <td>全部指标与错例</td>
+        <td>回答三个结论：检索是否提升正确率、哪种检索更好、资料不足时能否可靠拒答；分析检索漏召回、上下文噪声、硬编答案、引用错指等原因；准备一个可现场输入的演示入口（显示召回片段编号 + 答案 + 引用高亮）。</td>
+        <td>实验报告、结论图表、演示页面</td>
+        <td>结论必须由数据支撑；如实说明子集规模与评测口径的局限</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>三、三方案统一对照表</h2>
+  <div class="tablewrap">
+  <table>
+    <thead>
+      <tr><th>控制项</th><th>方案 A · 直接 API</th><th>方案 B · BM25 + API</th><th>方案 C · 向量检索 + API</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>输入上下文</td><td>仅问题</td><td>问题 + BM25 Top-K 正文片段</td><td>问题 + 向量 Top-K 正文片段</td></tr>
+      <tr><td>生成模型与参数</td><td>固定，与 B/C 完全相同</td><td>固定，与 A/C 完全相同</td><td>固定，与 A/B 完全相同</td></tr>
+      <tr><td>检索条数 K / 上下文上限</td><td>不适用</td><td>与 C 相同</td><td>与 B 相同</td></tr>
+      <tr><td>来源片段编号</td><td>无</td><td>必须输出</td><td>必须输出</td></tr>
+      <tr><td>证据召回率 Recall@K</td><td>不适用</td><td>计算</td><td>计算</td></tr>
+      <tr><td>答案正确率 / 拒答率 / 耗时 / 成本</td><td>计算</td><td>计算</td><td>计算</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>四、评测指标与记录口径</h2>
+  <div class="tablewrap">
+  <table>
+    <thead>
+      <tr><th style="width:150px">指标</th><th style="width:190px">适用对象</th><th>计算口径</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>证据召回率 Recall@K</td><td>方案 B、C</td><td>Top-K 检索片段中包含 gold 证据段的问题占比，按片段编号精确匹配</td></tr>
+      <tr><td>答案正确率</td><td>三方案（有答案题）</td><td>预测答案与参考答案的 EM / F1，或事先写定的评分规则；口径须在报告中写明并三方案统一</td></tr>
+      <tr><td>正确拒答率</td><td>三方案（无答案题）</td><td>模型明确输出「无法回答 / 资料不足」且未编造答案的占比；建议正则匹配 + 人工复核</td></tr>
+      <tr><td>引用忠实度</td><td>方案 B、C</td><td>抽样人工检查所引片段编号是否真的支撑答案，报告支持率与典型错引</td></tr>
+      <tr><td>响应时间与成本</td><td>三方案</td><td>逐条记录延迟（ms）、输入/输出 token、换算费用；报告均值与成本差异</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>五、建议的最小落地顺序</h2>
+  <div class="card">
+    <ol class="circled">
+      <li><span class="n">①</span>先做阶段 1～2：抽出 100 题（有答 50 + 无答 50）和对应纯正文语料，跑一个脚本验证语料里确实没有答案泄漏。</li>
+      <li><span class="n">②</span>再只写 BM25 检索，先算 Recall@K；这一步不需要 API，几分钟就能看到检索是否找得对，先拿到反馈。</li>
+      <li><span class="n">③</span>用同一套 Prompt 跑通方案 A 与方案 B，对比正确率和拒答率，确认「检索确实有用」。</li>
+      <li><span class="n">④</span>加入向量检索完成方案 C，补齐召回率、引用忠实度、耗时与成本三项统计，整理图表与错例。</li>
+      <li><span class="n">⑤</span>最后做一个简单输入页面或命令行演示：输入问题 → 打印带编号的召回片段 → 输出答案与引用，答辩时现场跑一遍。</li>
+    </ol>
+    <div class="note">最容易翻车的两处：语料混入答案（数据泄漏），以及 B/C 的上下文长度或 Prompt 与 A 不一致（对比不公平）。这两点做好，报告逻辑就站得住。</div>
+  </div>
+</div>
+</body>
+</html>
