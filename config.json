@@ -8,8 +8,10 @@
   "extra_body": {
     "enable_thinking": false
   },
-  "k": 5,
-  "max_context_chars": 6000,
+  "k": 8,
+  "max_context_chars": 9000,
+  "max_chunk_chars": 800,
+  "context_packing": "truncate",
   "pricing": {
     "currency": "CNY",
     "unit": "per_1m_tokens",
@@ -22,6 +24,6 @@
   "max_retries": 3,
   "max_workers": 4,
   "refusal_token": "无法回答",
-  "citation_check_sample_size": 40,
+  "citation_check_sample_size": 88,
   "seed": 42
 }

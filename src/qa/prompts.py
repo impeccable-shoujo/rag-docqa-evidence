@@ -37,31 +37,75 @@ _EN_REFUSALS = {
 }
 
 
-def format_context(hits, max_chars):
-    """把检索结果拼成带编号的片段块，并按字符预算整段丢弃放不下的低排名片段。"""
+DEFAULT_MAX_CHUNK_CHARS = 800
+
+
+def format_context(hits, max_chars, max_chunk_chars=DEFAULT_MAX_CHUNK_CHARS, guarantee_k=True):
+    """返回 (context, kept_ids, dropped_ids, truncated_ids, char_usage)。
+
+    guarantee_k=True 时先按 max_chunk_chars 截断每段，并为剩余段预留预算，保证 K 段全部保留；
+    guarantee_k=False 沿用旧档位「按排名整段丢弃」逻辑，供 K=5/6000 回归复现。
+    """
+    max_chars = int(max_chars)
+    max_chunk_chars = int(max_chunk_chars)
     if not hits:
-        return EMPTY_CONTEXT, [], []
-    lines, kept, used = [], [], 0
-    for hit in hits:
-        line = f"[{hit.chunk_id}] {hit.text.strip()}"
-        if lines and used + len(line) + 1 > max_chars:
-            break
-        if not lines and len(line) > max_chars:
-            line = line[:max_chars]
-        lines.append(line)
-        kept.append(hit.chunk_id)
-        used += len(line) + 1
-    dropped = [h.chunk_id for h in hits if h.chunk_id not in kept]
-    return "\n".join(lines), kept, dropped
+        return EMPTY_CONTEXT, [], [], [], {
+            "used_chars": 0, "budget_chars": max_chars, "truncated_chars": 0
+        }
+    full_lines = [f"[{hit.chunk_id}] {hit.text.strip()}" for hit in hits]
+    ids = [hit.chunk_id for hit in hits]
+    if not guarantee_k:
+        lines, kept, used = [], [], 0
+        for line, cid in zip(full_lines, ids):
+            if lines and used + len(line) + 1 > max_chars:
+                break
+            if not lines and len(line) > max_chars:
+                line = line[:max_chars]
+            lines.append(line)
+            kept.append(cid)
+            used += len(line) + 1
+        dropped = [cid for cid in ids if cid not in kept]
+        return "\n".join(lines), kept, dropped, [], {
+            "used_chars": used, "budget_chars": max_chars, "truncated_chars": 0
+        }
+    capped = [line[:max_chunk_chars] for line in full_lines]
+    lines, truncated, truncated_chars = [], [], 0
+    used = 0
+    for i, (line, cap) in enumerate(zip(full_lines, capped)):
+        remaining = len(full_lines) - i - 1
+        floor = min(min(len(c) for c in capped[i + 1:]), max_chunk_chars) if remaining else 0
+        room = max_chars - used - remaining * floor - remaining
+        alloc = min(len(cap), max(0, room))
+        piece = cap[:alloc]
+        lines.append(piece)
+        if len(piece) < len(line):
+            truncated.append(ids[i])
+            truncated_chars += len(line) - len(piece)
+        used += len(piece) + (1 if remaining else 0)
+    return "\n".join(lines), ids, [], truncated, {
+        "used_chars": used, "budget_chars": max_chars, "truncated_chars": truncated_chars
+    }
 
 
-def build_messages(question, hits=(), max_chars=4500):
-    """返回 (messages, kept_ids, dropped_ids)。hits 为空即 A_direct 的输入条件。"""
-    context, kept, dropped = format_context(hits, max_chars)
+def build_messages_with_stats(
+    question, hits=(), max_chars=4500, max_chunk_chars=DEFAULT_MAX_CHUNK_CHARS, guarantee_k=True
+):
+    """返回 (messages, kept_ids, dropped_ids, truncated_ids, char_usage)。"""
+    context, kept, dropped, truncated, usage = format_context(
+        hits, max_chars, max_chunk_chars, guarantee_k
+    )
     messages = [
         {"role": "system", "content": SYSTEM_PROMPT},
         {"role": "user", "content": USER_TEMPLATE.format(context=context, question=question)},
     ]
+    return messages, kept, dropped, truncated, usage
+
+
+def build_messages(question, hits=(), max_chars=4500, max_chunk_chars=DEFAULT_MAX_CHUNK_CHARS, guarantee_k=True):
+    """返回 (messages, kept_ids, dropped_ids)。hits 为空即 A_direct 的输入条件。"""
+    messages, kept, dropped, _, _ = build_messages_with_stats(
+        question, hits, max_chars, max_chunk_chars, guarantee_k
+    )
     return messages, kept, dropped
 
 

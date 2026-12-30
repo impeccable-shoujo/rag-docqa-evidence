@@ -14,7 +14,7 @@ from pathlib import Path
 
 from schema import SCHEMES, QAResult, Question
 from src.qa.llm_client import LLMClient, load_env
-from src.qa.prompts import build_messages, parse_answer
+from src.qa.prompts import DEFAULT_MAX_CHUNK_CHARS, build_messages_with_stats, parse_answer
 
 
 def load_questions(path, limit=None):
@@ -39,7 +39,7 @@ def build_retrievers(config, corpus_path, needed=None):
             from src.retrieval.vector import VectorRetriever
 
             retrievers["C_vector"] = VectorRetriever(chunks)
-        except Exception as exc:  # 成员 A 尚未交付向量检索时优雅降级
+        except Exception as exc:
             print(
                 f"[warn] 向量检索不可用，跳过 C_vector：{type(exc).__name__}: {exc}",
                 file=sys.stderr,
@@ -61,8 +61,13 @@ def retrieve_hits(scheme, question, retrievers, k):
 def run_one(question, scheme, config, client, retrievers):
     k = int(config["k"])
     hits = retrieve_hits(scheme, question, retrievers, k)
-    messages, kept_ids, dropped_ids = build_messages(
-        question.question, hits, int(config["max_context_chars"])
+    packing = config.get("context_packing", "truncate")
+    messages, kept_ids, dropped_ids, truncated_ids, char_usage = build_messages_with_stats(
+        question.question,
+        hits,
+        int(config["max_context_chars"]),
+        int(config.get("max_chunk_chars", DEFAULT_MAX_CHUNK_CHARS)),
+        guarantee_k=packing != "legacy",
     )
     out = client.chat(messages)
     answer, cited_ids, is_refusal = parse_answer(out["content"])
@@ -86,6 +91,11 @@ def run_one(question, scheme, config, client, retrievers):
         "retrieved_scores": [round(float(h.score), 4) for h in hits],
         "context_ids": kept_ids,
         "dropped_ids": dropped_ids,
+        "truncated_ids": truncated_ids,
+        "context_chars": char_usage["used_chars"],
+        "context_budget_chars": char_usage["budget_chars"],
+        "truncated_chars": char_usage["truncated_chars"],
+        "context_packing": packing,
         "raw_answer": out["content"],
         "cache_hit_tokens": out["cache_hit_tokens"],
     }
@@ -102,10 +112,22 @@ def main():
     parser.add_argument("--schemes", default="", help="逗号分隔，默认 A_direct,B_bm25,C_vector")
     parser.add_argument("--limit", type=int, default=0, help="只跑前 N 题（冒烟测试用）")
     parser.add_argument("--workers", type=int, default=0)
+    parser.add_argument("--k", type=int, default=0)
+    parser.add_argument("--max-context-chars", type=int, default=0)
+    parser.add_argument("--max-chunk-chars", type=int, default=0)
+    parser.add_argument("--context-packing", choices=["truncate", "legacy"], default="")
     args = parser.parse_args()
 
     load_env()
     config = json.loads(Path(args.config).read_text(encoding="utf-8"))
+    if args.k:
+        config["k"] = args.k
+    if args.max_context_chars:
+        config["max_context_chars"] = args.max_context_chars
+    if args.max_chunk_chars:
+        config["max_chunk_chars"] = args.max_chunk_chars
+    if args.context_packing:
+        config["context_packing"] = args.context_packing
     questions = load_questions(args.questions, args.limit or None)
     requested = [s.strip() for s in args.schemes.split(",") if s.strip()] or list(SCHEMES)
     retrievers = build_retrievers(config, args.corpus, needed=requested)
@@ -163,6 +185,10 @@ def main():
                 "extra_body",
                 "k",
                 "max_context_chars",
+                "max_chunk_chars",
+                "context_packing",
+                "seed",
+                "citation_check_sample_size",
                 "pricing",
             )
             if k in config
