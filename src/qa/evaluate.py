@@ -164,6 +164,38 @@ def summarize(scheme, questions, results, traces, k):
     return summary, by_q, trace_by_q
 
 
+def load_human_review(csv_path):
+    """读取上一次已填写的人工核查列，按 (question_id, scheme) 复用，避免重跑评测时被清空。"""
+    if not csv_path.exists():
+        return {}
+    saved = {}
+    try:
+        with csv_path.open(encoding="utf-8-sig", newline="") as f:
+            for row in csv.DictReader(f):
+                sup = (row.get("human_supported") or "").strip()
+                note = (row.get("human_note") or "").strip()
+                if sup or note:
+                    saved[(row.get("question_id"), row.get("scheme"))] = (sup, note)
+    except Exception:
+        return {}
+    return saved
+
+
+def summarize_human_review(rows):
+    """统计人工核查结果：是 / 部分 / 否 / 待填。"""
+    counts = {"是": 0, "部分": 0, "否": 0, "待填": 0}
+    for row in rows:
+        key = (row.get("human_supported") or "").strip()
+        counts[key if key in counts else "待填"] += 1
+    judged = counts["是"] + counts["部分"] + counts["否"]
+    return {
+        "counts": counts,
+        "judged": judged,
+        "support_rate": (counts["是"] + counts["部分"]) / judged if judged else 0.0,
+        "strict_rate": counts["是"] / judged if judged else 0.0,
+    }
+
+
 def build_citation_sheet(schemes_summary, questions, results, traces, corpus, size, seed):
     """从 B/C 作答成功的样本中抽取引用核查表，供人工逐条判断引用片段是否真的支持答案。"""
     random.seed(seed)
@@ -222,8 +254,15 @@ def write_citation_sheet(rows, out_dir):
     md = ["# 引用忠实度抽样核查表", ""]
     md.append(
         f"共抽取 {len(rows)} 条 B/C 作答（非拒答、带引用编号）样本，`auto_cited_is_gold` 为按 gold 片段编号的初筛结果，"
-        "不能替代人工判断；请核查 `cited_evidence_excerpt` 中的片段是否真的支撑 `model_answer`，在 CSV 的 "
-        "`human_supported` 列填「是 / 否 / 部分」并在 `human_note` 写理由。"
+        "不能替代人工判断；人工核查口径是看 `cited_evidence_excerpt` 中片段原文是否真的支撑 `model_answer`，"
+        "在 CSV 的 `human_supported` 列填「是 / 否 / 部分」并在 `human_note` 写理由。"
+    )
+    md.append("")
+    hr = summarize_human_review(rows)
+    c = hr["counts"]
+    md.append(
+        f"**人工核查汇总**：已判定 {hr['judged']} / {len(rows)} 条，其中支持（是）{c['是']} 条、部分支持 {c['部分']} 条、"
+        f"不支持（否）{c['否']} 条、待填 {c['待填']} 条；支持率（是+部分）{hr['support_rate'] * 100:.1f}%，严格支持率（是）{hr['strict_rate'] * 100:.1f}%。"
     )
     md.append("")
     for row in rows:
@@ -235,6 +274,7 @@ def write_citation_sheet(rows, out_dir):
             f"- 引用片段：{row['cited_ids']}（gold 片段：{row['gold_ids']}，初筛：{row['auto_cited_is_gold']}）\n"
             f"- 片段原文节选：{row['cited_evidence_excerpt']}\n"
             f"- 人工核查结论：{row['human_supported'] or '（待填写）'}\n"
+            f"- 核查说明：{row['human_note'] or '（待填写）'}\n"
         )
     (out_dir / "citation_check.md").write_text("\n".join(md), encoding="utf-8")
     return csv_path
@@ -412,7 +452,7 @@ def fmt_pct(x):
     return f"{pct(x):.1f}%"
 
 
-def write_metrics_md(summaries, config, meta, error_counts, citation_n, out_dir, corpus_size, question_count):
+def write_metrics_md(summaries, config, meta, error_counts, citation_rows, out_dir, corpus_size, question_count):
     lines = ["# 三方案评测结果", ""]
     lines.append("## 实验设置")
     lines.append("")
@@ -449,7 +489,19 @@ def write_metrics_md(summaries, config, meta, error_counts, citation_n, out_dir,
             f"{fmt_pct(c['cited_in_retrieved_rate'])} | {fmt_pct(c['evidence_hit_rate'])} |"
         )
     lines.append("")
-    lines.append("口径：带引用作答比例 = 非拒答的有答案题中输出了至少一个 [Pxxx] 的比例；引用命中证据段比例 = 在带引用的作答中，至少有一条引用编号属于该题 gold 片段的比例；该指标只是自动初筛，人工核查表见 `results/citation_check.csv`（抽样 " + str(citation_n) + " 条，含待填的「是否支持」列）。")
+    hr = summarize_human_review(citation_rows)
+    hc = hr["counts"]
+    human_line = (
+        f"该指标只是自动初筛，人工核查表见 `results/citation_check.csv`（抽样 {len(citation_rows)} 条："
+        f"人工判定支持 {hc['是']} 条、部分支持 {hc['部分']} 条、不支持 {hc['否']} 条、待填 {hc['待填']} 条，"
+        f"支持率 {hr['support_rate'] * 100:.1f}%，严格支持率 {hr['strict_rate'] * 100:.1f}%）。"
+        if hr["judged"]
+        else f"该指标只是自动初筛，人工核查表见 `results/citation_check.csv`（抽样 {len(citation_rows)} 条，含待填的「是否支持」列）。"
+    )
+    lines.append(
+        "口径：带引用作答比例 = 非拒答的有答案题中输出了至少一个 [Pxxx] 的比例；引用命中证据段比例 = 在带引用的作答中，至少有一条引用编号属于该题 gold 片段的比例；"
+        + human_line
+    )
     lines.append("")
     lines.append("## 结论摘要（自动生成，供报告撰写参考）")
     lines.append("")
@@ -509,12 +561,17 @@ def main():
         schemes, questions, results, traces, corpus,
         int(config.get("citation_check_sample_size", 40)), int(config.get("seed", 42)),
     )
+    saved = load_human_review(out_dir / "citation_check.csv")
+    for row in citation_rows:
+        pair = saved.get((row["question_id"], row["scheme"]))
+        if pair:
+            row["human_supported"], row["human_note"] = pair
     write_citation_sheet(citation_rows, out_dir)
     error_md, error_counts = build_error_cases(questions, results, traces, corpus)
     (out_dir / "error_cases.md").write_text(error_md, encoding="utf-8")
     png = make_figure(summaries, out_dir)
     write_metrics_md(
-        summaries, config, meta, error_counts, len(citation_rows), out_dir,
+        summaries, config, meta, error_counts, citation_rows, out_dir,
         len(corpus), len({q.id for q in questions}),
     )
     payload = {
