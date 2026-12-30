@@ -1,0 +1,321 @@
+{
+  "config": {
+    "model": "deepseek-v4.1-flash-1214",
+    "temperature": 0.0,
+    "max_tokens": 128,
+    "k": 5,
+    "max_context_chars": 6000,
+    "per_chunk_chars": 800,
+    "context_packing": "truncate_per_chunk_keep_all",
+    "seed": 42
+  },
+  "run_meta": {
+    "finished_at": "2026-12-30 17:23:40",
+    "model": "deepseek-v4.1-flash-1214",
+    "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+    "schemes": [
+      "A_direct",
+      "B_bm25",
+      "C_vector"
+    ],
+    "questions": 300,
+    "calls": 900,
+    "elapsed_s": 141.3,
+    "k": 5,
+    "max_context_chars": 6000,
+    "per_chunk_chars": 800,
+    "context_packing": "truncate_per_chunk_keep_all",
+    "config_overrides": {
+      "k": 5,
+      "max_context_chars": 6000
+    },
+    "config_snapshot": {
+      "model": "deepseek-v4.1-flash-1214",
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 128,
+      "extra_body": {
+        "enable_thinking": false
+      },
+      "k": 5,
+      "max_context_chars": 6000,
+      "per_chunk_chars": 800,
+      "context_packing": "truncate_per_chunk_keep_all",
+      "pricing": {
+        "currency": "CNY",
+        "unit": "per_1m_tokens",
+        "input_cache_miss": 2.0,
+        "input_cache_hit": 0.04,
+        "output": 8.0,
+        "note": "阿里云百炼 deepseek-v4.1-flash-1214 华北2（北京）官方单价：忙时（北京时间 8:00-22:00）输入未命中 2 / 缓存命中 0.04 / 输出 8 元每百万 token，闲时半价。缓存命中按 API 返回的 prompt_tokens_details.cached_tokens 折算，缺省按未命中计。"
+      }
+    }
+  },
+  "metrics": [
+    {
+      "scheme": "A_direct",
+      "n": 300,
+      "answerable_n": 150,
+      "unanswerable_n": 150,
+      "k": 5,
+      "recall_at_k": null,
+      "em": 0.006666666666666667,
+      "f1": 0.006666666666666667,
+      "false_refusal_rate": 0.98,
+      "correct_refusal_rate": 0.9866666666666667,
+      "overall_accuracy": 0.49666666666666665,
+      "avg_latency_ms": 576.9006666666667,
+      "p95_latency_ms": 793.6,
+      "avg_prompt_tokens": 161.87333333333333,
+      "avg_completion_tokens": 3.033333333333333,
+      "total_cost": 0.02914,
+      "avg_cost": 9.713333333333333e-05,
+      "citation": {
+        "answered_total": 3,
+        "answered_with_citation": 0,
+        "citation_format_rate": 0.0,
+        "cited_total": 0,
+        "cited_in_retrieved_rate": 0.0,
+        "evidence_hit_rate": 0.0,
+        "gold_total": 0,
+        "gold_cited": 0,
+        "refusal_with_citation": 0
+      }
+    },
+    {
+      "scheme": "B_bm25",
+      "n": 300,
+      "answerable_n": 150,
+      "unanswerable_n": 150,
+      "k": 5,
+      "recall_at_k": 0.8066666666666666,
+      "em": 0.52,
+      "f1": 0.6368813618621398,
+      "false_refusal_rate": 0.18666666666666668,
+      "correct_refusal_rate": 0.7733333333333333,
+      "overall_accuracy": 0.6466666666666666,
+      "avg_latency_ms": 601.7113333333333,
+      "p95_latency_ms": 1282.8,
+      "avg_prompt_tokens": 960.05,
+      "avg_completion_tokens": 7.113333333333333,
+      "total_cost": 0.25165432,
+      "avg_cost": 0.0008388477333333333,
+      "citation": {
+        "answered_total": 122,
+        "answered_with_citation": 122,
+        "citation_format_rate": 1.0,
+        "cited_total": 125,
+        "cited_in_retrieved_rate": 1.0,
+        "evidence_hit_rate": 0.9344262295081968,
+        "gold_total": 122,
+        "gold_cited": 114,
+        "refusal_with_citation": 0
+      }
+    },
+    {
+      "scheme": "C_vector",
+      "n": 300,
+      "answerable_n": 150,
+      "unanswerable_n": 150,
+      "k": 5,
+      "recall_at_k": 0.8466666666666667,
+      "em": 0.5466666666666666,
+      "f1": 0.6684350094491208,
+      "false_refusal_rate": 0.16666666666666666,
+      "correct_refusal_rate": 0.7733333333333333,
+      "overall_accuracy": 0.66,
+      "avg_latency_ms": 613.4446666666666,
+      "p95_latency_ms": 1077.0,
+      "avg_prompt_tokens": 956.6466666666666,
+      "avg_completion_tokens": 7.413333333333333,
+      "total_cost": 0.24017168,
+      "avg_cost": 0.0008005722666666667,
+      "citation": {
+        "answered_total": 125,
+        "answered_with_citation": 125,
+        "citation_format_rate": 1.0,
+        "cited_total": 128,
+        "cited_in_retrieved_rate": 1.0,
+        "evidence_hit_rate": 0.952,
+        "gold_total": 125,
+        "gold_cited": 119,
+        "refusal_with_citation": 0
+      }
+    }
+  ],
+  "packing": {
+    "n": 600,
+    "k": 5,
+    "full_k_rate": 1.0,
+    "dropped_chunks": 0,
+    "truncated_chunks": 6,
+    "truncated_rate": 0.002,
+    "avg_used_context_chars": 3783.6866666666665,
+    "max_used_context_chars": 6000,
+    "budget_exceeded_rows": 0,
+    "per_chunk_chars": 800,
+    "max_context_chars": 6000
+  },
+  "answer_verdict_stats": null,
+  "error_counts": {
+    "① 检索漏召回": 50,
+    "② 上下文噪声 / 读错证据": 90,
+    "③ 硬编答案（无答案题未拒答）": 70,
+    "④ 引用错指": 14
+  },
+  "citation_check_rows": 0,
+  "figure": "results\\tier_k5_6000\\figures\\scheme_compare.png",
+  "tier_figure": "results\\tier_k5_6000\\figures\\tier_compare.png",
+  "tiers": [
+    {
+      "label": "旧档位 K=5/6000（整段丢弃）",
+      "dir": "results\\baseline_k5_6000",
+      "config": {
+        "k": 5,
+        "max_context_chars": 6000,
+        "per_chunk_chars": null
+      },
+      "metrics": [
+        {
+          "scheme": "A_direct",
+          "k": 5,
+          "recall_at_k": null,
+          "em": 0.006666666666666667,
+          "f1": 0.006666666666666667,
+          "false_refusal_rate": 0.9866666666666667,
+          "correct_refusal_rate": 0.9866666666666667,
+          "overall_accuracy": 0.49666666666666665,
+          "avg_prompt_tokens": 161.87333333333333,
+          "avg_cost": 9.702666666666666e-05,
+          "avg_latency_ms": 551.62
+        },
+        {
+          "scheme": "B_bm25",
+          "k": 5,
+          "recall_at_k": 0.8066666666666666,
+          "em": 0.5333333333333333,
+          "f1": 0.6497298467106247,
+          "false_refusal_rate": 0.19333333333333333,
+          "correct_refusal_rate": 0.7933333333333333,
+          "overall_accuracy": 0.6633333333333333,
+          "avg_prompt_tokens": 957.2566666666667,
+          "avg_cost": 0.0016948749333333334,
+          "avg_latency_ms": 546.2596666666667
+        },
+        {
+          "scheme": "C_vector",
+          "k": 5,
+          "recall_at_k": 0.8466666666666667,
+          "em": 0.5466666666666666,
+          "f1": 0.6763872271660444,
+          "false_refusal_rate": 0.15333333333333332,
+          "correct_refusal_rate": 0.7733333333333333,
+          "overall_accuracy": 0.66,
+          "avg_prompt_tokens": 956.69,
+          "avg_cost": 0.0016741927999999998,
+          "avg_latency_ms": 534.2363333333333
+        }
+      ]
+    },
+    {
+      "label": "对照 K=8/9000（按段截断）",
+      "dir": "results\\tier_k8_9000",
+      "config": {
+        "k": 8,
+        "max_context_chars": 9000,
+        "per_chunk_chars": 800
+      },
+      "metrics": [
+        {
+          "scheme": "A_direct",
+          "k": 8,
+          "recall_at_k": null,
+          "em": 0.006666666666666667,
+          "f1": 0.006666666666666667,
+          "false_refusal_rate": 0.9866666666666667,
+          "correct_refusal_rate": 0.9866666666666667,
+          "overall_accuracy": 0.49666666666666665,
+          "avg_prompt_tokens": 161.87333333333333,
+          "avg_cost": 9.702666666666666e-05,
+          "avg_latency_ms": 577.7676666666666
+        },
+        {
+          "scheme": "B_bm25",
+          "k": 8,
+          "recall_at_k": 0.84,
+          "em": 0.56,
+          "f1": 0.6714758784566565,
+          "false_refusal_rate": 0.16,
+          "correct_refusal_rate": 0.8266666666666667,
+          "overall_accuracy": 0.6933333333333334,
+          "avg_prompt_tokens": 1445.0966666666666,
+          "avg_cost": 0.0004003928,
+          "avg_latency_ms": 645.8473333333334
+        },
+        {
+          "scheme": "C_vector",
+          "k": 8,
+          "recall_at_k": 0.8666666666666667,
+          "em": 0.5466666666666666,
+          "f1": 0.6644647405875477,
+          "false_refusal_rate": 0.15333333333333332,
+          "correct_refusal_rate": 0.7733333333333333,
+          "overall_accuracy": 0.66,
+          "avg_prompt_tokens": 1434.8866666666668,
+          "avg_cost": 0.0003905850666666667,
+          "avg_latency_ms": 620.255
+        }
+      ]
+    },
+    {
+      "label": "对照 K=5/6000（按段截断）",
+      "dir": "results\\tier_k5_6000",
+      "config": {
+        "k": 5,
+        "max_context_chars": 6000,
+        "per_chunk_chars": 800
+      },
+      "metrics": [
+        {
+          "scheme": "A_direct",
+          "k": 5,
+          "recall_at_k": null,
+          "em": 0.006666666666666667,
+          "f1": 0.006666666666666667,
+          "false_refusal_rate": 0.98,
+          "correct_refusal_rate": 0.9866666666666667,
+          "overall_accuracy": 0.49666666666666665,
+          "avg_prompt_tokens": 161.87333333333333,
+          "avg_cost": 9.713333333333333e-05,
+          "avg_latency_ms": 576.9006666666667
+        },
+        {
+          "scheme": "B_bm25",
+          "k": 5,
+          "recall_at_k": 0.8066666666666666,
+          "em": 0.52,
+          "f1": 0.6368813618621398,
+          "false_refusal_rate": 0.18666666666666668,
+          "correct_refusal_rate": 0.7733333333333333,
+          "overall_accuracy": 0.6466666666666666,
+          "avg_prompt_tokens": 960.05,
+          "avg_cost": 0.0008388477333333333,
+          "avg_latency_ms": 601.7113333333333
+        },
+        {
+          "scheme": "C_vector",
+          "k": 5,
+          "recall_at_k": 0.8466666666666667,
+          "em": 0.5466666666666666,
+          "f1": 0.6684350094491208,
+          "false_refusal_rate": 0.16666666666666666,
+          "correct_refusal_rate": 0.7733333333333333,
+          "overall_accuracy": 0.66,
+          "avg_prompt_tokens": 956.6466666666666,
+          "avg_cost": 0.0008005722666666667,
+          "avg_latency_ms": 613.4446666666666
+        }
+      ]
+    }
+  ]
+}

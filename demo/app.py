@@ -45,7 +45,14 @@ def answer_question(question, config, retrievers, client, scheme="B_bm25", k=Non
         print(f"{DIM}召回片段：（无，方案 A 直接作答）{RESET}")
     if not show_llm:
         return None
-    messages, kept, dropped = build_messages(question, hits, int(config["max_context_chars"]))
+    messages, packed = build_messages(
+        question, hits, int(config["max_context_chars"]), int(config.get("per_chunk_chars", 800))
+    )
+    if hits:
+        print(
+            f"上下文打包：保留 {len(packed['kept'])}/{len(hits)} 段（按段截断上限 {config.get('per_chunk_chars', 800)} 字符），"
+            f"截断 {len(packed['truncated'])} 段，上下文 {packed['used_chars']} 字符 / 上限 {config['max_context_chars']}"
+        )
     out = client.chat(messages)
     answer, cited, is_refusal = parse_answer(out["content"])
     if scheme == "A_direct":

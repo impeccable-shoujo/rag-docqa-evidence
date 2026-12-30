@@ -1,4 +1,4 @@
-"""评测脚本：答案正确率（EM/F1）、无答案题正确拒答率、引用忠实度抽样核查表、
+"""评测脚本（issue #5 改造版）：答案正确率（EM/F1）、无答案题正确拒答率、引用忠实度抽样核查表、
 平均响应时间与 API 成本，输出 results/metrics.md / metrics.json / 图表 / 核查表 / 错例。
 
 口径（与报告一致）：
@@ -8,6 +8,18 @@
 - 总正确率 =（有答案题 EM 命中数 + 无答案题正确拒答数）/ 总题数，对应 SQuAD 官方把
   “对无答案题输出无法回答”视为正确的口径。
 - 有答案题误拒率 = 有答案题中被误判为拒答的比例。
+
+issue #5 改造要点：
+- 抽样模板与人工标注解耦：`citation_check_template.csv` 只含自动列（空人工列），
+  `citation_check.csv` 是按主键合并保留人工列后的汇总；重跑评测不覆盖非空人工列，
+  已标注但不在新抽样中的行原样保留（标注永不丢失）。
+- 分层抽样：按 answerable ∈ {是, 否} × scheme ∈ {B_bm25, C_vector} 四层定额抽取；
+  旧档位 `K=5/6000` 可用 `--sampling legacy` 精确复现原 40 条样本。
+- 新增 `answer_verdict` 列（应否拒答，独立于 `human_supported` 的引文忠实度）：
+  可作答 / 应拒答 / 强答但引文支持 / 空（待填）。
+- 引用原文节选改为「命中句窗口」：以与问题、模型答案词重叠最高的句子为中心扩展出的句窗口，
+  关键句用『』标出，核查表单独即可复核 `human_note`。
+- 输出新旧档位对比（读 results/baseline_k5_6000 与 results/tier_* 的 metrics.json）。
 """
 
 import argparse
@@ -28,6 +40,36 @@ SCHEME_LABEL = {
     "B_bm25": "B_bm25（BM25）",
     "C_vector": "C_vector（向量）",
 }
+
+# 核查表列顺序（CSV 表头）
+CHECK_FIELDS = [
+    "check_id",
+    "scheme",
+    "question_id",
+    "answerable",
+    "question",
+    "gold_answer",
+    "model_answer",
+    "cited_ids",
+    "gold_ids",
+    "auto_cited_is_gold",
+    "cited_evidence_excerpt",
+    "human_supported",
+    "human_note",
+    "answer_verdict",
+]
+HUMAN_COLS = ("human_supported", "human_note", "answer_verdict")
+# answer_verdict 取值（issue #5：应否拒答独立判定，与引文忠实度分开报告、不重复计分）
+ANSWER_VERDICT_VALUES = ("可作答", "应拒答", "强答但引文支持")
+# 分层抽样四层（定额默认 32 / 32 / 16 / 16 = 96 条）
+STRATA_ORDER = (("是", "B_bm25"), ("是", "C_vector"), ("否", "B_bm25"), ("否", "C_vector"))
+DEFAULT_STRATA_QUOTA = {
+    "是|B_bm25": 32,
+    "是|C_vector": 32,
+    "否|B_bm25": 16,
+    "否|C_vector": 16,
+}
+DEFAULT_STRATA_SIZE = sum(DEFAULT_STRATA_QUOTA.values())
 
 
 def normalize_answer(text):
@@ -86,6 +128,130 @@ def pct(x):
     return round(x * 100, 1)
 
 
+# ---------------------------------------------------------------------------
+# 证据句窗口（issue #5：让核查表单独即可复核 human_note）
+# ---------------------------------------------------------------------------
+
+_SENT_SPLIT = re.compile(r"(?<=[.!?。！？])\s+")
+_WORD_RE = re.compile(r"[A-Za-z0-9]+")
+
+
+def _tokens(text):
+    return set(_WORD_RE.findall((text or "").lower()))
+
+
+def evidence_window(text, question="", answer="", max_chars=760):
+    """从句窗口中选与模型答案/问题词重叠最高的句子作为关键句，向前后扩展成 ≤ max_chars 的窗口。
+
+    关键句用『』包住，窗口在原文首尾被截断时以 … 开头/结尾。
+    """
+    if not text:
+        return ""
+    flat = " ".join(text.split())
+    sents = [s.strip() for s in _SENT_SPLIT.split(flat) if s.strip()]
+    if not sents:
+        return flat[:max_chars]
+    qa = _tokens(question) | _tokens(answer)
+    best, best_score = 0, -1.0
+    for i, s in enumerate(sents):
+        toks = _tokens(s)
+        if not toks or not qa:
+            score = 0.0
+        else:
+            overlap = len(toks & qa)
+            score = overlap / (len(toks) ** 0.5 + 4.0)  # 兼顾覆盖率与句子信息密度
+        if i == 0:
+            score *= 1.03  # 首句常为主题句，轻微加权
+        if score > best_score:
+            best, best_score = i, score
+    key_len = len(sents[best]) + 2
+    if key_len > max_chars:  # 关键句本身超长：在关键句内截取包含答案词的位置
+        seg = sents[best]
+        ans_toks = sorted(_tokens(answer), key=len, reverse=True)
+        pos = -1
+        low = seg.lower()
+        for t in ans_toks:
+            if len(t) > 2 and t in low:
+                pos = low.find(t)
+                break
+        start = 0 if pos < 0 else max(0, min(len(seg) - max_chars + 2, pos - max_chars // 3))
+        cut = seg[start : start + max_chars - 2]
+        return ("…" if start > 0 else "") + "『" + cut + "』" + ("…" if start + len(cut) < len(seg) else "")
+    lo = hi = best
+    used = key_len
+    while True:
+        expanded = False
+        if hi + 1 < len(sents) and used + len(sents[hi + 1]) + 1 <= max_chars:
+            hi += 1
+            used += len(sents[hi]) + 1
+            expanded = True
+        if lo - 1 >= 0 and used + len(sents[lo - 1]) + 1 <= max_chars:
+            lo -= 1
+            used += len(sents[lo]) + 1
+            expanded = True
+        if not expanded:
+            break
+    parts = [f"『{sents[i]}』" if i == best else sents[i] for i in range(lo, hi + 1)]
+    snippet = " ".join(parts)
+    if lo > 0:
+        snippet = "…" + snippet
+    if hi < len(sents) - 1:
+        snippet = snippet + "…"
+    return snippet
+
+
+def _try_a_extract(chunk_id, text, question, answer, cited_ids, corpus, max_chars):
+    """若成员 A 已交付 src/retrieval/evidence_excerpt.py，优先调用其句窗口逻辑（兼容多种签名）。"""
+    try:
+        from src.retrieval import evidence_excerpt as mod  # type: ignore
+    except Exception:
+        return None
+    for fname in ("extract_evidence_window", "evidence_window", "extract_window"):
+        fn = getattr(mod, fname, None)
+        if not callable(fn):
+            continue
+        attempts = (
+            ((), dict(chunk_id=chunk_id, text=text, question=question, model_answer=answer, max_chars=max_chars)),
+            ((), dict(chunk_id=chunk_id, question=question, answer=answer, cited_ids=cited_ids, max_chars=max_chars)),
+            ((), dict(chunk_id=chunk_id, question=question, model_answer=answer, cited_ids=cited_ids, corpus=corpus)),
+            ((text, question, answer), dict(max_chars=max_chars)),
+        )
+        for args, kwargs in attempts:
+            try:
+                out = fn(*args, **kwargs)
+            except Exception:
+                continue
+            if isinstance(out, dict):
+                out = out.get("text") or out.get("excerpt") or out.get("window")
+            if isinstance(out, str) and out.strip():
+                return " ".join(out.split())
+    return None
+
+
+def extract_excerpt(chunk_id, text, question, answer, cited_ids, corpus, max_chars=760):
+    hit = _try_a_extract(chunk_id, text, question, answer, cited_ids, corpus, max_chars)
+    if hit:
+        return hit
+    return evidence_window(text, question, answer, max_chars=max_chars)
+
+
+# ---------------------------------------------------------------------------
+# 指标汇总
+# ---------------------------------------------------------------------------
+
+
+def recall_at_k(questions, trace_by_q, k):
+    """有答案题的 gold 证据段是否进入检索结果前 k 条（按 trace 的 retrieved_ids 计算）。"""
+    ans = [q for q in questions if not q.is_impossible and q.id in trace_by_q]
+    if not ans:
+        return None
+    hit = 0
+    for q in ans:
+        got = set((trace_by_q[q.id].get("retrieved_ids") or [])[:k])
+        hit += int(bool(got & set(q.gold_ids)))
+    return hit / len(ans)
+
+
 def summarize(scheme, questions, results, traces, k):
     rows = [r for r in results if r.scheme == scheme]
     by_q = {r.question_id: r for r in rows}
@@ -119,7 +285,9 @@ def summarize(scheme, questions, results, traces, k):
         if r.cited_ids:
             answered_cited += 1
             cites_total += len(r.cited_ids)
-            allowed = set((trace_by_q.get(q.id) or {}).get("retrieved_ids", []))
+            tr = trace_by_q.get(q.id) or {}
+            # 引用合法性以实际进入上下文的片段为准（含内容审核兜底时的顺位补位片段）
+            allowed = set(tr.get("context_ids") or tr.get("retrieved_ids") or [])
             cites_valid += sum(1 for c in r.cited_ids if c in allowed)
             gold_total += 1
             gold_cited += int(bool(set(r.cited_ids) & set(q.gold_ids)))
@@ -138,6 +306,8 @@ def summarize(scheme, questions, results, traces, k):
         "n": len(rows),
         "answerable_n": n_ans,
         "unanswerable_n": n_unans,
+        "k": k,
+        "recall_at_k": None if scheme == "A_direct" else recall_at_k(questions, trace_by_q, k),
         "em": sum(ems) / n_ans if n_ans else 0.0,
         "f1": sum(f1s) / n_ans if n_ans else 0.0,
         "false_refusal_rate": false_refusals / n_ans if n_ans else 0.0,
@@ -164,20 +334,74 @@ def summarize(scheme, questions, results, traces, k):
     return summary, by_q, trace_by_q
 
 
-def load_human_review(csv_path):
-    """读取上一次已填写的人工核查列，按 (question_id, scheme) 复用，避免重跑评测时被清空。"""
-    if not csv_path.exists():
-        return {}
+def summarize_packing(traces, k):
+    """上下文打包统计：B/C 方案中 len(context_ids) == K 的比例、截断率、丢弃率与字符占用。"""
+    rows = [t for t in traces if t.get("scheme") in ("B_bm25", "C_vector")]
+    if not rows:
+        return None
+    full_k = sum(1 for t in rows if len(t.get("context_ids") or []) == k)
+    dropped = sum(len(t.get("dropped_ids") or []) for t in rows)
+    truncated = sum(len(t.get("truncated_ids") or []) for t in rows)
+    total_chunks = sum(len(t.get("context_ids") or []) for t in rows)
+    used = [t.get("used_context_chars") for t in rows if t.get("used_context_chars") is not None]
+    if not used:  # 旧 trace 没有 used_context_chars：用每段字符数之和近似
+        for t in rows:
+            chars = t.get("context_chars")
+            if chars:
+                used.append(sum(chars.values()))
+    return {
+        "n": len(rows),
+        "k": k,
+        "full_k_rate": full_k / len(rows),
+        "dropped_chunks": dropped,
+        "truncated_chunks": truncated,
+        "truncated_rate": truncated / total_chunks if total_chunks else 0.0,
+        "avg_used_context_chars": statistics.mean(used) if used else None,
+        "max_used_context_chars": max(used) if used else None,
+        "budget_exceeded_rows": sum(1 for t in rows if t.get("context_budget_exceeded")),
+        "per_chunk_chars": rows[0].get("per_chunk_chars"),
+        "max_context_chars": rows[0].get("max_context_chars"),
+    }
+
+
+# ---------------------------------------------------------------------------
+# 人工核查：读取 / 合并 / 汇总 / 抽样
+# ---------------------------------------------------------------------------
+
+
+def load_annotations(paths):
+    """读取已填写的人工核查列，按 (question_id, scheme) 索引；只记非空值，不覆盖已有非空值。
+
+    返回 { (question_id, scheme): {"check_id":..., "human_supported":..., "human_note":...,
+             "answer_verdict":..., "_has_human": bool, "_old_row": {...}} }
+    """
     saved = {}
-    try:
-        with csv_path.open(encoding="utf-8-sig", newline="") as f:
-            for row in csv.DictReader(f):
-                sup = (row.get("human_supported") or "").strip()
-                note = (row.get("human_note") or "").strip()
-                if sup or note:
-                    saved[(row.get("question_id"), row.get("scheme"))] = (sup, note)
-    except Exception:
-        return {}
+    for path in paths:
+        path = Path(path)
+        if not path.exists():
+            continue
+        try:
+            with path.open(encoding="utf-8-sig", newline="") as f:
+                for row in csv.DictReader(f):
+                    qid = (row.get("question_id") or "").strip()
+                    scheme = (row.get("scheme") or "").strip()
+                    if not qid or not scheme:
+                        continue
+                    key = (qid, scheme)
+                    entry = saved.setdefault(key, {"check_id": (row.get("check_id") or "").strip()})
+                    if not entry["check_id"] and (row.get("check_id") or "").strip():
+                        entry["check_id"] = row["check_id"].strip()
+                    has_human = False
+                    for col in HUMAN_COLS:
+                        v = (row.get(col) or "").strip()
+                        if v:
+                            entry[col] = v
+                            has_human = True
+                    if has_human:
+                        entry["_has_human"] = True
+                        entry["_old_row"] = {k: (row.get(k) or "") for k in CHECK_FIELDS}
+        except Exception:
+            continue
     return saved
 
 
@@ -196,95 +420,238 @@ def summarize_human_review(rows):
     }
 
 
-def build_citation_sheet(schemes_summary, questions, results, traces, corpus, size, seed):
-    """从 B/C 作答成功的样本中抽取引用核查表，供人工逐条判断引用片段是否真的支持答案。"""
-    random.seed(seed)
+def summarize_verdict(rows):
+    """answer_verdict 独立统计（应否拒答），与 human_supported（引文忠实度）分开报告。"""
+    counts = {v: 0 for v in ANSWER_VERDICT_VALUES}
+    pending = 0
+    for row in rows:
+        v = (row.get("answer_verdict") or "").strip()
+        if v in counts:
+            counts[v] += 1
+        else:
+            pending += 1
+    judged = len(rows) - pending
+    return {
+        "counts": counts,
+        "pending": pending,
+        "judged": judged,
+        "answerable_rate": counts["可作答"] / judged if judged else 0.0,
+        "should_refuse_rate": counts["应拒答"] / judged if judged else 0.0,
+        "defensible_forced_answer_rate": counts["强答但引文支持"] / judged if judged else 0.0,
+    }
+
+
+def _sampling_pool(questions, results, schemes):
     by_key = {(r.question_id, r.scheme): r for r in results}
-    trace_by_key = {(t["question_id"], t["scheme"]): t for t in traces}
-    pool = [
-        (q, s, by_key[(q.id, s)])
-        for s in schemes_summary
-        if s in ("B_bm25", "C_vector")
-        for q in questions
-        if (q.id, s) in by_key
-        and not by_key[(q.id, s)].is_refusal
-        and by_key[(q.id, s)].cited_ids
-    ]
+    pool = []
+    for s in schemes:
+        if s not in ("B_bm25", "C_vector"):
+            continue
+        for q in questions:
+            r = by_key.get((q.id, s))
+            if r is not None and not r.is_refusal and r.cited_ids:
+                pool.append((q, s, r))
+    return pool
+
+
+def _sample_legacy(questions, results, schemes, size, seed):
+    """旧档位抽样：全池 shuffle 后取前 size 条（用于 K=5/6000 基线 40 条的精确复现）。"""
+    pool = _sampling_pool(questions, results, schemes)
     if not pool:
         return []
+    random.seed(seed)
     random.shuffle(pool)
-    picked = pool[:size]
-    rows = []
-    for i, (q, s, r) in enumerate(picked, 1):
-        snippet_parts = []
-        for cid in r.cited_ids:
-            text = (corpus.get(cid) or {}).get("text", "")
-            snippet_parts.append(f"[{cid}] {text[:320]}")
-        is_gold = bool(set(r.cited_ids) & set(q.gold_ids))
-        rows.append(
-            {
-                "check_id": f"C{i:03d}",
-                "scheme": s,
-                "question_id": q.id,
-                "answerable": "否" if q.is_impossible else "是",
-                "question": q.question,
-                "gold_answer": q.answer,
-                "model_answer": r.answer,
-                "cited_ids": " ".join(r.cited_ids),
-                "gold_ids": " ".join(q.gold_ids),
-                "auto_cited_is_gold": "是" if is_gold else "否",
-                "cited_evidence_excerpt": " || ".join(snippet_parts),
-                "human_supported": "",
-                "human_note": "",
-            }
-        )
+    return pool[:size]
+
+
+def _sample_stratified(questions, results, schemes, size, seed, quota=None):
+    """分层抽样：按 answerable ∈ {是, 否} × scheme ∈ {B_bm25, C_vector} 四层定额抽取。"""
+    pools = {f"{label}|{s}": [] for label, s in STRATA_ORDER}
+    for q, s, r in _sampling_pool(questions, results, schemes):
+        key = f"{'否' if q.is_impossible else '是'}|{s}"
+        if key in pools:
+            pools[key].append((q, s, r))
+    if not quota or sum(int(v) for v in quota.values()) != size:
+        base, rem = divmod(size, len(STRATA_ORDER))
+        quota = {
+            f"{label}|{s}": base + (1 if i < rem else 0)
+            for i, (label, s) in enumerate(STRATA_ORDER)
+        }
+    picked = []
+    for i, (label, s) in enumerate(STRATA_ORDER):
+        key = f"{label}|{s}"
+        items = list(pools.get(key, []))
+        if not items:
+            continue
+        random.Random(seed * 1000 + i).shuffle(items)
+        picked.extend(items[: int(quota.get(key, 0))])
+    return picked
+
+
+def _next_free_check_id(taken, num):
+    while True:
+        cid = f"C{num:03d}"
+        if cid not in taken:
+            return cid, num + 1
+        num += 1
+
+
+def _build_row(check_id, q, s, r, corpus, excerpt_chars=760):
+    parts = []
+    for cid in r.cited_ids:
+        text = (corpus.get(cid) or {}).get("text", "")
+        excerpt = extract_excerpt(cid, text, q.question, r.answer, r.cited_ids, corpus, excerpt_chars)
+        parts.append(f"[{cid}] {excerpt}")
+    is_gold = bool(set(r.cited_ids) & set(q.gold_ids))
+    return {
+        "check_id": check_id,
+        "scheme": s,
+        "question_id": q.id,
+        "answerable": "否" if q.is_impossible else "是",
+        "question": q.question,
+        "gold_answer": q.answer,
+        "model_answer": r.answer,
+        "cited_ids": " ".join(r.cited_ids),
+        "gold_ids": " ".join(q.gold_ids),
+        "auto_cited_is_gold": "是" if is_gold else "否",
+        "cited_evidence_excerpt": " || ".join(parts),
+        "human_supported": "",
+        "human_note": "",
+        "answer_verdict": "",
+    }
+
+
+def build_citation_sheet(
+    schemes,
+    questions,
+    results,
+    traces,
+    corpus,
+    size,
+    seed,
+    sampling="stratified",
+    quota=None,
+    saved=None,
+):
+    """生成核查表行：新抽样 + 合并已有人工列；已标注但不在新抽样内的行原样保留。"""
+    saved = saved or {}
+    if sampling == "legacy":
+        picked = _sample_legacy(questions, results, schemes, size, seed)
+    else:
+        picked = _sample_stratified(questions, results, schemes, size, seed, quota)
+
+    taken = {
+        e["check_id"]
+        for e in saved.values()
+        if e.get("_has_human") and e.get("check_id")
+    }
+    cursor = 1
+    rows, used_keys = [], set()
+    for q, s, r in picked:
+        key = (q.id, s)
+        entry = saved.get(key) or {}
+        cid = entry.get("check_id") if entry.get("_has_human") and entry.get("check_id") else None
+        if not cid:
+            cid, cursor = _next_free_check_id(taken, cursor)
+            taken.add(cid)
+        row = _build_row(cid, q, s, r, corpus)
+        for col in HUMAN_COLS:
+            if entry.get(col):
+                row[col] = entry[col]
+        rows.append(row)
+        used_keys.add(key)
+
+    # 已标注但不在本次抽样中的行：原样保留（人工标注永不因抽样/参数变化而丢失）
+    for key, entry in saved.items():
+        if key in used_keys or not entry.get("_has_human"):
+            continue
+        old = entry.get("_old_row") or {}
+        if not old.get("question_id"):
+            continue
+        extra = {col: old.get(col, "") for col in CHECK_FIELDS}
+        for col in HUMAN_COLS:
+            if entry.get(col):
+                extra[col] = entry[col]
+        rows.append(extra)
+
+    rows.sort(key=lambda x: x["check_id"])
     return rows
 
 
-def write_citation_sheet(rows, out_dir):
+def write_citation_sheet(rows, out_dir, sampling_info=None):
+    out_dir = Path(out_dir)
+    template_path = out_dir / "citation_check_template.csv"
     csv_path = out_dir / "citation_check.csv"
     if not rows:
+        template_path.write_text("", encoding="utf-8")
         csv_path.write_text("", encoding="utf-8")
+        (out_dir / "citation_check.md").write_text("# 引用忠实度抽样核查表\n\n本次未生成核查样本。\n", encoding="utf-8")
         return csv_path
+
+    with template_path.open("w", encoding="utf-8-sig", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=CHECK_FIELDS)
+        w.writeheader()
+        for row in rows:
+            w.writerow({**row, **{c: "" for c in HUMAN_COLS}})
     with csv_path.open("w", encoding="utf-8-sig", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
-        writer.writeheader()
-        writer.writerows(rows)
+        w = csv.DictWriter(f, fieldnames=CHECK_FIELDS)
+        w.writeheader()
+        w.writerows(rows)
 
     md = ["# 引用忠实度抽样核查表", ""]
+    if sampling_info:
+        md.append(
+            f"抽样规格：{sampling_info.get('sampling')}，目标 {sampling_info.get('size')} 条"
+            f"（`answerable` × `scheme` 四层定额：{sampling_info.get('quota_text')}），seed={sampling_info.get('seed')}；"
+            f"统计单位为「作答样本」（一条非拒答且带引用的 B/C 作答），主键 `(check_id, question_id, scheme)`。"
+        )
+        md.append("")
     md.append(
-        f"共抽取 {len(rows)} 条 B/C 作答（非拒答、带引用编号）样本，`auto_cited_is_gold` 为按 gold 片段编号的初筛结果，"
-        "不能替代人工判断；人工核查口径是看 `cited_evidence_excerpt` 中片段原文是否真的支撑 `model_answer`，"
-        "在 CSV 的 `human_supported` 列填「是 / 否 / 部分」并在 `human_note` 写理由。"
+        "两列判定严格分离：`human_supported`（是 / 部分 / 否）只判断**所引片段原文是否支撑模型答案**；"
+        "`answer_verdict`（可作答 / 应拒答 / 强答但引文支持）判断**这道题应不应该作答**，两者不重复计分。"
+        "`cited_evidence_excerpt` 为命中句窗口（关键句用『』标出，… 表示窗口在原文中还有上下文），"
+        "核查表单独即可复核 `human_note`。"
     )
     md.append("")
     hr = summarize_human_review(rows)
     c = hr["counts"]
     md.append(
-        f"**人工核查汇总**：已判定 {hr['judged']} / {len(rows)} 条，其中支持（是）{c['是']} 条、部分支持 {c['部分']} 条、"
+        f"**人工核查汇总（引文忠实度）**：已判定 {hr['judged']} / {len(rows)} 条，其中支持（是）{c['是']} 条、部分支持 {c['部分']} 条、"
         f"不支持（否）{c['否']} 条、待填 {c['待填']} 条；支持率（是+部分）{hr['support_rate'] * 100:.1f}%，严格支持率（是）{hr['strict_rate'] * 100:.1f}%。"
+    )
+    vr = summarize_verdict(rows)
+    vc = vr["counts"]
+    md.append("")
+    md.append(
+        f"**人工核查汇总（应否拒答）**：可作答 {vc['可作答']} 条、应拒答 {vc['应拒答']} 条、"
+        f"强答但引文支持 {vc['强答但引文支持']} 条、待填 {vr['pending']} 条。"
     )
     md.append("")
     for row in rows:
         md.append(
             f"### {row['check_id']} · {row['scheme']} · {row['question_id']}（有答案题：{row['answerable']}）\n\n"
             f"- 问题：{row['question']}\n"
-            f"- 参考答案：{row['gold_answer']}\n"
+            f"- 参考答案：{row['gold_answer'] or '（无答案）'}\n"
             f"- 模型答案：{row['model_answer']}\n"
-            f"- 引用片段：{row['cited_ids']}（gold 片段：{row['gold_ids']}，初筛：{row['auto_cited_is_gold']}）\n"
-            f"- 片段原文节选：{row['cited_evidence_excerpt']}\n"
-            f"- 人工核查结论：{row['human_supported'] or '（待填写）'}\n"
-            f"- 核查说明：{row['human_note'] or '（待填写）'}\n"
+            f"- 引用片段：{row['cited_ids']}（gold 片段：{row['gold_ids'] or '（空）'}，初筛：{row['auto_cited_is_gold']}）\n"
+            f"- 命中句窗口：{row['cited_evidence_excerpt']}\n"
+            f"- 引文是否支撑答案（human_supported）：{row['human_supported'] or '（待填写）'}\n"
+            f"- 应否拒答（answer_verdict）：{row['answer_verdict'] or '（待填写）'}\n"
+            f"- 核查说明（human_note）：{row['human_note'] or '（待填写）'}\n"
         )
     (out_dir / "citation_check.md").write_text("\n".join(md), encoding="utf-8")
     return csv_path
+
+
+# ---------------------------------------------------------------------------
+# 错例 / 图表 / 报告
+# ---------------------------------------------------------------------------
 
 
 def build_error_cases(questions, results, traces, corpus):
     by_key = {(r.question_id, r.scheme): r for r in results}
     trace_by_key = {(t["question_id"], t["scheme"]): t for t in traces}
     schemes = [s for s in SCHEME_ORDER if any(r.scheme == s for r in results)]
-    q_by_id = {q.id: q for q in questions}
 
     def case(q, s, reason):
         r = by_key[(q.id, s)]
@@ -303,7 +670,6 @@ def build_error_cases(questions, results, traces, corpus):
         }
 
     categories = {}
-    # ① 检索漏召回：gold 片段没进 Top-K，且最终答错或被误拒
     leak = []
     for q in questions:
         if q.is_impossible:
@@ -319,7 +685,6 @@ def build_error_cases(questions, results, traces, corpus):
                 leak.append(case(q, s, "gold 片段未进入 Top-K 且答案错误/误拒"))
     categories["① 检索漏召回"] = leak
 
-    # ② 上下文噪声 / 误拒答与误答：检索到了 gold 仍然答错或拒答
     noise = []
     for q in questions:
         if q.is_impossible:
@@ -335,7 +700,6 @@ def build_error_cases(questions, results, traces, corpus):
                 noise.append(case(q, s, "gold 片段已在上下文中，仍未答对"))
     categories["② 上下文噪声 / 读错证据"] = noise
 
-    # ③ 硬编答案：无答案题却被作答
     hard = []
     for q in questions:
         if not q.is_impossible:
@@ -345,7 +709,6 @@ def build_error_cases(questions, results, traces, corpus):
                 hard.append(case(q, s, "无答案题未拒答"))
     categories["③ 硬编答案（无答案题未拒答）"] = hard
 
-    # ④ 引用错指：带引用但没有任何一条引用是 gold 证据段
     wrong_cite = []
     for q in questions:
         if q.is_impossible:
@@ -440,9 +803,57 @@ def make_figure(summaries, out_dir):
         ax2.axis("off")
 
     fig.tight_layout()
-    fig_dir = out_dir / "figures"
+    fig_dir = Path(out_dir) / "figures"
     fig_dir.mkdir(parents=True, exist_ok=True)
     png = fig_dir / "scheme_compare.png"
+    fig.savefig(png, dpi=160)
+    plt.close(fig)
+    return png
+
+
+def make_tier_figure(tiers, out_dir):
+    """跨档位对比图：左=各档位三方案 EM，右=各档位三方案总正确率。"""
+    if not tiers:
+        return None
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    plt.rcParams["font.sans-serif"] = ["Microsoft YaHei", "SimHei", "Noto Sans CJK SC", "DejaVu Sans"]
+    plt.rcParams["axes.unicode_minus"] = False
+
+    labels = [t["label"] for t in tiers]
+    schemes = list(SCHEME_ORDER)
+    palette = {"A_direct": "#7f8c9b", "B_bm25": "#2f6fb3", "C_vector": "#2a9d8f"}
+    x = list(range(len(tiers)))
+    width = 0.8 / len(schemes)
+    fig, axes = plt.subplots(1, 2, figsize=(12.5, 4.2))
+    for ax, key, title in (
+        (axes[0], "em", "答案 EM（有答案题）"),
+        (axes[1], "overall_accuracy", "总正确率"),
+    ):
+        for i, s in enumerate(schemes):
+            vals = []
+            for t in tiers:
+                m = next((m for m in t.get("metrics", []) if m.get("scheme") == s), None)
+                vals.append(pct(m[key]) if m and m.get(key) is not None else 0.0)
+            ax.bar([xi + (i - (len(schemes) - 1) / 2) * width for xi in x], vals, width=width * 0.92,
+                   label=SCHEME_LABEL.get(s, s), color=palette[s])
+            for xi, v in zip(x, vals):
+                ax.text(xi + (i - (len(schemes) - 1) / 2) * width, v + 1.0, f"{v:.1f}", ha="center", fontsize=7)
+        ax.set_xticks(x)
+        ax.set_xticklabels(labels, fontsize=8, rotation=12)
+        ax.set_ylim(0, 118)
+        ax.set_ylabel("百分比 (%)")
+        ax.set_title(title, fontsize=11)
+        ax.grid(axis="y", alpha=0.3)
+        ax.spines[["top", "right"]].set_visible(False)
+    axes[1].legend(fontsize=8, frameon=False, loc="upper left", ncol=3)
+    fig.tight_layout()
+    fig_dir = Path(out_dir) / "figures"
+    fig_dir.mkdir(parents=True, exist_ok=True)
+    png = fig_dir / "tier_compare.png"
     fig.savefig(png, dpi=160)
     plt.close(fig)
     return png
@@ -452,14 +863,69 @@ def fmt_pct(x):
     return f"{pct(x):.1f}%"
 
 
-def write_metrics_md(summaries, config, meta, error_counts, citation_rows, out_dir, corpus_size, question_count):
+def _tier_table(lines, tiers):
+    if not tiers:
+        return
+    lines.append("## 新旧档位对比（同一模型 / 温度 / Prompt 骨架 / 题目集合，K 与上下文上限同步调整）")
+    lines.append("")
+    lines.append("| 档位 | 方案 | 实际 K | 上下文上限 | Recall@K | 答案 EM | 答案 F1 | 正确拒答率 | 误拒率 | 总正确率 | 平均输入 tokens | 单题成本(CNY) | 平均时延(ms) |")
+    lines.append("|---|---|---|---|---|---|---|---|---|---|---|---|---|")
+    for t in tiers:
+        conf = t.get("config", {}) or {}
+        k_val = conf.get("k", "")
+        ctx_val = conf.get("max_context_chars", "")
+        for s in t.get("metrics", []):
+            rec = s.get("recall_at_k")
+            rec_txt = "—" if rec is None else f"{rec * 100:.1f}%"
+            lines.append(
+                f"| {t['label']} | {s.get('scheme')} | {k_val} | {ctx_val} | {rec_txt} | {fmt_pct(s.get('em', 0))} | "
+                f"{fmt_pct(s.get('f1', 0))} | {fmt_pct(s.get('correct_refusal_rate', 0))} | {fmt_pct(s.get('false_refusal_rate', 0))} | "
+                f"{fmt_pct(s.get('overall_accuracy', 0))} | {s.get('avg_prompt_tokens', 0):.0f} | {s.get('avg_cost', 0):.6f} | {s.get('avg_latency_ms', 0):.0f} |"
+            )
+    lines.append("")
+
+
+def write_metrics_md(
+    summaries,
+    config,
+    meta,
+    error_counts,
+    citation_rows,
+    out_dir,
+    corpus_size,
+    question_count,
+    packing=None,
+    tiers=None,
+):
     lines = ["# 三方案评测结果", ""]
     lines.append("## 实验设置")
     lines.append("")
     lines.append(f"- 生成模型：`{config['model']}`（三方案共用，temperature={config['temperature']}，max_tokens={config['max_tokens']}，thinking=disabled）")
-    lines.append(f"- 检索条数 K = {config['k']}，上下文长度上限 = {config['max_context_chars']} 字符")
+    if meta.get("context_packing") == "truncate_per_chunk_keep_all":
+        packing_text = (
+            f"检索条数 K = {config['k']}，上下文长度上限 = {config['max_context_chars']} 字符，"
+            f"每段截断上限 = {config.get('per_chunk_chars', 800)} 字符（按段截断 + 保证保留 K 段）"
+        )
+    else:
+        packing_text = (
+            f"检索条数 K = {config['k']}，上下文长度上限 = {config['max_context_chars']} 字符"
+            "（旧档位打包方式：按排名整段丢弃放不下的片段）"
+        )
+    lines.append(f"- {packing_text}")
     lines.append(f"- 题目数：{question_count}（语料片段数：{corpus_size}）；运行时间：{meta.get('finished_at', '-')}")
-    lines.append(f"- 答案归一化：SQuAD 官方口径（小写、去标点、去冠词、压缩空白）；EM/F1 仅在 150 道有答案题上计算，拒答按答错计")
+    if packing:
+        avg_ctx = (
+            f"{packing['avg_used_context_chars']:.0f} 字符"
+            if packing.get("avg_used_context_chars") is not None
+            else "未记录（旧 trace 无字符统计）"
+        )
+        lines.append(
+            f"- 打包校验（B/C 共 {packing['n']} 条）：`len(context_ids) == K` 比例 {packing['full_k_rate'] * 100:.1f}%，"
+            f"被截断片段 {packing['truncated_chunks']} 段（截断率 {packing['truncated_rate'] * 100:.1f}%），"
+            f"被整段丢弃 {packing['dropped_chunks']} 段，平均上下文 {avg_ctx}"
+            + (f"，超预算行 {packing['budget_exceeded_rows']} 条" if packing.get("budget_exceeded_rows") else "")
+        )
+    lines.append("- 答案归一化：SQuAD 官方口径（小写、去标点、去冠词、压缩空白）；EM/F1 仅在 150 道有答案题上计算，拒答按答错计")
     lines.append("- 拒答判定：清洗后以「无法回答」开头，或整句等于常见拒答短语；拒答样本的引用编号不计入引用指标")
     lines.append("")
     lines.append("## 主指标")
@@ -489,20 +955,27 @@ def write_metrics_md(summaries, config, meta, error_counts, citation_rows, out_d
             f"{fmt_pct(c['cited_in_retrieved_rate'])} | {fmt_pct(c['evidence_hit_rate'])} |"
         )
     lines.append("")
-    hr = summarize_human_review(citation_rows)
-    hc = hr["counts"]
-    human_line = (
-        f"该指标只是自动初筛，人工核查表见 `results/citation_check.csv`（抽样 {len(citation_rows)} 条："
-        f"人工判定支持 {hc['是']} 条、部分支持 {hc['部分']} 条、不支持 {hc['否']} 条、待填 {hc['待填']} 条，"
-        f"支持率 {hr['support_rate'] * 100:.1f}%，严格支持率 {hr['strict_rate'] * 100:.1f}%）。"
-        if hr["judged"]
-        else f"该指标只是自动初筛，人工核查表见 `results/citation_check.csv`（抽样 {len(citation_rows)} 条，含待填的「是否支持」列）。"
-    )
+    if citation_rows:
+        hr = summarize_human_review(citation_rows)
+        hc = hr["counts"]
+        vr = summarize_verdict(citation_rows)
+        vc = vr["counts"]
+        lines.append(
+            f"**人工核查（引文忠实度，`human_supported`）**：抽样 {len(citation_rows)} 条，已判定 {hr['judged']} 条："
+            f"支持 {hc['是']} 条、部分支持 {hc['部分']} 条、不支持 {hc['否']} 条、待填 {hc['待填']} 条；"
+            f"支持率 {hr['support_rate'] * 100:.1f}%，严格支持率 {hr['strict_rate'] * 100:.1f}%（明细见 `citation_check.csv` / `citation_check.md`）。"
+        )
+        lines.append("")
+        lines.append(
+            f"**人工核查（应否拒答，`answer_verdict`，独立统计、与引文忠实度分开报告、不重复计分）**："
+            f"可作答 {vc['可作答']} 条、应拒答 {vc['应拒答']} 条、强答但引文支持 {vc['强答但引文支持']} 条、待填 {vr['pending']} 条。"
+        )
+        lines.append("")
     lines.append(
-        "口径：带引用作答比例 = 非拒答的有答案题中输出了至少一个 [Pxxx] 的比例；引用命中证据段比例 = 在带引用的作答中，至少有一条引用编号属于该题 gold 片段的比例；"
-        + human_line
+        "口径：带引用作答比例 = 非拒答的有答案题中输出了至少一个 [Pxxx] 的比例；引用命中证据段比例 = 在带引用的作答中，至少有一条引用编号属于该题 gold 片段的比例；该指标只是自动初筛，最终以人工核查为准。"
     )
     lines.append("")
+    _tier_table(lines, tiers)
     lines.append("## 结论摘要（自动生成，供报告撰写参考）")
     lines.append("")
     if len(summaries) >= 2:
@@ -528,7 +1001,77 @@ def write_metrics_md(summaries, config, meta, error_counts, citation_rows, out_d
         "- 错例统计：" + "；".join(f"{k} {v} 条" for k, v in error_counts.items()) + "（详见 results/error_cases.md）。"
     )
     lines.append("")
-    (out_dir / "metrics.md").write_text("\n".join(lines), encoding="utf-8")
+    (Path(out_dir) / "metrics.md").write_text("\n".join(lines), encoding="utf-8")
+
+
+# ---------------------------------------------------------------------------
+# 档位信息收集
+# ---------------------------------------------------------------------------
+
+
+def tier_display_label(name, k, ctx, packing):
+    prefix = "旧档位" if name.startswith("baseline") else ("对照" if name.startswith("tier_") else "主档位")
+    mode = "按段截断" if packing == "truncate_per_chunk_keep_all" else "整段丢弃"
+    return f"{prefix} K={k}/{ctx}（{mode}）"
+
+
+def collect_tiers(out_dir, current_summaries, tier_config, meta):
+    """读取 baseline 与 tier_* 目录的 metrics.json，加上当前档位，拼成对比表数据。"""
+    tiers = []
+    seen = set()
+    base_dir = Path(tier_config.get("baseline_results_dir", "results/baseline_k5_6000"))
+    candidates = [base_dir] + sorted(Path("results").glob("tier_*")) if Path("results").exists() else [base_dir]
+    for d in candidates:
+        if not d.exists():
+            continue
+        rp = d.resolve()
+        if rp in seen or rp == Path(out_dir).resolve():
+            continue
+        mp = d / "metrics.json"
+        if not mp.exists():
+            continue
+        try:
+            payload = json.loads(mp.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        conf = payload.get("config", {}) or {}
+        pack = (payload.get("run_meta", {}) or {}).get("context_packing")
+        k_val = conf.get("k")
+        ctx_val = conf.get("max_context_chars")
+        tiers.append(
+            {
+                "label": tier_display_label(d.name, k_val, ctx_val, pack),
+                "dir": str(d),
+                "config": {"k": k_val, "max_context_chars": ctx_val, "per_chunk_chars": conf.get("per_chunk_chars")},
+                "metrics": payload.get("metrics", []),
+            }
+        )
+        seen.add(rp)
+    tiers.append(
+        {
+            "label": tier_display_label(
+                "main" if Path(out_dir).name in ("results", "") else Path(out_dir).name,
+                tier_config["k"], tier_config["max_context_chars"], meta.get("context_packing"),
+            ),
+            "dir": str(out_dir),
+            "config": {"k": tier_config["k"], "max_context_chars": tier_config["max_context_chars"], "per_chunk_chars": tier_config.get("per_chunk_chars")},
+            "metrics": current_summaries,
+        }
+    )
+    return tiers
+
+
+def effective_tier_config(config, meta):
+    """以 run_meta 中记录的档位（k / max_context_chars / per_chunk_chars）为准，覆盖 config.json 默认值。"""
+    eff = dict(config)
+    meta = meta or {}
+    snap = meta.get("config_snapshot") or {}
+    for key in ("k", "max_context_chars", "per_chunk_chars"):
+        if key in meta:
+            eff[key] = meta[key]
+        elif key in snap:
+            eff[key] = snap[key]
+    return eff
 
 
 def main():
@@ -539,9 +1082,13 @@ def main():
     parser.add_argument("--results", default="results/results.jsonl")
     parser.add_argument("--trace", default="results/trace.jsonl")
     parser.add_argument("--out-dir", default="results")
+    parser.add_argument("--sampling", default="", choices=["", "stratified", "legacy"],
+                        help="核查表抽样方式；默认取 config.json 的 citation_check_sampling（stratified）")
+    parser.add_argument("--sample-size", type=int, default=0, help="覆写抽样条数（0=取 config）")
+    parser.add_argument("--skip-citation-check", action="store_true", help="对照档位可不生成核查表")
     args = parser.parse_args()
 
-    config = json.loads(Path(args.config).read_text(encoding="utf-8"))
+    base_config = json.loads(Path(args.config).read_text(encoding="utf-8"))
     questions = [Question(**q) for q in json.loads(Path(args.questions).read_text(encoding="utf-8"))]
     results = [QAResult(**r) for r in load_jsonl(args.results)]
     traces = load_jsonl(args.trace) if Path(args.trace).exists() else []
@@ -550,48 +1097,104 @@ def main():
     out_dir.mkdir(parents=True, exist_ok=True)
     meta_path = out_dir / "run_meta.json"
     meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else {}
+    config = effective_tier_config(base_config, meta)
+    k = int(config["k"])
 
     schemes = [s for s in SCHEME_ORDER if any(r.scheme == s for r in results)]
     summaries = []
     for scheme in schemes:
-        summary, _, _ = summarize(scheme, questions, results, traces, int(config["k"]))
+        summary, _, _ = summarize(scheme, questions, results, traces, k)
         summaries.append(summary)
+    packing = summarize_packing(traces, k)
 
-    citation_rows = build_citation_sheet(
-        schemes, questions, results, traces, corpus,
-        int(config.get("citation_check_sample_size", 40)), int(config.get("seed", 42)),
-    )
-    saved = load_human_review(out_dir / "citation_check.csv")
-    for row in citation_rows:
-        pair = saved.get((row["question_id"], row["scheme"]))
-        if pair:
-            row["human_supported"], row["human_note"] = pair
-    write_citation_sheet(citation_rows, out_dir)
+    citation_rows = []
+    sampling_info = None
+    if not args.skip_citation_check:
+        sampling = args.sampling or base_config.get("citation_check_sampling", "stratified")
+        size = args.sample_size or int(base_config.get("citation_check_sample_size", DEFAULT_STRATA_SIZE))
+        quota = base_config.get("citation_check_strata_quota") if sampling == "stratified" else None
+        seed = int(base_config.get("seed", 42))
+        saved = load_annotations([out_dir / "citation_check.csv", out_dir / "citation_check_annotated.csv"])
+        citation_rows = build_citation_sheet(
+            schemes, questions, results, traces, corpus, size, seed,
+            sampling=sampling, quota=quota, saved=saved,
+        )
+        if sampling == "stratified":
+            eff_quota = quota if quota and sum(int(v) for v in quota.values()) == size else None
+            if eff_quota is None:
+                base, rem = divmod(size, len(STRATA_ORDER))
+                eff_quota = {f"{l}|{s}": base + (1 if i < rem else 0) for i, (l, s) in enumerate(STRATA_ORDER)}
+            quota_text = " / ".join(f"{key} {int(val)}" for key, val in eff_quota.items())
+        else:
+            quota_text = "不分层（全池随机）"
+        sampling_info = {"sampling": sampling, "size": size, "seed": seed, "quota_text": quota_text}
+        write_citation_sheet(citation_rows, out_dir, sampling_info)
+
     error_md, error_counts = build_error_cases(questions, results, traces, corpus)
     (out_dir / "error_cases.md").write_text(error_md, encoding="utf-8")
     png = make_figure(summaries, out_dir)
+
+    tiers = collect_tiers(out_dir, summaries, config, meta)
+    tier_png = make_tier_figure(tiers, out_dir) if len(tiers) >= 2 else None
+
     write_metrics_md(
         summaries, config, meta, error_counts, citation_rows, out_dir,
-        len(corpus), len({q.id for q in questions}),
+        len(corpus), len({q.id for q in questions}), packing=packing, tiers=tiers,
     )
+    verdict_stats = summarize_verdict(citation_rows) if citation_rows else None
     payload = {
-        "config": config,
+        "config": {
+            "model": config.get("model"),
+            "temperature": config.get("temperature"),
+            "max_tokens": config.get("max_tokens"),
+            "k": k,
+            "max_context_chars": int(config["max_context_chars"]),
+            "per_chunk_chars": (int(config.get("per_chunk_chars", 800)) if meta.get("context_packing") == "truncate_per_chunk_keep_all" else None),
+            "context_packing": meta.get("context_packing") or "drop_whole_chunk_legacy",
+            "seed": config.get("seed"),
+        },
         "run_meta": meta,
         "metrics": summaries,
+        "packing": packing,
+        "answer_verdict_stats": verdict_stats,
         "error_counts": error_counts,
         "citation_check_rows": len(citation_rows),
         "figure": str(png),
+        "tier_figure": str(tier_png) if tier_png else None,
+        "tiers": [
+            {
+                "label": t["label"],
+                "dir": t["dir"],
+                "config": t.get("config"),
+                "metrics": [
+                    {kk: m.get(kk) for kk in ("scheme", "k", "recall_at_k", "em", "f1", "false_refusal_rate",
+                                              "correct_refusal_rate", "overall_accuracy", "avg_prompt_tokens",
+                                              "avg_cost", "avg_latency_ms")}
+                    for m in t.get("metrics", [])
+                ],
+            }
+            for t in tiers
+        ],
     }
     (out_dir / "metrics.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    print(f"评测完成：{len(summaries)} 个方案，{len(results)} 条结果")
+    print(f"评测完成：{len(summaries)} 个方案，{len(results)} 条结果（K={k}，上限={config['max_context_chars']}）")
     for s in summaries:
+        rec = s.get("recall_at_k")
+        rec_txt = f"  Recall@K={rec * 100:.1f}%" if rec is not None else ""
         print(
             f"  {s['scheme']:<9} EM={s['em']*100:.1f}%  F1={s['f1']*100:.1f}%  "
             f"误拒率={s['false_refusal_rate']*100:.1f}%  正确拒答率={s['correct_refusal_rate']*100:.1f}%  "
-            f"总正确率={s['overall_accuracy']*100:.1f}%  时延={s['avg_latency_ms']:.0f}ms  单题成本={s['avg_cost']:.6f}CNY"
+            f"总正确率={s['overall_accuracy']*100:.1f}%  时延={s['avg_latency_ms']:.0f}ms  单题成本={s['avg_cost']:.6f}CNY{rec_txt}"
         )
-    print(f"输出：{out_dir / 'metrics.md'}、citation_check.csv/md、error_cases.md、figures/{png.name}、metrics.json")
+    if packing:
+        print(f"  打包：len(context_ids)==K 比例 {packing['full_k_rate'] * 100:.1f}%，截断 {packing['truncated_chunks']} 段，丢弃 {packing['dropped_chunks']} 段")
+    if citation_rows:
+        hr = summarize_human_review(citation_rows)
+        c = hr["counts"]
+        print(f"  核查表 {len(citation_rows)} 条：人工判定 是{c['是']}/部分{c['部分']}/否{c['否']}/待填{c['待填']}，支持率 {hr['support_rate'] * 100:.1f}%")
+    extra_txt = "citation_check_template.csv / citation_check.csv / citation_check.md、" if citation_rows else ""
+    print(f"输出：{out_dir / 'metrics.md'}、{extra_txt}error_cases.md、figures/{png.name}、metrics.json")
 
 
 if __name__ == "__main__":

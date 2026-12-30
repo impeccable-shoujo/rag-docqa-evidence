@@ -5,3 +5,4 @@ data/raw/
 results/cache/
 .venv/
 *.egg-info/
+results/_mock/
