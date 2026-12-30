@@ -1,0 +1,3002 @@
+[
+  {
+    "id": "5acfc68777cf76001a685eab",
+    "question": "Who can the prime minister damand a resignation from?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Prime_minister",
+    "gold_ids": [
+      "P1314"
+    ]
+  },
+  {
+    "id": "56de4affcffd8e1900b4b7c2",
+    "question": "What's the name of Singapore's centralized institute that students can attend before university?",
+    "answer": "Millennia Institute",
+    "is_impossible": false,
+    "title": "Institute_of_technology",
+    "gold_ids": [
+      "P1385"
+    ]
+  },
+  {
+    "id": "5726a066708984140094cc32",
+    "question": "Pesticides contribute to what sort of pollution?",
+    "answer": "water pollution",
+    "is_impossible": false,
+    "title": "Pesticide",
+    "gold_ids": [
+      "P9722"
+    ]
+  },
+  {
+    "id": "5a2980b803c0e7001a3e17cb",
+    "question": "Who else is not represented by The Fund?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "United_Nations_Population_Fund",
+    "gold_ids": [
+      "P2238"
+    ]
+  },
+  {
+    "id": "572ff7df947a6a140053cea5",
+    "question": "What were dug up from the archaeological sites Kashafrud and Ganj Par in Iran?",
+    "answer": "The earliest archaeological artifacts in Iran",
+    "is_impossible": false,
+    "title": "Iran",
+    "gold_ids": [
+      "P16605"
+    ]
+  },
+  {
+    "id": "5a654145c2b11c001a425cf7",
+    "question": "Who extended personal credit to citizens?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Sumer",
+    "gold_ids": [
+      "P17056"
+    ]
+  },
+  {
+    "id": "5a3968522f14dd001ac722ef",
+    "question": "What was Everton's finish spot in 1996?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Everton_F.C.",
+    "gold_ids": [
+      "P5857"
+    ]
+  },
+  {
+    "id": "5a63296468151a001a922247",
+    "question": "What institution of mercantilism was established with Great Britain?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Southern_Europe",
+    "gold_ids": [
+      "P1756"
+    ]
+  },
+  {
+    "id": "5727dfb93acd2414000deeae",
+    "question": "Which Japanese fishing port is Galicia's second to?",
+    "answer": "Tokyo",
+    "is_impossible": false,
+    "title": "Galicia_(Spain)",
+    "gold_ids": [
+      "P11920"
+    ]
+  },
+  {
+    "id": "5728ec04ff5b5019007da957",
+    "question": "When was the early Heian?",
+    "answer": "the late 8th and early 9th centuries",
+    "is_impossible": false,
+    "title": "Samurai",
+    "gold_ids": [
+      "P13764"
+    ]
+  },
+  {
+    "id": "5a81f32e31013a001a334fc8",
+    "question": "A distinction was drawn between phonology and what?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Phonology",
+    "gold_ids": [
+      "P4864"
+    ]
+  },
+  {
+    "id": "571a96bf4faf5e1900b8aae4",
+    "question": "Most people with the surname Ashkenazi, hail from which particular community?",
+    "answer": "Syrian Jewish community",
+    "is_impossible": false,
+    "title": "Ashkenazi_Jews",
+    "gold_ids": [
+      "P7582"
+    ]
+  },
+  {
+    "id": "5a2c5ab1bfd06b001a5aeb35",
+    "question": "What town was the Missal of Duke Novak named after?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Serbo-Croatian",
+    "gold_ids": [
+      "P14080"
+    ]
+  },
+  {
+    "id": "5acebe0f32bba1001ae4b288",
+    "question": "What is the school to the world for the LSD Church?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Brigham_Young_University",
+    "gold_ids": [
+      "P8999"
+    ]
+  },
+  {
+    "id": "5ad38450604f3c001a3fe51a",
+    "question": "Laws are made by the President and approved by which body?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Separation_of_powers_under_the_United_States_Constitution",
+    "gold_ids": [
+      "P1646"
+    ]
+  },
+  {
+    "id": "5ad50e3e5b96ef001a10ab1e",
+    "question": "What does bleaching of fish release into the environment?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Paper",
+    "gold_ids": [
+      "P3119"
+    ]
+  },
+  {
+    "id": "5a0f2254d7c85000188645ab",
+    "question": "Which major river is located east of the Appalachian Mountains",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Geography_of_the_United_States",
+    "gold_ids": [
+      "P15616"
+    ]
+  },
+  {
+    "id": "5a42b1214a4859001aac72aa",
+    "question": "When was the NES-101 released in Japan?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Super_Nintendo_Entertainment_System",
+    "gold_ids": [
+      "P17014"
+    ]
+  },
+  {
+    "id": "5ad38f99604f3c001a3fe62d",
+    "question": "In what year did Forbes call Miami the country's least miserable city?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Miami",
+    "gold_ids": [
+      "P14475"
+    ]
+  },
+  {
+    "id": "5acfaf7977cf76001a685856",
+    "question": "What was the \"Strict unemployment\" figure for Namibia in 2012?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Namibia",
+    "gold_ids": [
+      "P17165"
+    ]
+  },
+  {
+    "id": "570a0ae44103511400d5951e",
+    "question": "Who imposed the Convention of Artlenburg?",
+    "answer": "Napoleon",
+    "is_impossible": false,
+    "title": "Hanover",
+    "gold_ids": [
+      "P5799"
+    ]
+  },
+  {
+    "id": "5ad13603645df0001a2d118a",
+    "question": "What country has been decreasing its support for the fossil fuel and nuclear industries?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Renewable_energy_commercialization",
+    "gold_ids": [
+      "P13942"
+    ]
+  },
+  {
+    "id": "56fa142af34c681400b0bfa4",
+    "question": "When water content increases within certain limits in wood, does is have a less or greater softening effect?",
+    "answer": "greater",
+    "is_impossible": false,
+    "title": "Wood",
+    "gold_ids": [
+      "P4653"
+    ]
+  },
+  {
+    "id": "5a3ea4655a76c5001a3a8404",
+    "question": "What is the term for the building boom erected many fine buildings?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Palermo",
+    "gold_ids": [
+      "P13969"
+    ]
+  },
+  {
+    "id": "5a5ad1eb9c0277001abe71b4",
+    "question": "Who repealed the heresey laws in the 15th century?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Heresy",
+    "gold_ids": [
+      "P1983"
+    ]
+  },
+  {
+    "id": "5ad39d84604f3c001a3fe8e3",
+    "question": "What was the reason behind these conflicts?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Pharmaceutical_industry",
+    "gold_ids": [
+      "P7626"
+    ]
+  },
+  {
+    "id": "5a7a198217ab25001a8a032a",
+    "question": "What kind of language is Swedish in US schools?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Czech_language",
+    "gold_ids": [
+      "P14738"
+    ]
+  },
+  {
+    "id": "5a7356c553a187001ae631a0",
+    "question": "What was Comcast Spotlight renamed as?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Comcast",
+    "gold_ids": [
+      "P10931"
+    ]
+  },
+  {
+    "id": "5a3bfa0acc5d22001a521c89",
+    "question": "What deprived the Shoen of manpower?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Heian_period",
+    "gold_ids": [
+      "P11358"
+    ]
+  },
+  {
+    "id": "57101252a58dae1900cd685a",
+    "question": "Whar words may people use for sexual idenity?",
+    "answer": "pansexual or polysexual,",
+    "is_impossible": false,
+    "title": "Sexual_orientation",
+    "gold_ids": [
+      "P7131"
+    ]
+  },
+  {
+    "id": "5a627c79f8d794001af1c02b",
+    "question": "When did Royal Dutch Shell try to sell its shares?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Royal_Dutch_Shell",
+    "gold_ids": [
+      "P8564"
+    ]
+  },
+  {
+    "id": "5ad1a496645df0001a2d2168",
+    "question": "What type of bulb increases uneven evaporation?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Incandescent_light_bulb",
+    "gold_ids": [
+      "P8213"
+    ]
+  },
+  {
+    "id": "5a6bb4fa4eec6b001a80a50a",
+    "question": "Aspirin is recommended for people with a high risk both cardiovascular disease and what?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Myocardial_infarction",
+    "gold_ids": [
+      "P18992"
+    ]
+  },
+  {
+    "id": "572f75bd04bcaa1900d7699a",
+    "question": "Whom did the Nizam ally with in the late 18th century?",
+    "answer": "East India Company",
+    "is_impossible": false,
+    "title": "Hyderabad",
+    "gold_ids": [
+      "P15908"
+    ]
+  },
+  {
+    "id": "5725cdb989a1e219009abefd",
+    "question": "Israeli exports reached what in 2012?",
+    "answer": "$64.74 billion",
+    "is_impossible": false,
+    "title": "Israel",
+    "gold_ids": [
+      "P7864"
+    ]
+  },
+  {
+    "id": "5a209f0b8a6e4f001aa08dde",
+    "question": "What was formed from meteoric iron using hot hammering?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Alloy",
+    "gold_ids": [
+      "P10008"
+    ]
+  },
+  {
+    "id": "5a1f561654a786001a36b26f",
+    "question": "What feature lets more than one person participate in sequence?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Videoconferencing",
+    "gold_ids": [
+      "P5991"
+    ]
+  },
+  {
+    "id": "59fb200cee36d60018400d2d",
+    "question": "In what year was the Football Association established?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "England_national_football_team",
+    "gold_ids": [
+      "P5468"
+    ]
+  },
+  {
+    "id": "56d4f9902ccc5a1400d833c3",
+    "question": "What time of the day did the quake happen?",
+    "answer": "02:28:01 PM China Standard Time",
+    "is_impossible": false,
+    "title": "2008_Sichuan_earthquake",
+    "gold_ids": [
+      "P0356"
+    ]
+  },
+  {
+    "id": "5a550f01134fea001a0e1889",
+    "question": "Who wrote Somalia's content standards?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Communications_in_Somalia",
+    "gold_ids": [
+      "P2850"
+    ]
+  },
+  {
+    "id": "57315da9497a881900248e8b",
+    "question": "Who was depicted with the Empress Zoe on a panel in the gallery of the Hagia Sophia?",
+    "answer": "Constantine Monomachos",
+    "is_impossible": false,
+    "title": "Mosaic",
+    "gold_ids": [
+      "P17665"
+    ]
+  },
+  {
+    "id": "572fca2d04bcaa1900d76d3a",
+    "question": "Did Japan and Germany work closely together prior to 1944?",
+    "answer": "little coordination",
+    "is_impossible": false,
+    "title": "Pacific_War",
+    "gold_ids": [
+      "P16459"
+    ]
+  },
+  {
+    "id": "57338b11d058e614000b5d00",
+    "question": "Where is the airport located on the island?",
+    "answer": "the north coast",
+    "is_impossible": false,
+    "title": "Saint_Barth%C3%A9lemy",
+    "gold_ids": [
+      "P18585"
+    ]
+  },
+  {
+    "id": "5a18e2249aa02b0018605efa",
+    "question": "What languages are grouped into northern and southern branches?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Iranian_languages",
+    "gold_ids": [
+      "P1573"
+    ]
+  },
+  {
+    "id": "5ad0221377cf76001a686b34",
+    "question": "Which European cities likely had populations greater than 1,000,000 in 1500?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Late_Middle_Ages",
+    "gold_ids": [
+      "P9834"
+    ]
+  },
+  {
+    "id": "5acd9e3107355d001abf4841",
+    "question": "What happened in 2008?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Florida",
+    "gold_ids": [
+      "P9097"
+    ]
+  },
+  {
+    "id": "5a79cfce17ab25001a8a00b5",
+    "question": "How many clubs never ratified the original laws of the game?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Association_football",
+    "gold_ids": [
+      "P16697"
+    ]
+  },
+  {
+    "id": "5a818f7131013a001a334caf",
+    "question": "What are NOP plants understood to be?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Cotton",
+    "gold_ids": [
+      "P9621"
+    ]
+  },
+  {
+    "id": "5727f5f53acd2414000df0db",
+    "question": "Which scientist was known for working on human cadavers?",
+    "answer": "Vesalius",
+    "is_impossible": false,
+    "title": "History_of_science",
+    "gold_ids": [
+      "P10840"
+    ]
+  },
+  {
+    "id": "5a6276a9f8d794001af1bfeb",
+    "question": "What new industries were produced by China in Somoa?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Samoa",
+    "gold_ids": [
+      "P10101"
+    ]
+  },
+  {
+    "id": "5a0cfad6f5590b0018dab6ce",
+    "question": "When must shares be spent for the foundation?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Bill_%26_Melinda_Gates_Foundation",
+    "gold_ids": [
+      "P8001"
+    ]
+  },
+  {
+    "id": "572826292ca10214002d9f1f",
+    "question": "In what year did Canada beat USA 56–7 in a Rugby World Cup qualifying match?",
+    "answer": "2006",
+    "is_impossible": false,
+    "title": "St._John%27s,_Newfoundland_and_Labrador",
+    "gold_ids": [
+      "P12758"
+    ]
+  },
+  {
+    "id": "5a6b036ba9e0c9001a4e9e61",
+    "question": "Who were sometimes permitted to attend the Archive's public ceremony?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Wayback_Machine",
+    "gold_ids": [
+      "P1405"
+    ]
+  },
+  {
+    "id": "573435f44776f41900661a8b",
+    "question": "What is the second-largest employer in Tucson?",
+    "answer": "University of Arizona",
+    "is_impossible": false,
+    "title": "Tucson,_Arizona",
+    "gold_ids": [
+      "P16119"
+    ]
+  },
+  {
+    "id": "56ce5ce6aab44d1400b886f5",
+    "question": "Where do the majority of renewable energies derive their energy from?",
+    "answer": "the Sun",
+    "is_impossible": false,
+    "title": "Solar_energy",
+    "gold_ids": [
+      "P0647"
+    ]
+  },
+  {
+    "id": "5a679e07f038b7001ab0c35b",
+    "question": "What led to a simpler Norse grammar?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Old_English",
+    "gold_ids": [
+      "P5885"
+    ]
+  },
+  {
+    "id": "5727cf924b864d1900163db2",
+    "question": "When did Darwin publish his own explanation of the question of the evolution of man and ape?",
+    "answer": "Darwin published his own explanation in the Descent of Man (1871)",
+    "is_impossible": false,
+    "title": "On_the_Origin_of_Species",
+    "gold_ids": [
+      "P11419"
+    ]
+  },
+  {
+    "id": "5ad0f537645df0001a2d08b6",
+    "question": "Where is a tower almost never found on Greek cathedrals?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Gothic_architecture",
+    "gold_ids": [
+      "P9923"
+    ]
+  },
+  {
+    "id": "5ace398732bba1001ae49f2f",
+    "question": "What organizations has YouTube filed lawsuits against?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "YouTube",
+    "gold_ids": [
+      "P17842"
+    ]
+  },
+  {
+    "id": "572a45ddaf94a219006aa91d",
+    "question": "In what century did the first Osman I organized military unit form?",
+    "answer": "13th century",
+    "is_impossible": false,
+    "title": "Ottoman_Empire",
+    "gold_ids": [
+      "P14271"
+    ]
+  },
+  {
+    "id": "570712c99e06ca38007e939c",
+    "question": "In Brazil, how much less do blacks earn compared to whites?",
+    "answer": "50%",
+    "is_impossible": false,
+    "title": "Black_people",
+    "gold_ids": [
+      "P5021"
+    ]
+  },
+  {
+    "id": "56df5fc18bc80c19004e4b4f",
+    "question": "What year did the oil crash?",
+    "answer": "1985",
+    "is_impossible": false,
+    "title": "Oklahoma_City",
+    "gold_ids": [
+      "P2146"
+    ]
+  },
+  {
+    "id": "5a515d71ce860b001aa3fd44",
+    "question": "Wat development zone was established in 1991?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Sichuan",
+    "gold_ids": [
+      "P12018"
+    ]
+  },
+  {
+    "id": "56dfb3687aa994140058dff1",
+    "question": "What kind of mattress was the President directly on?",
+    "answer": "horse-hair",
+    "is_impossible": false,
+    "title": "Alexander_Graham_Bell",
+    "gold_ids": [
+      "P2341"
+    ]
+  },
+  {
+    "id": "570f987980d9841400ab35d6",
+    "question": "What did the Sunday Times estimate Elizabeth's fortune to be in 2015?",
+    "answer": "£340 million",
+    "is_impossible": false,
+    "title": "Elizabeth_II",
+    "gold_ids": [
+      "P7072"
+    ]
+  },
+  {
+    "id": "5726e208f1498d1400e8ee93",
+    "question": "What is the most complex Chinese character?",
+    "answer": "zhé",
+    "is_impossible": false,
+    "title": "Chinese_characters",
+    "gold_ids": [
+      "P10571"
+    ]
+  },
+  {
+    "id": "5acfba2d77cf76001a685ac6",
+    "question": "When did Muawiyah dissolve the navy?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Umayyad_Caliphate",
+    "gold_ids": [
+      "P7662"
+    ]
+  },
+  {
+    "id": "57268408708984140094c89f",
+    "question": "What were the generals sent to North Korea collectively called?",
+    "answer": "the Soviet Advisory Group",
+    "is_impossible": false,
+    "title": "Korean_War",
+    "gold_ids": [
+      "P8358"
+    ]
+  },
+  {
+    "id": "5a57da08770dc0001aeefe12",
+    "question": "Who founded the Vienna Circle?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Empiricism",
+    "gold_ids": [
+      "P14687"
+    ]
+  },
+  {
+    "id": "5ad21485d7d075001a428396",
+    "question": "These mandolin are used in unpopular dance music called?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Mandolin",
+    "gold_ids": [
+      "P13417"
+    ]
+  },
+  {
+    "id": "5726b01df1498d1400e8e764",
+    "question": "What type of geography is in Raleigh?",
+    "answer": "gently rolling hills that slope eastward toward the state's flat coastal plain.",
+    "is_impossible": false,
+    "title": "Raleigh,_North_Carolina",
+    "gold_ids": [
+      "P10317"
+    ]
+  },
+  {
+    "id": "5a8610bfb4e223001a8e7439",
+    "question": "What is the only type of meat that is eaten in the world?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Poultry",
+    "gold_ids": [
+      "P8095"
+    ]
+  },
+  {
+    "id": "5ad0e84f645df0001a2d0816",
+    "question": "In what year did the Home Office loosen rules for granting work permits?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Premier_League",
+    "gold_ids": [
+      "P16364"
+    ]
+  },
+  {
+    "id": "56dfb9227aa994140058e07a",
+    "question": "what does an isp do?",
+    "answer": "provides services for accessing, using, the Internet",
+    "is_impossible": false,
+    "title": "Internet_service_provider",
+    "gold_ids": [
+      "P2450"
+    ]
+  },
+  {
+    "id": "5ad14c7f645df0001a2d1659",
+    "question": "Below what temperature is U2C3 unstable?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Uranium",
+    "gold_ids": [
+      "P7015"
+    ]
+  },
+  {
+    "id": "570d0efcb3d812140066d3b1",
+    "question": "Who does the Islamic religion hold to be the One, Unique God?",
+    "answer": "Allah",
+    "is_impossible": false,
+    "title": "Mary_(mother_of_Jesus)",
+    "gold_ids": [
+      "P6380"
+    ]
+  },
+  {
+    "id": "5ad0c831645df0001a2d030a",
+    "question": "How many stores was J. C. Penny operating in 1903?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Department_store",
+    "gold_ids": [
+      "P9046"
+    ]
+  },
+  {
+    "id": "571b3d469499d21900609c34",
+    "question": "What are some bitumen emulsions blended with to make a low-cost product?",
+    "answer": "recycled",
+    "is_impossible": false,
+    "title": "Asphalt",
+    "gold_ids": [
+      "P7689"
+    ]
+  },
+  {
+    "id": "56f7fdf7aef2371900625d42",
+    "question": "What doctrine was overturned by Mabo v Queensland establishing the concept of native title?",
+    "answer": "terra nullius",
+    "is_impossible": false,
+    "title": "Treaty",
+    "gold_ids": [
+      "P3946"
+    ]
+  },
+  {
+    "id": "572ac228111d821400f38d2e",
+    "question": "What paper serves the LGBT community?",
+    "answer": "Philadelphia Gay News",
+    "is_impossible": false,
+    "title": "Philadelphia",
+    "gold_ids": [
+      "P14546"
+    ]
+  },
+  {
+    "id": "5706f38e9e06ca38007e923b",
+    "question": "Capital letters refer to which case of letter?",
+    "answer": "larger upper",
+    "is_impossible": false,
+    "title": "Letter_case",
+    "gold_ids": [
+      "P5360"
+    ]
+  },
+  {
+    "id": "56f8dfe39b226e1400dd1159",
+    "question": "Where were the piratical kingdoms from?",
+    "answer": "Barbary Coast",
+    "is_impossible": false,
+    "title": "Near_East",
+    "gold_ids": [
+      "P4464"
+    ]
+  },
+  {
+    "id": "570d6f14fed7b91900d460ee",
+    "question": "What kind of gunfire is the M249 SAW generally used for?",
+    "answer": "suppressive fire",
+    "is_impossible": false,
+    "title": "United_States_Army",
+    "gold_ids": [
+      "P6749"
+    ]
+  },
+  {
+    "id": "5a11111906e79900185c3520",
+    "question": "What remains unloved until 2008?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Digimon",
+    "gold_ids": [
+      "P10893"
+    ]
+  },
+  {
+    "id": "5a63abd47f3c80001a150b01",
+    "question": "What modern ethnic group was formed by 6 migrating tribes?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Germans",
+    "gold_ids": [
+      "P8918"
+    ]
+  },
+  {
+    "id": "5a36f03795360f001af1b363",
+    "question": "What was March 22 the latest date for?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Gregorian_calendar",
+    "gold_ids": [
+      "P6015"
+    ]
+  },
+  {
+    "id": "5726b836dd62a815002e8e0e",
+    "question": "Who thought Burke's trial of Hastings was a moral foundation of the British Empire?",
+    "answer": "Piers Brendon",
+    "is_impossible": false,
+    "title": "Edmund_Burke",
+    "gold_ids": [
+      "P10085"
+    ]
+  },
+  {
+    "id": "5ad36236604f3c001a3fdf85",
+    "question": "What year did the Blackstone Group express interest in selling Dell?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Dell",
+    "gold_ids": [
+      "P7193"
+    ]
+  },
+  {
+    "id": "5a3a17452f14dd001ac726ee",
+    "question": "What does it mean when closely related species exhibit greater strength and resilience than their parents?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Mammal",
+    "gold_ids": [
+      "P8599"
+    ]
+  },
+  {
+    "id": "5727c9722ca10214002d9635",
+    "question": "What do the external drives typically include?",
+    "answer": "a \"translating device\"",
+    "is_impossible": false,
+    "title": "USB",
+    "gold_ids": [
+      "P11953"
+    ]
+  },
+  {
+    "id": "57060f3f52bb891400689830",
+    "question": "What is the name of the newspaper with the most varied political support in British history?",
+    "answer": "The Times",
+    "is_impossible": false,
+    "title": "The_Times",
+    "gold_ids": [
+      "P5068"
+    ]
+  },
+  {
+    "id": "5aced46132bba1001ae4b63b",
+    "question": "How many purges resulted in the expulsion of nearly 100,000 people?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Tajikistan",
+    "gold_ids": [
+      "P18596"
+    ]
+  },
+  {
+    "id": "572cbacef182dd1900d7c832",
+    "question": "What did the Federal Rules of Civil Procedure abolish?",
+    "answer": "The old English division between common law and equity courts",
+    "is_impossible": false,
+    "title": "Law_of_the_United_States",
+    "gold_ids": [
+      "P9491"
+    ]
+  },
+  {
+    "id": "57279242f1498d1400e8fc7d",
+    "question": "Who decided to remove the 1945 entrance stipulation?",
+    "answer": "A. J. Ayer",
+    "is_impossible": false,
+    "title": "Eton_College",
+    "gold_ids": [
+      "P11820"
+    ]
+  },
+  {
+    "id": "5a8cd3b0fd22b3001a8d8efc",
+    "question": "What was the look of the colonies based on?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "United_States_dollar",
+    "gold_ids": [
+      "P5748"
+    ]
+  },
+  {
+    "id": "5ad1696b645df0001a2d1a3a",
+    "question": "In the earlier half of her reign, what happened to her popularity?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Queen_Victoria",
+    "gold_ids": [
+      "P7709"
+    ]
+  },
+  {
+    "id": "5a68ec628476ee001a58a896",
+    "question": "When did Bain Capital become incorporated?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "IBM",
+    "gold_ids": [
+      "P14158"
+    ]
+  },
+  {
+    "id": "5a772f272d6d7f001a4a9f4f",
+    "question": "Why did Slavadorians come to Mexico?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Spanish_language_in_the_United_States",
+    "gold_ids": [
+      "P15289"
+    ]
+  },
+  {
+    "id": "56cf7c234df3c31400b0d832",
+    "question": "When was the first time Liszt and Chopin performed together?",
+    "answer": "2 April 1833",
+    "is_impossible": false,
+    "title": "Frédéric_Chopin",
+    "gold_ids": [
+      "P0090"
+    ]
+  },
+  {
+    "id": "5732172e0fdd8d15006c677f",
+    "question": "What was Greece's 2011 trade surplus?",
+    "answer": "10,712.342 million US$",
+    "is_impossible": false,
+    "title": "Economy_of_Greece",
+    "gold_ids": [
+      "P18005"
+    ]
+  },
+  {
+    "id": "5728b21f2ca10214002da5f5",
+    "question": "What year did most Estonians join the Germans after a new Soviet threat was emerging?",
+    "answer": "1944",
+    "is_impossible": false,
+    "title": "Estonia",
+    "gold_ids": [
+      "P13250"
+    ]
+  },
+  {
+    "id": "57312435497a881900248ba4",
+    "question": "Why does a sky turn red when the evening comes?",
+    "answer": "Rayleigh scattering",
+    "is_impossible": false,
+    "title": "Red",
+    "gold_ids": [
+      "P17534"
+    ]
+  },
+  {
+    "id": "572a9adaf75d5e190021fb86",
+    "question": "Which entities have the capability to refer a bill to the Supreme Court?",
+    "answer": "Advocate General for Scotland, the Lord Advocate, the Attorney General or the Secretary of State",
+    "is_impossible": false,
+    "title": "Royal_assent",
+    "gold_ids": [
+      "P12880"
+    ]
+  },
+  {
+    "id": "5a122d7e6614be00188f2494",
+    "question": "What type of game is used to provide immature entertainment?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Exhibition_game",
+    "gold_ids": [
+      "P12328"
+    ]
+  },
+  {
+    "id": "5a1de6524ea40d0018b06fe1",
+    "question": "What does Cantonese have more of among Chinese varieties?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Hokkien",
+    "gold_ids": [
+      "P8637"
+    ]
+  },
+  {
+    "id": "5706c6190eeca41400aa0e23",
+    "question": "Who do abmigrating birds return with?",
+    "answer": "the new population",
+    "is_impossible": false,
+    "title": "Bird_migration",
+    "gold_ids": [
+      "P5175"
+    ]
+  },
+  {
+    "id": "5a5676156349e2001acdcd8f",
+    "question": "How many minutes could Sony's 1976 optical digital disk play?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Compact_disc",
+    "gold_ids": [
+      "P15637"
+    ]
+  },
+  {
+    "id": "5a86f15c1d3cee001a6a105b",
+    "question": "How often do lipids divide?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Tuberculosis",
+    "gold_ids": [
+      "P10950"
+    ]
+  },
+  {
+    "id": "5719d3af4faf5e1900b8a812",
+    "question": "When was ship building the economic master in Seattle?",
+    "answer": "World War I",
+    "is_impossible": false,
+    "title": "Seattle",
+    "gold_ids": [
+      "P7425"
+    ]
+  },
+  {
+    "id": "5a3b65f83ff257001ab8445a",
+    "question": "Under rule along whose efforts can government stifle?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Rule_of_law",
+    "gold_ids": [
+      "P12287"
+    ]
+  },
+  {
+    "id": "57284ab33acd2414000df8b3",
+    "question": "By what age had many small states covered the subcontinent?",
+    "answer": "later Vedic Age",
+    "is_impossible": false,
+    "title": "History_of_India",
+    "gold_ids": [
+      "P12496"
+    ]
+  },
+  {
+    "id": "5a73cdc442eae6001a3899ea",
+    "question": "What color was chosen by the Democratic Party before 2000?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Political_party",
+    "gold_ids": [
+      "P11741"
+    ]
+  },
+  {
+    "id": "56d114ae17492d1400aab8be",
+    "question": "What percentage of Manhattan residents own an automobile?",
+    "answer": "22%",
+    "is_impossible": false,
+    "title": "New_York_City",
+    "gold_ids": [
+      "P0545"
+    ]
+  },
+  {
+    "id": "572f2b31947a6a140053c7e7",
+    "question": "How many narrow-gauge lines in Slovakia?",
+    "answer": "two",
+    "is_impossible": false,
+    "title": "Railway_electrification_system",
+    "gold_ids": [
+      "P15252"
+    ]
+  },
+  {
+    "id": "5a8dcd58df8bba001a0f9c53",
+    "question": "Which New England city did Feynman visit his wife in?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Richard_Feynman",
+    "gold_ids": [
+      "P14951"
+    ]
+  },
+  {
+    "id": "5a8c7c73fd22b3001a8d88f9",
+    "question": "Why do critics prefer the newest witnesses?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Textual_criticism",
+    "gold_ids": [
+      "P11561"
+    ]
+  },
+  {
+    "id": "5ad2858fd7d075001a4298a5",
+    "question": "How many Jews survived in the Warsa Ghetto?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Molotov%E2%80%93Ribbentrop_Pact",
+    "gold_ids": [
+      "P10750"
+    ]
+  },
+  {
+    "id": "5731f0f0b9d445190005e6cc",
+    "question": "How many Methodists are there in the world today?",
+    "answer": "approximately 80 million",
+    "is_impossible": false,
+    "title": "Protestantism",
+    "gold_ids": [
+      "P17930"
+    ]
+  },
+  {
+    "id": "5acebc0a32bba1001ae4b236",
+    "question": "Whose philosophy repelled Peel?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Police",
+    "gold_ids": [
+      "P18512"
+    ]
+  },
+  {
+    "id": "5ad26b1ed7d075001a42933c",
+    "question": "On which basis is the distinction between language and dialect more often made?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Dialect",
+    "gold_ids": [
+      "P3495"
+    ]
+  },
+  {
+    "id": "572826224b864d19001645a6",
+    "question": "What sound formatting do DVDs use?",
+    "answer": "Dolby Digital audio in digital form",
+    "is_impossible": false,
+    "title": "LaserDisc",
+    "gold_ids": [
+      "P12996"
+    ]
+  },
+  {
+    "id": "5708085c9e06ca38007e951d",
+    "question": "What would believers do when they had a problem?",
+    "answer": "write their concerns and send them to his deputy",
+    "is_impossible": false,
+    "title": "Imamah_(Shia_doctrine)",
+    "gold_ids": [
+      "P5443"
+    ]
+  },
+  {
+    "id": "57096b77ed30961900e840d9",
+    "question": "The pitch ratio between any two successive notes is?",
+    "answer": "the twelfth root of two",
+    "is_impossible": false,
+    "title": "Pitch_(music)",
+    "gold_ids": [
+      "P5451"
+    ]
+  },
+  {
+    "id": "5a5e596a5bc9f4001a75af13",
+    "question": "What study did Mimamsa thwart?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Hindu_philosophy",
+    "gold_ids": [
+      "P11705"
+    ]
+  },
+  {
+    "id": "5acd46eb07355d001abf3bda",
+    "question": "What dictionary has under 3000 words?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Estonian_language",
+    "gold_ids": [
+      "P3089"
+    ]
+  },
+  {
+    "id": "56e18bfbe3433e1400422fb4",
+    "question": "What is the vowel system of Catalan?",
+    "answer": "Vulgar Latin",
+    "is_impossible": false,
+    "title": "Catalan_language",
+    "gold_ids": [
+      "P2897"
+    ]
+  },
+  {
+    "id": "5a32e95abd0d7f001aef94fa",
+    "question": "What is one thing the FACA peace agreement called for when signed in April 2007?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Central_African_Republic",
+    "gold_ids": [
+      "P12955"
+    ]
+  },
+  {
+    "id": "570c68b4b3d812140066d1e1",
+    "question": "What did John do during the truce of 1206-1208?",
+    "answer": "focused on building up his financial and military resources",
+    "is_impossible": false,
+    "title": "John,_King_of_England",
+    "gold_ids": [
+      "P6518"
+    ]
+  },
+  {
+    "id": "5a3975a52f14dd001ac72344",
+    "question": "What is excluded from the cultural heritage of a society?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Culture",
+    "gold_ids": [
+      "P12216"
+    ]
+  },
+  {
+    "id": "570df4f00dc6ce1900204d64",
+    "question": "What percentage of adolescents reported experiencing psychological aggression?",
+    "answer": "a quarter to a third",
+    "is_impossible": false,
+    "title": "Adolescence",
+    "gold_ids": [
+      "P6896"
+    ]
+  },
+  {
+    "id": "5ad0b90e645df0001a2d0174",
+    "question": "Who rejected the HDI?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Human_Development_Index",
+    "gold_ids": [
+      "P1707"
+    ]
+  },
+  {
+    "id": "5a0e03c1d7c85000188644df",
+    "question": "What is SeHCAT syndrome?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Diarrhea",
+    "gold_ids": [
+      "P14407"
+    ]
+  },
+  {
+    "id": "5acee01332bba1001ae4b80b",
+    "question": "What was the Biblical land monster that Neptune is named in Hebrew?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Neptune",
+    "gold_ids": [
+      "P15218"
+    ]
+  },
+  {
+    "id": "5a7a3c9517ab25001a8a03f1",
+    "question": "Which room does not allow visits by Tsar Nicolas I of Russia?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Buckingham_Palace",
+    "gold_ids": [
+      "P8166"
+    ]
+  },
+  {
+    "id": "56d1073817492d1400aab786",
+    "question": "Who wrote the novel To Kill a Mockingbird?",
+    "answer": "Harper Lee",
+    "is_impossible": false,
+    "title": "To_Kill_a_Mockingbird",
+    "gold_ids": [
+      "P0581"
+    ]
+  },
+  {
+    "id": "56dfa9c67aa994140058dfb3",
+    "question": "What devised a method where kerosene could be distilled from petroleum?",
+    "answer": "Dr. Abraham Gesner",
+    "is_impossible": false,
+    "title": "Lighting",
+    "gold_ids": [
+      "P1628"
+    ]
+  },
+  {
+    "id": "573055ee8ab72b1400f9c481",
+    "question": "Who claimed that the Windows 8 would allow the US Government to spy on its users?",
+    "answer": "Ni Guangnan",
+    "is_impossible": false,
+    "title": "Windows_8",
+    "gold_ids": [
+      "P16881"
+    ]
+  },
+  {
+    "id": "572b720e34ae481900deae1d",
+    "question": "In what section was Descartes criticized?",
+    "answer": "Paralogisms of Pure Reason",
+    "is_impossible": false,
+    "title": "Idealism",
+    "gold_ids": [
+      "P14709"
+    ]
+  },
+  {
+    "id": "5acd29d707355d001abf3769",
+    "question": "In pinyin, tenuis consonants are written how?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Aspirated_consonant",
+    "gold_ids": [
+      "P2612"
+    ]
+  },
+  {
+    "id": "5ad4123d604f3c001a40022e",
+    "question": "Which state had the most pilots per capita than any other UN state?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Alaska",
+    "gold_ids": [
+      "P13340"
+    ]
+  },
+  {
+    "id": "5a51c016b308da001a5a236b",
+    "question": "What has the Japanese community helped develope?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Southeast_Asia",
+    "gold_ids": [
+      "P8961"
+    ]
+  },
+  {
+    "id": "572678caf1498d1400e8e0dd",
+    "question": "What areas of study is wrestling talked about in?",
+    "answer": "theatre, sociology, performance, and media",
+    "is_impossible": false,
+    "title": "Professional_wrestling",
+    "gold_ids": [
+      "P8708"
+    ]
+  },
+  {
+    "id": "56f8e1cd9b226e1400dd1179",
+    "question": "Who left the country after Guinea-Bissau gained independence?",
+    "answer": "Portuguese nationals",
+    "is_impossible": false,
+    "title": "Guinea-Bissau",
+    "gold_ids": [
+      "P4328"
+    ]
+  },
+  {
+    "id": "5a5a34089c0277001abe70ac",
+    "question": "What did hard rock replace as a mainstream genre?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Hard_rock",
+    "gold_ids": [
+      "P6114"
+    ]
+  },
+  {
+    "id": "570c31776b8089140040fc04",
+    "question": "Under whose direction was there disappointment?",
+    "answer": "Gaspart",
+    "is_impossible": false,
+    "title": "FC_Barcelona",
+    "gold_ids": [
+      "P6259"
+    ]
+  },
+  {
+    "id": "57279b10ff5b5019007d90d4",
+    "question": "What do some scholars agress is the \"disease\" of child labour?",
+    "answer": "poverty",
+    "is_impossible": false,
+    "title": "Child_labour",
+    "gold_ids": [
+      "P11267"
+    ]
+  },
+  {
+    "id": "57278f77f1498d1400e8fc1c",
+    "question": "Do people look forward to Cinderella matches?",
+    "answer": "where lower ranked teams beat higher placed opposition, known as \"giant killings\", is much anticipated by the public",
+    "is_impossible": false,
+    "title": "FA_Cup",
+    "gold_ids": [
+      "P11049"
+    ]
+  },
+  {
+    "id": "5ad25df6d7d075001a428f09",
+    "question": "What does not guide Christians to acknowledge that are are nothing without God?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Dominican_Order",
+    "gold_ids": [
+      "P11796"
+    ]
+  },
+  {
+    "id": "570e67880dc6ce190020502b",
+    "question": "When did John Lennon return his MBE insignia?",
+    "answer": "25 November 1969",
+    "is_impossible": false,
+    "title": "Order_of_the_British_Empire",
+    "gold_ids": [
+      "P7033"
+    ]
+  },
+  {
+    "id": "56f97eb89e9bad19000a09c3",
+    "question": "What type of animal has a sense that adapted into sonar?",
+    "answer": "bats",
+    "is_impossible": false,
+    "title": "Brain",
+    "gold_ids": [
+      "P4434"
+    ]
+  },
+  {
+    "id": "573072ae396df91900096112",
+    "question": "What roles have interpreters occasionally played in history?",
+    "answer": "crucial",
+    "is_impossible": false,
+    "title": "Translation",
+    "gold_ids": [
+      "P16927"
+    ]
+  },
+  {
+    "id": "572f950ca23a5019007fc7a7",
+    "question": "When did the suffering of the Jews begin?",
+    "answer": "before the war even started",
+    "is_impossible": false,
+    "title": "Modern_history",
+    "gold_ids": [
+      "P15760"
+    ]
+  },
+  {
+    "id": "5ad428f1604f3c001a400924",
+    "question": "What does FFI stand for?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Bermuda",
+    "gold_ids": [
+      "P10639"
+    ]
+  },
+  {
+    "id": "56df53fe96943c1400a5d3c7",
+    "question": "When was the current name for Russia added to the Russian constitution?",
+    "answer": "April 21, 1992",
+    "is_impossible": false,
+    "title": "Russian_Soviet_Federative_Socialist_Republic",
+    "gold_ids": [
+      "P2255"
+    ]
+  },
+  {
+    "id": "5ad4105d604f3c001a4001a2",
+    "question": "During the speech, Truman made the statement that each man shouldn't be guaranteed what?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Affirmative_action_in_the_United_States",
+    "gold_ids": [
+      "P10984"
+    ]
+  },
+  {
+    "id": "5705edea52bb8914006896d4",
+    "question": "What is New Delhi's rank in Mercer's 2015 quality of living survey?",
+    "answer": "154",
+    "is_impossible": false,
+    "title": "New_Delhi",
+    "gold_ids": [
+      "P5092"
+    ]
+  },
+  {
+    "id": "5733b22f4776f41900661075",
+    "question": "What is a human universal?",
+    "answer": "kinship",
+    "is_impossible": false,
+    "title": "Anthropology",
+    "gold_ids": [
+      "P18690"
+    ]
+  },
+  {
+    "id": "5726fc9f5951b619008f841c",
+    "question": "Do tidewater glaciers calve above or below sea level?",
+    "answer": "above",
+    "is_impossible": false,
+    "title": "Glacier",
+    "gold_ids": [
+      "P10900"
+    ]
+  },
+  {
+    "id": "5726a73df1498d1400e8e62f",
+    "question": "What is the name of the mountain at Norfolk Island's highest point?",
+    "answer": "Mount Bates",
+    "is_impossible": false,
+    "title": "Norfolk_Island",
+    "gold_ids": [
+      "P10025"
+    ]
+  },
+  {
+    "id": "570a58de6d058f1900182d7d",
+    "question": "What is emotion frequently responsible for driving?",
+    "answer": "motivation",
+    "is_impossible": false,
+    "title": "Emotion",
+    "gold_ids": [
+      "P5807"
+    ]
+  },
+  {
+    "id": "57101180b654c5140001f7b0",
+    "question": "What percentage of murderers in California are given the death penalty and subsequently executed?",
+    "answer": "1",
+    "is_impossible": false,
+    "title": "Capital_punishment_in_the_United_States",
+    "gold_ids": [
+      "P7234"
+    ]
+  },
+  {
+    "id": "5a515229ce860b001aa3fd0d",
+    "question": "What act allowed the reduction of the area for the united Mecklenburg-Schwerin and Mecklenburg-Strelitz?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "States_of_Germany",
+    "gold_ids": [
+      "P13852"
+    ]
+  },
+  {
+    "id": "5a36a08095360f001af1b2d9",
+    "question": "Who established the Oireachtas?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "George_VI",
+    "gold_ids": [
+      "P13049"
+    ]
+  },
+  {
+    "id": "5ad55fe75b96ef001a10ad02",
+    "question": "What did new architecture on the Mac OS line make necessary?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Macintosh",
+    "gold_ids": [
+      "P6532"
+    ]
+  },
+  {
+    "id": "5a835a15e60761001a2eb608",
+    "question": "How much money was the move estimated to save over the next 15 years?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "BBC_Television",
+    "gold_ids": [
+      "P1791"
+    ]
+  },
+  {
+    "id": "5a3ae5cc3ff257001ab8430f",
+    "question": "How is unit nucleus volume calculated?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Planck_constant",
+    "gold_ids": [
+      "P13911"
+    ]
+  },
+  {
+    "id": "5706e1209e06ca38007e91d7",
+    "question": "What are the four factors that determine how the body reacts to an antigen?",
+    "answer": "person's age, antigen type, maternal factors and the area",
+    "is_impossible": false,
+    "title": "Immunology",
+    "gold_ids": [
+      "P5243"
+    ]
+  },
+  {
+    "id": "56e7b49000c9c71400d77529",
+    "question": "Which university library is larger than Nanjing University Library?",
+    "answer": "Peking University Library",
+    "is_impossible": false,
+    "title": "Nanjing",
+    "gold_ids": [
+      "P3412"
+    ]
+  },
+  {
+    "id": "5a4e8efb755ab9001a10f4f4",
+    "question": "What did airport construction eliminate in the 1970's?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Airport",
+    "gold_ids": [
+      "P16952"
+    ]
+  },
+  {
+    "id": "570d8eabfed7b91900d4620d",
+    "question": "The impact and time types of what were analyzed?",
+    "answer": "Fuzing options",
+    "is_impossible": false,
+    "title": "Anti-aircraft_warfare",
+    "gold_ids": [
+      "P6610"
+    ]
+  },
+  {
+    "id": "5a284d38d1a287001a6d0b2b",
+    "question": "Which groups refused to experiment in music?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Post-punk",
+    "gold_ids": [
+      "P14847"
+    ]
+  },
+  {
+    "id": "5a7b898021c2de001afea11a",
+    "question": "Grey-box testing involves having knowledge of external data structures and what else?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Software_testing",
+    "gold_ids": [
+      "P13823"
+    ]
+  },
+  {
+    "id": "5a2d5d6df28ef0001a5264e6",
+    "question": "How many people under 65 are there in Santa Monica?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Santa_Monica,_California",
+    "gold_ids": [
+      "P15964"
+    ]
+  },
+  {
+    "id": "5a6687f8f038b7001ab0bf64",
+    "question": "What is more sensitive to reducing size in luminance than variations in color?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Data_compression",
+    "gold_ids": [
+      "P9641"
+    ]
+  },
+  {
+    "id": "5726ad27f1498d1400e8e6e0",
+    "question": "Who introduced the idea that cells could be grown in vitro?",
+    "answer": "Gottlieb Haberlandt",
+    "is_impossible": false,
+    "title": "Botany",
+    "gold_ids": [
+      "P9354"
+    ]
+  },
+  {
+    "id": "5a8ce175fd22b3001a8d8fa6",
+    "question": "What was assumed until the middle of the 1960s?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Memory",
+    "gold_ids": [
+      "P7488"
+    ]
+  },
+  {
+    "id": "5a8cae39fd22b3001a8d8d22",
+    "question": "Who do Christians believe created the universe?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Crucifixion_of_Jesus",
+    "gold_ids": [
+      "P11523"
+    ]
+  },
+  {
+    "id": "56cf71dc4df3c31400b0d7ad",
+    "question": "Who did Kanye tour alongside of in order to promote the efforts of Yeezus?",
+    "answer": "Kendrick Lamar",
+    "is_impossible": false,
+    "title": "Kanye_West",
+    "gold_ids": [
+      "P0721"
+    ]
+  },
+  {
+    "id": "5727a9fa4b864d19001639e7",
+    "question": "What was the second time period that a significant change began to happen in Cubism?",
+    "answer": "between 1917 and 1920",
+    "is_impossible": false,
+    "title": "Cubism",
+    "gold_ids": [
+      "P9962"
+    ]
+  },
+  {
+    "id": "5a3c7e32cc5d22001a521dda",
+    "question": "What did Richard Dawkins believe was difficult to prove?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "God",
+    "gold_ids": [
+      "P13147"
+    ]
+  },
+  {
+    "id": "59d2a2d72763a60018284144",
+    "question": "In what decade did schools start offering home economics courses?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Great_Plains",
+    "gold_ids": [
+      "P6127"
+    ]
+  },
+  {
+    "id": "5727ad89ff5b5019007d9261",
+    "question": "What caused the constant linear velocity?",
+    "answer": "Noel Pemberton Billing's patented add-on governor device",
+    "is_impossible": false,
+    "title": "Gramophone_record",
+    "gold_ids": [
+      "P11610"
+    ]
+  },
+  {
+    "id": "570d1f63b3d812140066d44b",
+    "question": "What building attracted merchants from other countries to Valencia?",
+    "answer": "Silk Exchange",
+    "is_impossible": false,
+    "title": "Valencia",
+    "gold_ids": [
+      "P6672"
+    ]
+  },
+  {
+    "id": "5ad2d6c9d7d075001a42a428",
+    "question": "Who does Christian note disparities among?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Christian",
+    "gold_ids": [
+      "P2061"
+    ]
+  },
+  {
+    "id": "5ad16b34645df0001a2d1a88",
+    "question": "In printers and copiers, what don't stepper motors move?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Electric_motor",
+    "gold_ids": [
+      "P10202"
+    ]
+  },
+  {
+    "id": "5a826083e60761001a2eb221",
+    "question": "In what month of the year does a longer version of Badly Drawn Boy appear?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Turner_Classic_Movies",
+    "gold_ids": [
+      "P11688"
+    ]
+  },
+  {
+    "id": "56d4ee342ccc5a1400d8336d",
+    "question": "Which Emporio Armani fragrance did Beyoncé promote in 2007?",
+    "answer": "Diamonds",
+    "is_impossible": false,
+    "title": "Beyoncé",
+    "gold_ids": [
+      "P0057"
+    ]
+  },
+  {
+    "id": "5a7ea02948f7d9001a063784",
+    "question": "How long has road bowling been played in Cork?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Cork_(city)",
+    "gold_ids": [
+      "P11883"
+    ]
+  },
+  {
+    "id": "57268034708984140094c819",
+    "question": "When did Britain sign the Washington Naval Treaty?",
+    "answer": "1922",
+    "is_impossible": false,
+    "title": "British_Empire",
+    "gold_ids": [
+      "P9321"
+    ]
+  },
+  {
+    "id": "572f4bcd04bcaa1900d76821",
+    "question": "Who is in charge of the day to day operation of the CIA?",
+    "answer": "The Executive Director",
+    "is_impossible": false,
+    "title": "Central_Intelligence_Agency",
+    "gold_ids": [
+      "P16010"
+    ]
+  },
+  {
+    "id": "56cc52186d243a140015ef03",
+    "question": "What did Khubilai claim for a while?",
+    "answer": "universal rule",
+    "is_impossible": false,
+    "title": "Sino-Tibetan_relations_during_the_Ming_dynasty",
+    "gold_ids": [
+      "P0157"
+    ]
+  },
+  {
+    "id": "5ace939432bba1001ae4aaae",
+    "question": "What is not considered an important characteristic?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Printed_circuit_board",
+    "gold_ids": [
+      "P16273"
+    ]
+  },
+  {
+    "id": "572e8e84dfa6aa1500f8d123",
+    "question": "What was Britain's obligation to Hanover if colonial expansion via war with France was to be resumed?",
+    "answer": "Hanover had to be secured against Franco-Prussian attack",
+    "is_impossible": false,
+    "title": "Seven_Years%27_War",
+    "gold_ids": [
+      "P14890"
+    ]
+  },
+  {
+    "id": "56e7334700c9c71400d76ef5",
+    "question": "In addition to much of the state of Arizona, what U.S. state does not ever change their clocks for DST?",
+    "answer": "Hawaii",
+    "is_impossible": false,
+    "title": "Daylight_saving_time",
+    "gold_ids": [
+      "P3192"
+    ]
+  },
+  {
+    "id": "57264dedf1498d1400e8db8e",
+    "question": "When was the Berne Convention?",
+    "answer": "1886",
+    "is_impossible": false,
+    "title": "Intellectual_property",
+    "gold_ids": [
+      "P9050"
+    ]
+  },
+  {
+    "id": "5ad34b7b604f3c001a3fdc9e",
+    "question": "What did Wii offer that PS3 could compete with?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "PlayStation_3",
+    "gold_ids": [
+      "P12860"
+    ]
+  },
+  {
+    "id": "5acf637c77cf76001a684d20",
+    "question": "What is the name of a traditional American song that is not associated with KU?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "University_of_Kansas",
+    "gold_ids": [
+      "P3352"
+    ]
+  },
+  {
+    "id": "5731b9d9b9d445190005e4c5",
+    "question": "What approach was not the only one taken in the 18th century?",
+    "answer": "Jefferson and Madison's",
+    "is_impossible": false,
+    "title": "Separation_of_church_and_state_in_the_United_States",
+    "gold_ids": [
+      "P17861"
+    ]
+  },
+  {
+    "id": "5731450de6313a140071cda3",
+    "question": "What is the EC-130H used for by the US Air Force?",
+    "answer": "Electronic Warfare/Jamming",
+    "is_impossible": false,
+    "title": "United_States_Air_Force",
+    "gold_ids": [
+      "P17262"
+    ]
+  },
+  {
+    "id": "5a552a0c134fea001a0e19a5",
+    "question": "Other Canadian broadcasters accounted for how many of the rebroadcast transmitters?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "CBC_Television",
+    "gold_ids": [
+      "P14103"
+    ]
+  },
+  {
+    "id": "5a77acd1b73996001af5a4ef",
+    "question": "What type of epistemology served as the foundation of knowledge constructions and training students in universities?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "University",
+    "gold_ids": [
+      "P17734"
+    ]
+  },
+  {
+    "id": "5a74d91142eae6001a389afc",
+    "question": "What was blue a symbol of in ancient Egypt?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Green",
+    "gold_ids": [
+      "P13993"
+    ]
+  },
+  {
+    "id": "570616a075f01819005e7971",
+    "question": "What kind of audio is the coding format for?",
+    "answer": "digital",
+    "is_impossible": false,
+    "title": "MP3",
+    "gold_ids": [
+      "P5251"
+    ]
+  },
+  {
+    "id": "5a67a1b9f038b7001ab0c37e",
+    "question": "What company stopped using ASA in 1946?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Film_speed",
+    "gold_ids": [
+      "P8722"
+    ]
+  },
+  {
+    "id": "5a2ee6eea83784001a7d2531",
+    "question": "What did Luther refer to as \"a cow bell in a concert\"?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "A_cappella",
+    "gold_ids": [
+      "P11749"
+    ]
+  },
+  {
+    "id": "5733f55e4776f419006615ae",
+    "question": "What is Punjab's population?",
+    "answer": "91.379.615",
+    "is_impossible": false,
+    "title": "Punjab,_Pakistan",
+    "gold_ids": [
+      "P18764"
+    ]
+  },
+  {
+    "id": "5a2ae2765b078a001a2f0733",
+    "question": "What system of transliteration is not commonly used on the internet or e-mail?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Sanskrit",
+    "gold_ids": [
+      "P6655"
+    ]
+  },
+  {
+    "id": "5a5ce6645e8782001a9d5e0f",
+    "question": "What was stolen from McAfee?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Computer_security",
+    "gold_ids": [
+      "P5639"
+    ]
+  },
+  {
+    "id": "5a6116aae9e1cc001a33cecd",
+    "question": "What did Van Lierde mention about the work of the church?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Pope_John_XXIII",
+    "gold_ids": [
+      "P12674"
+    ]
+  },
+  {
+    "id": "5a11c1fe06e79900185c3552",
+    "question": "Who promised to help each other attack the Spanish army?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Dutch_Republic",
+    "gold_ids": [
+      "P1430"
+    ]
+  },
+  {
+    "id": "5729247faf94a219006aa0e8",
+    "question": "Insects formed mechanisms to shield against what?",
+    "answer": "plant toxins",
+    "is_impossible": false,
+    "title": "Insect",
+    "gold_ids": [
+      "P13445"
+    ]
+  },
+  {
+    "id": "5731a7740fdd8d15006c642d",
+    "question": "Many of what have been used to refer to the indigenous peoples of the Americas?",
+    "answer": "English exonyms",
+    "is_impossible": false,
+    "title": "Indigenous_peoples_of_the_Americas",
+    "gold_ids": [
+      "P17524"
+    ]
+  },
+  {
+    "id": "5ad23a10d7d075001a428844",
+    "question": "What ideology did Popper never become disillusioned with?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Karl_Popper",
+    "gold_ids": [
+      "P13361"
+    ]
+  },
+  {
+    "id": "572acab534ae481900deaceb",
+    "question": "Who said Kerry is an 'avid cyclist'?",
+    "answer": "Sports Illustrated",
+    "is_impossible": false,
+    "title": "John_Kerry",
+    "gold_ids": [
+      "P14609"
+    ]
+  },
+  {
+    "id": "5a8c30bafd22b3001a8d8626",
+    "question": "What is always the optimal solution to manage databases?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Database",
+    "gold_ids": [
+      "P16061"
+    ]
+  },
+  {
+    "id": "5726deca5951b619008f80bf",
+    "question": "What surrounds the mid-evil inner city",
+    "answer": "Surrounding the medieval core there is a ring of late 19th- and early 20th-century neighbourhoods, with newer neighbourhoods positioned farther out",
+    "is_impossible": false,
+    "title": "Utrecht",
+    "gold_ids": [
+      "P10715"
+    ]
+  },
+  {
+    "id": "57268a8d708984140094c976",
+    "question": "What never changes in a subordinate clause in Dutch?",
+    "answer": "word order",
+    "is_impossible": false,
+    "title": "Dutch_language",
+    "gold_ids": [
+      "P8147"
+    ]
+  },
+  {
+    "id": "5a8454087cf838001a46a74c",
+    "question": "Why were mammals added to the protected species list?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Endangered_Species_Act",
+    "gold_ids": [
+      "P15447"
+    ]
+  },
+  {
+    "id": "5a82fb2ee60761001a2eb2b3",
+    "question": "Why do persistent infections never occur?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Infection",
+    "gold_ids": [
+      "P18858"
+    ]
+  },
+  {
+    "id": "5731185a05b4da19006bcd93",
+    "question": "What is the number range of living bird species?",
+    "answer": "9,800 to 10,050",
+    "is_impossible": false,
+    "title": "Bird",
+    "gold_ids": [
+      "P17347"
+    ]
+  },
+  {
+    "id": "5ad0030877cf76001a686756",
+    "question": "What was the country's ideology before Massamba-Débat's term in office?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Republic_of_the_Congo",
+    "gold_ids": [
+      "P1258"
+    ]
+  },
+  {
+    "id": "5726f61ef1498d1400e8f10b",
+    "question": "Which psychiatrist said that when a parent dies when the child is young, it leaves a lasting impact?",
+    "answer": "Keith Ablow",
+    "is_impossible": false,
+    "title": "Madonna_(entertainer)",
+    "gold_ids": [
+      "P9452"
+    ]
+  },
+  {
+    "id": "56f718d33d8e2e1400e37341",
+    "question": "Who was elected mayor of Zagreb after the Communists won 59 parliamentary seats?",
+    "answer": "Svetozar Delić",
+    "is_impossible": false,
+    "title": "Josip_Broz_Tito",
+    "gold_ids": [
+      "P3955"
+    ]
+  },
+  {
+    "id": "5a7cbdfbe8bc7e001a9e1fa2",
+    "question": "Who was Thomas Muntzer never able to become?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Thuringia",
+    "gold_ids": [
+      "P9207"
+    ]
+  },
+  {
+    "id": "5727cf092ca10214002d9705",
+    "question": "What types of prairie grasslands does Oklahoma have?",
+    "answer": "shortgrass, mixed-grass, and tallgrass prairie",
+    "is_impossible": false,
+    "title": "Oklahoma",
+    "gold_ids": [
+      "P12433"
+    ]
+  },
+  {
+    "id": "5a6a6e29a9e0c9001a4e9e14",
+    "question": "Who was led by Opposition Leaders?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Liberal_Party_of_Australia",
+    "gold_ids": [
+      "P13760"
+    ]
+  },
+  {
+    "id": "5a70ca678abb0b001a676195",
+    "question": "Where is the Entertainment & Devices branch located?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Xbox_360",
+    "gold_ids": [
+      "P6036"
+    ]
+  },
+  {
+    "id": "5a65e3e3c2b11c001a425dbb",
+    "question": "What methods did people use before Robert Koch to treat infections?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Antibiotics",
+    "gold_ids": [
+      "P16828"
+    ]
+  },
+  {
+    "id": "5ad3d325604f3c001a3ff26e",
+    "question": "What has been operated since 1562 at Transvaal Bay?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Tristan_da_Cunha",
+    "gold_ids": [
+      "P3311"
+    ]
+  },
+  {
+    "id": "5726bf215951b619008f7cf7",
+    "question": "After all of the governments efforts what types of protests continued?",
+    "answer": "nonviolent",
+    "is_impossible": false,
+    "title": "Mali",
+    "gold_ids": [
+      "P10292"
+    ]
+  },
+  {
+    "id": "56f8d0349e9bad19000a0576",
+    "question": "More than what percentage of the students surveyed said they'd been bullied?",
+    "answer": "40",
+    "is_impossible": false,
+    "title": "Southampton",
+    "gold_ids": [
+      "P3876"
+    ]
+  },
+  {
+    "id": "5ace349132bba1001ae49e2a",
+    "question": "BMG was later known as what Ariola what?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Sony_Music_Entertainment",
+    "gold_ids": [
+      "P2099"
+    ]
+  },
+  {
+    "id": "5acd897f07355d001abf4641",
+    "question": "What is the USS America incapable of destroying squadrons of?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Aircraft_carrier",
+    "gold_ids": [
+      "P5925"
+    ]
+  },
+  {
+    "id": "5a6fe7618abb0b001a67602f",
+    "question": "What area is primarily Standard German in culture?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Alsace",
+    "gold_ids": [
+      "P11145"
+    ]
+  },
+  {
+    "id": "5731d0e50fdd8d15006c657a",
+    "question": "What game consoles does Spielberg own?",
+    "answer": "a Wii, a PlayStation 3, a PSP, and Xbox 360",
+    "is_impossible": false,
+    "title": "Steven_Spielberg",
+    "gold_ids": [
+      "P15153"
+    ]
+  },
+  {
+    "id": "5a2c0db6bfd06b001a5ae9a9",
+    "question": "What book featured the work of an Inigo Jones and other architects from the 1800s?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Neoclassical_architecture",
+    "gold_ids": [
+      "P14044"
+    ]
+  },
+  {
+    "id": "5a0cff13f5590b0018dab708",
+    "question": "India has ratified all sections of what treaty?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Clothing",
+    "gold_ids": [
+      "P8274"
+    ]
+  },
+  {
+    "id": "56f957e29b226e1400dd136b",
+    "question": "What nation formed a protectorate over the Marshall Islands?",
+    "answer": "the German Empire",
+    "is_impossible": false,
+    "title": "Marshall_Islands",
+    "gold_ids": [
+      "P4026"
+    ]
+  },
+  {
+    "id": "5ad0cf5b645df0001a2d0466",
+    "question": "What is the capital of Eritrea?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Eritrea",
+    "gold_ids": [
+      "P6975"
+    ]
+  },
+  {
+    "id": "572e968a03f9891900756802",
+    "question": "What do people living in Cyprus rely on for household water?",
+    "answer": "rain",
+    "is_impossible": false,
+    "title": "Cyprus",
+    "gold_ids": [
+      "P15076"
+    ]
+  },
+  {
+    "id": "56e77bc037bdd419002c4017",
+    "question": "Aside from the ARB, what other organization offers accreditation services for schools serving architects?",
+    "answer": "RIBA",
+    "is_impossible": false,
+    "title": "Royal_Institute_of_British_Architects",
+    "gold_ids": [
+      "P3263"
+    ]
+  },
+  {
+    "id": "5ace37ff32bba1001ae49eef",
+    "question": "How many sororities are there at Washington University?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Washington_University_in_St._Louis",
+    "gold_ids": [
+      "P16006"
+    ]
+  },
+  {
+    "id": "5ad17932645df0001a2d1dab",
+    "question": "How many UK troops participated in the invasion?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Military_history_of_the_United_States",
+    "gold_ids": [
+      "P6073"
+    ]
+  },
+  {
+    "id": "5a21cdcc8a6e4f001aa08ee2",
+    "question": "What is the name of the collection of informal rules in Catholicism?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Canon_law",
+    "gold_ids": [
+      "P2815"
+    ]
+  },
+  {
+    "id": "571126c6b654c5140001fbdf",
+    "question": "The system has how many colors available on it?",
+    "answer": "48",
+    "is_impossible": false,
+    "title": "Nintendo_Entertainment_System",
+    "gold_ids": [
+      "P7369"
+    ]
+  },
+  {
+    "id": "5ad2ce11d7d075001a42a2d8",
+    "question": "What minerals have been found in quantities large enough to exploit?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Antarctica",
+    "gold_ids": [
+      "P6934"
+    ]
+  },
+  {
+    "id": "56fddf75761e401900d28c18",
+    "question": "When did the US Navy invent an electromechanical computer to use on a submarine?",
+    "answer": "1938",
+    "is_impossible": false,
+    "title": "Computer",
+    "gold_ids": [
+      "P4904"
+    ]
+  },
+  {
+    "id": "56f9914a9b226e1400dd15ae",
+    "question": "Mandarin and Huizhou dialects are spoken on the border where?",
+    "answer": "with Anhui",
+    "is_impossible": false,
+    "title": "Zhejiang",
+    "gold_ids": [
+      "P4551"
+    ]
+  },
+  {
+    "id": "56cf5b91aab44d1400b8910b",
+    "question": "What is the only film to have a higher ticket sale in Paris than Spectre?",
+    "answer": "Spider-Man 3",
+    "is_impossible": false,
+    "title": "Spectre_(2015_film)",
+    "gold_ids": [
+      "P0347"
+    ]
+  },
+  {
+    "id": "5a81caf731013a001a334edb",
+    "question": "What is the original group sometimes called?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Group_(mathematics)",
+    "gold_ids": [
+      "P12924"
+    ]
+  },
+  {
+    "id": "5726d88add62a815002e9257",
+    "question": "Which pope affirmed Paul VI Humanae Vitae?",
+    "answer": "Pope John Paul II",
+    "is_impossible": false,
+    "title": "Pope_Paul_VI",
+    "gold_ids": [
+      "P10148"
+    ]
+  },
+  {
+    "id": "5a148907a54d420018529238",
+    "question": "What is a permutation when a person cannot make an identity choice wants to commit to them?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Identity_(social_science)",
+    "gold_ids": [
+      "P5564"
+    ]
+  },
+  {
+    "id": "5727c7ed2ca10214002d9617",
+    "question": "What famous American traitor has a first wife buried in a 17th century crypt in a New Haven church flanking New Haven Green?",
+    "answer": "Benedict Arnold",
+    "is_impossible": false,
+    "title": "New_Haven,_Connecticut",
+    "gold_ids": [
+      "P11103"
+    ]
+  },
+  {
+    "id": "5a21d12e8a6e4f001aa08f0f",
+    "question": "What did the Communism mention about who was excluded in society?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Political_philosophy",
+    "gold_ids": [
+      "P9990"
+    ]
+  },
+  {
+    "id": "5726de88708984140094d423",
+    "question": "Did the insurgency lead to any economic changes in Burma ?",
+    "answer": "an increase in economic sanctions against the Burmese Government.",
+    "is_impossible": false,
+    "title": "Myanmar",
+    "gold_ids": [
+      "P9515"
+    ]
+  },
+  {
+    "id": "5726a3bf5951b619008f78a6",
+    "question": "How long was Live Aid's stadium audience?",
+    "answer": "72,000",
+    "is_impossible": false,
+    "title": "Queen_(band)",
+    "gold_ids": [
+      "P9127"
+    ]
+  },
+  {
+    "id": "5a629d06f8d794001af1c160",
+    "question": "What country did Liberia gain independence from?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Liberia",
+    "gold_ids": [
+      "P16741"
+    ]
+  },
+  {
+    "id": "573051c18ab72b1400f9c45c",
+    "question": "How many SSBN \"Boomer\" squadrons were homeported at the Weapons Station?",
+    "answer": "Two",
+    "is_impossible": false,
+    "title": "Charleston,_South_Carolina",
+    "gold_ids": [
+      "P15346"
+    ]
+  },
+  {
+    "id": "5a6103b1e9e1cc001a33ce3c",
+    "question": "What is between the South Saharan steppe and the hyper-arid Sahara?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Sahara",
+    "gold_ids": [
+      "P12250"
+    ]
+  },
+  {
+    "id": "5a8485907cf838001a46a8cd",
+    "question": "From 1931-1995 what did the Republicans control?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Party_leaders_of_the_United_States_House_of_Representatives",
+    "gold_ids": [
+      "P18022"
+    ]
+  },
+  {
+    "id": "56f88e93a6d7ea1400e1775a",
+    "question": "What year did Edward Whymper reach the top of the Matterhorn?",
+    "answer": "1865",
+    "is_impossible": false,
+    "title": "Alps",
+    "gold_ids": [
+      "P4177"
+    ]
+  },
+  {
+    "id": "5aceba3f32bba1001ae4b1ed",
+    "question": "How many children from intermarriage affiliate with Jewish religious practice in France?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Jews",
+    "gold_ids": [
+      "P9599"
+    ]
+  },
+  {
+    "id": "572eff08cb0c0d14000f16e7",
+    "question": "When did experimentation with electromagnetic waves begin?",
+    "answer": "1895",
+    "is_impossible": false,
+    "title": "Antenna_(radio)",
+    "gold_ids": [
+      "P15804"
+    ]
+  },
+  {
+    "id": "56e073cb7aa994140058e4ed",
+    "question": "What was the date that the first human reached space?",
+    "answer": "April 12, 1961",
+    "is_impossible": false,
+    "title": "Space_Race",
+    "gold_ids": [
+      "P2684"
+    ]
+  },
+  {
+    "id": "56e6c13ade9d371400068013",
+    "question": "Generally speaking, what percentage of music on easy listening stations was instrumental?",
+    "answer": "70-80%",
+    "is_impossible": false,
+    "title": "Adult_contemporary_music",
+    "gold_ids": [
+      "P3128"
+    ]
+  },
+  {
+    "id": "572819132ca10214002d9dc8",
+    "question": "Is using the tax revenues and credit of the more stable banks to bail out the ones in danger of default an accepted practice?",
+    "answer": "is politically controversial",
+    "is_impossible": false,
+    "title": "European_Central_Bank",
+    "gold_ids": [
+      "P12723"
+    ]
+  },
+  {
+    "id": "5731085a05b4da19006bccfa",
+    "question": "What is the traditional customs and culture on Tuvalu?",
+    "answer": "Aganu",
+    "is_impossible": false,
+    "title": "Tuvalu",
+    "gold_ids": [
+      "P17095"
+    ]
+  },
+  {
+    "id": "5735b8cde853931400426ae7",
+    "question": "Along with Nepali, what is Kathmandu's main language?",
+    "answer": "Nepal Bhasa",
+    "is_impossible": false,
+    "title": "Kathmandu",
+    "gold_ids": [
+      "P18942"
+    ]
+  },
+  {
+    "id": "56f6ff273d8e2e1400e3731d",
+    "question": "What instrument was the precursor of the tuba?",
+    "answer": "the ophicleide",
+    "is_impossible": false,
+    "title": "Classical_music",
+    "gold_ids": [
+      "P3696"
+    ]
+  },
+  {
+    "id": "5a2f4c6fa83784001a7d26e4",
+    "question": "Which dinosaur species saw its demise during the Late Cretaceous?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Mesozoic",
+    "gold_ids": [
+      "P5967"
+    ]
+  },
+  {
+    "id": "572722c0708984140094da54",
+    "question": "What sort of capacitors are used on the second winding of a squirrel cage motor?",
+    "answer": "series non-polarized starting capacitor",
+    "is_impossible": false,
+    "title": "Capacitor",
+    "gold_ids": [
+      "P10805"
+    ]
+  },
+  {
+    "id": "56e797a637bdd419002c41ca",
+    "question": "What was Jim Foster viewing when he came up with the idea for arena football?",
+    "answer": "an indoor soccer match",
+    "is_impossible": false,
+    "title": "Arena_Football_League",
+    "gold_ids": [
+      "P3429"
+    ]
+  },
+  {
+    "id": "5a53c9d3bdaabd001a38671e",
+    "question": "Why did many Armenians leave Iran?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Armenians",
+    "gold_ids": [
+      "P18050"
+    ]
+  },
+  {
+    "id": "56faae57f34c681400b0c113",
+    "question": "The technique in which with successive pair of film frames, one is held for three video fields, and the next is held for two, is called what?",
+    "answer": "3:2 Pulldown",
+    "is_impossible": false,
+    "title": "High-definition_television",
+    "gold_ids": [
+      "P4617"
+    ]
+  },
+  {
+    "id": "572ffe9ea23a5019007fcc22",
+    "question": "When did the Portuguese arrive in the Indian Ocean?",
+    "answer": "16th century",
+    "is_impossible": false,
+    "title": "Muslim_world",
+    "gold_ids": [
+      "P16586"
+    ]
+  },
+  {
+    "id": "57327187b9d445190005eb25",
+    "question": "With whom did Eisenhower try to improve relations?",
+    "answer": "American scientists",
+    "is_impossible": false,
+    "title": "Dwight_D._Eisenhower",
+    "gold_ids": [
+      "P18177"
+    ]
+  },
+  {
+    "id": "572ea56bcb0c0d14000f13dc",
+    "question": "What reduces the amount of force needed to propel the cab?",
+    "answer": "cables are attached to a hitch plate on top of the cab",
+    "is_impossible": false,
+    "title": "Elevator",
+    "gold_ids": [
+      "P15167"
+    ]
+  },
+  {
+    "id": "56d11a7017492d1400aab96a",
+    "question": "What connects the dungeons?",
+    "answer": "overworld",
+    "is_impossible": false,
+    "title": "The_Legend_of_Zelda:_Twilight_Princess",
+    "gold_ids": [
+      "P0287"
+    ]
+  },
+  {
+    "id": "5a221a05819328001af389fb",
+    "question": "what facilitates nondiiet induced obesity in mice?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Circadian_rhythm",
+    "gold_ids": [
+      "P7059"
+    ]
+  },
+  {
+    "id": "5728ba1f2ca10214002da694",
+    "question": "Where was a temple dedicated to Apollo Medicus?",
+    "answer": "Rome",
+    "is_impossible": false,
+    "title": "Apollo",
+    "gold_ids": [
+      "P13665"
+    ]
+  },
+  {
+    "id": "5ad01b9f77cf76001a686a28",
+    "question": "What area was sparsely populated compared to Northern Europe?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Kievan_Rus%27",
+    "gold_ids": [
+      "P17001"
+    ]
+  },
+  {
+    "id": "57302da4a23a5019007fcf10",
+    "question": "What is San Diego's cable penetration rate?",
+    "answer": "80.6 percent",
+    "is_impossible": false,
+    "title": "San_Diego",
+    "gold_ids": [
+      "P16561"
+    ]
+  },
+  {
+    "id": "56fa051df34c681400b0bf56",
+    "question": "How many years would Italy have to allow Italian Somaliland to become independent?",
+    "answer": "ten",
+    "is_impossible": false,
+    "title": "Somalis",
+    "gold_ids": [
+      "P4710"
+    ]
+  },
+  {
+    "id": "57199c7d4faf5e1900b8a7d6",
+    "question": "Athanasius began his leading role at what age?",
+    "answer": "27",
+    "is_impossible": false,
+    "title": "Athanasius_of_Alexandria",
+    "gold_ids": [
+      "P7386"
+    ]
+  },
+  {
+    "id": "56e87f7f0b45c0140094ccdc",
+    "question": "How many people were married in Bern in 2000?",
+    "answer": "49,873",
+    "is_impossible": false,
+    "title": "Bern",
+    "gold_ids": [
+      "P3550"
+    ]
+  },
+  {
+    "id": "5acd68e807355d001abf4100",
+    "question": "By 4600 BC, Great Britain was established as what?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "British_Isles",
+    "gold_ids": [
+      "P16659"
+    ]
+  },
+  {
+    "id": "572befb7dfb02c14005c6af6",
+    "question": "What city is central to the economy of West Tennessee?",
+    "answer": "Memphis",
+    "is_impossible": false,
+    "title": "Tennessee",
+    "gold_ids": [
+      "P14799"
+    ]
+  },
+  {
+    "id": "57071ad490286e26004fc911",
+    "question": "Which state borders Chihuahua to the direct west?",
+    "answer": "Sonora",
+    "is_impossible": false,
+    "title": "Chihuahua_(state)",
+    "gold_ids": [
+      "P5404"
+    ]
+  },
+  {
+    "id": "5726b475dd62a815002e8d7b",
+    "question": "In what year did the allies land on the Crimean peninsula?",
+    "answer": "1854",
+    "is_impossible": false,
+    "title": "Crimean_War",
+    "gold_ids": [
+      "P10401"
+    ]
+  },
+  {
+    "id": "5a3be545cc5d22001a521c14",
+    "question": "Who led the Teutonic Order?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "East_Prussia",
+    "gold_ids": [
+      "P14210"
+    ]
+  },
+  {
+    "id": "57332ba74776f41900660732",
+    "question": "What type ratings did securities first in line receive from rating agencies?",
+    "answer": "investment-grade ratings",
+    "is_impossible": false,
+    "title": "Financial_crisis_of_2007%E2%80%9308",
+    "gold_ids": [
+      "P18286"
+    ]
+  },
+  {
+    "id": "5732a3dfcc179a14009dabc4",
+    "question": "What geologic period are we in currently?",
+    "answer": "Cenozoic Era",
+    "is_impossible": false,
+    "title": "Geological_history_of_Earth",
+    "gold_ids": [
+      "P18492"
+    ]
+  },
+  {
+    "id": "5a3ad5f03ff257001ab842a9",
+    "question": "What are transitional forms descended from?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Flowering_plant",
+    "gold_ids": [
+      "P15881"
+    ]
+  },
+  {
+    "id": "5ad2bc07d7d075001a42a09e",
+    "question": "Under what Bill did nonenrollments surge after the war?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Northwestern_University",
+    "gold_ids": [
+      "P12353"
+    ]
+  },
+  {
+    "id": "56dafad1e7c41114004b4bfb",
+    "question": "What wind speed will the torch flame still stay lit in MPH?",
+    "answer": "37",
+    "is_impossible": false,
+    "title": "2008_Summer_Olympics_torch_relay",
+    "gold_ids": [
+      "P1131"
+    ]
+  },
+  {
+    "id": "56fb34c7f34c681400b0c214",
+    "question": "What year saw the death of Gundobad?",
+    "answer": "516",
+    "is_impossible": false,
+    "title": "Middle_Ages",
+    "gold_ids": [
+      "P4779"
+    ]
+  },
+  {
+    "id": "5a3177afe4dcb1001abb2339",
+    "question": "When was the Philadelphia Baptist Confession removed?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Baptists",
+    "gold_ids": [
+      "P11217"
+    ]
+  },
+  {
+    "id": "56d0a077234ae51400d9c3d5",
+    "question": "According to Genshin, who has the power to destroy karma?",
+    "answer": "Amitābha",
+    "is_impossible": false,
+    "title": "Buddhism",
+    "gold_ids": [
+      "P0787"
+    ]
+  },
+  {
+    "id": "5709d15f4103511400d59466",
+    "question": "What does acoelomates mean?",
+    "answer": "lacking a body cavity",
+    "is_impossible": false,
+    "title": "Animal",
+    "gold_ids": [
+      "P5681"
+    ]
+  },
+  {
+    "id": "5ad3d685604f3c001a3ff307",
+    "question": "What information didn't Hutchinson's model provide?",
+    "answer": "",
+    "is_impossible": true,
+    "title": "Yale_University",
+    "gold_ids": [
+      "P9786"
+    ]
+  }
+]
