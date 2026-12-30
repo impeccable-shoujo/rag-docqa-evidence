@@ -14,7 +14,7 @@ from pathlib import Path
 
 from schema import SCHEMES, QAResult, Question
 from src.qa.llm_client import ContentFilterError, LLMClient, load_env
-from src.qa.prompts import build_messages, parse_answer
+from src.qa.prompts import build_messages_with_stats, parse_answer
 
 
 def load_questions(path, limit=None):
@@ -58,6 +58,33 @@ def retrieve_hits(scheme, question, retrievers, k):
     return list(hits)
 
 
+def _packing(config):
+    """当前档位的打包参数：兼容契约键名 max_chunk_chars / context_packing 与旧键名 per_chunk_chars。"""
+    max_chunk = int(config.get("max_chunk_chars", config.get("per_chunk_chars", 800)))
+    packing = config.get("context_packing", "truncate")
+    return max_chunk, packing, packing != "legacy"
+
+
+def _pack(question, hits, config):
+    max_chars = int(config["max_context_chars"])
+    max_chunk, packing, guarantee_k = _packing(config)
+    messages, kept, dropped, truncated, usage = build_messages_with_stats(
+        question.question, hits, max_chars, max_chunk, guarantee_k=guarantee_k
+    )
+    packed = {
+        "text": messages[1]["content"],
+        "kept": kept,
+        "dropped": dropped,
+        "truncated": truncated,
+        "chars": usage["used_chars"],
+        "used_chars": usage["used_chars"],
+        "budget_chars": usage["budget_chars"],
+        "truncated_chars": usage["truncated_chars"],
+        "budget_exceeded": False,
+    }
+    return messages, packed
+
+
 def _chat_with_fallback(question, scheme, hits, config, client, retrievers):
     """内容审核兜底（issue #5 新增，三方案同口径记录）。
 
@@ -66,10 +93,8 @@ def _chat_with_fallback(question, scheme, hits, config, client, retrievers):
     若仍被拦截（或 A_direct 仅问题本身被拦截），按统一口径记为系统拒答并在 trace 登记。
     返回 (out 或 None, 最终 hits, packed, fallback_info 或 None)。
     """
-    max_chars = int(config["max_context_chars"])
-    per_chunk = int(config.get("per_chunk_chars", 800))
     k = int(config["k"])
-    messages, packed = build_messages(question.question, hits, max_chars, per_chunk)
+    messages, packed = _pack(question, hits, config)
     try:
         return client.chat(messages), hits, packed, None
     except ContentFilterError:
@@ -77,7 +102,7 @@ def _chat_with_fallback(question, scheme, hits, config, client, retrievers):
             return None, hits, packed, {"content_filter_unresolved": True, "content_filter_skipped_ids": []}
         bad = set()
         for h in hits:
-            probe, _ = build_messages(question.question, [h], max_chars, per_chunk)
+            probe, _ = _pack(question, [h], config)
             try:
                 client.chat(probe)
             except ContentFilterError:
@@ -95,7 +120,7 @@ def _chat_with_fallback(question, scheme, hits, config, client, retrievers):
             kept.append(h)
             seen.add(h.chunk_id)
             backfilled.append(h.chunk_id)
-        messages, packed = build_messages(question.question, kept, max_chars, per_chunk)
+        messages, packed = _pack(question, kept, config)
         info = {"content_filter_skipped_ids": sorted(bad), "content_filter_backfilled": backfilled}
         try:
             return client.chat(messages), kept, packed, info
@@ -106,7 +131,7 @@ def _chat_with_fallback(question, scheme, hits, config, client, retrievers):
 
 def run_one(question, scheme, config, client, retrievers):
     k = int(config["k"])
-    per_chunk_chars = int(config.get("per_chunk_chars", 800))
+    max_chunk_chars, packing, _ = _packing(config)
     hits = retrieve_hits(scheme, question, retrievers, k)
     # 按段截断 + 保证保留 K 段（issue #5）：返回打包信息，替代旧的「整段丢弃」
     t0 = time.perf_counter()
@@ -140,13 +165,18 @@ def run_one(question, scheme, config, client, retrievers):
         "scheme": scheme,
         "k": k,
         "max_context_chars": int(config["max_context_chars"]),
-        "per_chunk_chars": per_chunk_chars,
+        "max_chunk_chars": max_chunk_chars,
+        "per_chunk_chars": max_chunk_chars,
+        "context_packing": packing,
         "retrieved_ids": [h.chunk_id for h in hits],
         "retrieved_scores": [round(float(h.score), 4) for h in hits],
         "context_ids": packed["kept"],
         "dropped_ids": packed["dropped"],
         "truncated_ids": packed["truncated"],
-        "context_chars": packed["chars"],
+        # 契约字段（issue #5 §7）：context_chars = 实际占用字符数，context_budget_chars = 上限，truncated_chars = 被截掉的字符数
+        "context_chars": packed["used_chars"],
+        "context_budget_chars": packed["budget_chars"],
+        "truncated_chars": packed["truncated_chars"],
         "used_context_chars": packed["used_chars"],
         "context_budget_exceeded": packed["budget_exceeded"],
         "raw_answer": raw,
@@ -169,7 +199,10 @@ def main():
     parser.add_argument("--workers", type=int, default=0)
     parser.add_argument("--k", type=int, default=0, help="覆写 config.json 的检索条数 K")
     parser.add_argument("--max-context-chars", type=int, default=0, help="覆写 config.json 的上下文长度上限")
-    parser.add_argument("--per-chunk-chars", type=int, default=0, help="覆写每段截断上限（按段截断打包）")
+    parser.add_argument("--per-chunk-chars", "--max-chunk-chars", dest="max_chunk_chars", type=int, default=0,
+                        help="覆写每段截断上限（按段截断打包；契约名 --max-chunk-chars）")
+    parser.add_argument("--context-packing", choices=["truncate", "legacy"], default="",
+                        help="覆写打包方式：truncate=按段截断保 K 段（默认），legacy=旧档位整段丢弃")
     args = parser.parse_args()
 
     load_env()
@@ -179,8 +212,10 @@ def main():
         config["k"] = overrides["k"] = args.k
     if args.max_context_chars:
         config["max_context_chars"] = overrides["max_context_chars"] = args.max_context_chars
-    if args.per_chunk_chars:
-        config["per_chunk_chars"] = overrides["per_chunk_chars"] = args.per_chunk_chars
+    if args.max_chunk_chars:
+        config["max_chunk_chars"] = config["per_chunk_chars"] = overrides["max_chunk_chars"] = args.max_chunk_chars
+    if args.context_packing:
+        config["context_packing"] = overrides["context_packing"] = args.context_packing
     questions = load_questions(args.questions, args.limit or None)
     requested = [s.strip() for s in args.schemes.split(",") if s.strip()] or list(SCHEMES)
     retrievers = build_retrievers(config, args.corpus, needed=requested)
@@ -220,6 +255,7 @@ def main():
             f_res.write(json.dumps(asdict(result), ensure_ascii=False) + "\n")
             f_tr.write(json.dumps(trace, ensure_ascii=False) + "\n")
 
+    max_chunk_chars, packing, _ = _packing(config)
     meta = {
         "finished_at": time.strftime("%Y-%m-%d %H:%M:%S"),
         "model": client.model,
@@ -230,8 +266,9 @@ def main():
         "elapsed_s": round(time.time() - t0, 1),
         "k": int(config["k"]),
         "max_context_chars": int(config["max_context_chars"]),
-        "per_chunk_chars": int(config.get("per_chunk_chars", 800)),
-        "context_packing": "truncate_per_chunk_keep_all",
+        "max_chunk_chars": max_chunk_chars,
+        "per_chunk_chars": max_chunk_chars,
+        "context_packing": packing,
         "config_overrides": overrides,
         "config_snapshot": {
             k: config[k]
@@ -243,6 +280,7 @@ def main():
                 "extra_body",
                 "k",
                 "max_context_chars",
+                "max_chunk_chars",
                 "per_chunk_chars",
                 "context_packing",
                 "pricing",

@@ -33,6 +33,8 @@ from pathlib import Path
 
 from schema import QAResult, Question
 from src.qa.prompts import is_refusal_answer
+from src.retrieval.citation_sampling import plan_stratified_sample
+from src.retrieval.evidence_excerpt import extract_evidence_excerpt
 
 SCHEME_ORDER = ("A_direct", "B_bm25", "C_vector")
 SCHEME_LABEL = {
@@ -47,6 +49,7 @@ CHECK_FIELDS = [
     "scheme",
     "question_id",
     "answerable",
+    "tier",
     "question",
     "gold_answer",
     "model_answer",
@@ -54,22 +57,30 @@ CHECK_FIELDS = [
     "gold_ids",
     "auto_cited_is_gold",
     "cited_evidence_excerpt",
+    "evidence_sentence",
     "human_supported",
     "human_note",
     "answer_verdict",
 ]
 HUMAN_COLS = ("human_supported", "human_note", "answer_verdict")
-# answer_verdict 取值（issue #5：应否拒答独立判定，与引文忠实度分开报告、不重复计分）
-ANSWER_VERDICT_VALUES = ("可作答", "应拒答", "强答但引文支持")
-# 分层抽样四层（定额默认 32 / 32 / 16 / 16 = 96 条）
+# answer_verdict 取值（共享契约 docs/引用核查契约.md §3：应否拒答独立判定，与引文忠实度分开报告、不重复计分）
+ANSWER_VERDICT_VALUES = ("可作答", "应拒答", "强答但引文支持", "正确拒答")
+# 分层抽样四层（共享契约 §2：88 条 = 四层各 22 条；旧档位 37 个独立题目优先保留，seed=42）
 STRATA_ORDER = (("是", "B_bm25"), ("是", "C_vector"), ("否", "B_bm25"), ("否", "C_vector"))
+DEFAULT_PER_TIER = 22
 DEFAULT_STRATA_QUOTA = {
-    "是|B_bm25": 32,
-    "是|C_vector": 32,
-    "否|B_bm25": 16,
-    "否|C_vector": 16,
+    "是|B_bm25": DEFAULT_PER_TIER,
+    "是|C_vector": DEFAULT_PER_TIER,
+    "否|B_bm25": DEFAULT_PER_TIER,
+    "否|C_vector": DEFAULT_PER_TIER,
 }
 DEFAULT_STRATA_SIZE = sum(DEFAULT_STRATA_QUOTA.values())
+LEGACY_IDS_FILES = ("results/citation_check_k5_6000.csv", "results/baseline_k5_6000/citation_check.csv")
+
+
+def is_new_packing(meta):
+    """新打包（按段截断 + 保 K 段）在 run_meta.context_packing 中可能记为 truncate 或 truncate_per_chunk_keep_all。"""
+    return (meta or {}).get("context_packing") in ("truncate", "truncate_per_chunk_keep_all")
 
 
 def normalize_answer(text):
@@ -438,6 +449,7 @@ def summarize_verdict(rows):
         "answerable_rate": counts["可作答"] / judged if judged else 0.0,
         "should_refuse_rate": counts["应拒答"] / judged if judged else 0.0,
         "defensible_forced_answer_rate": counts["强答但引文支持"] / judged if judged else 0.0,
+        "correct_refusal": counts["正确拒答"],
     }
 
 
@@ -464,28 +476,49 @@ def _sample_legacy(questions, results, schemes, size, seed):
     return pool[:size]
 
 
-def _sample_stratified(questions, results, schemes, size, seed, quota=None):
-    """分层抽样：按 answerable ∈ {是, 否} × scheme ∈ {B_bm25, C_vector} 四层定额抽取。"""
-    pools = {f"{label}|{s}": [] for label, s in STRATA_ORDER}
-    for q, s, r in _sampling_pool(questions, results, schemes):
-        key = f"{'否' if q.is_impossible else '是'}|{s}"
-        if key in pools:
-            pools[key].append((q, s, r))
-    if not quota or sum(int(v) for v in quota.values()) != size:
-        base, rem = divmod(size, len(STRATA_ORDER))
-        quota = {
-            f"{label}|{s}": base + (1 if i < rem else 0)
-            for i, (label, s) in enumerate(STRATA_ORDER)
-        }
-    picked = []
-    for i, (label, s) in enumerate(STRATA_ORDER):
-        key = f"{label}|{s}"
-        items = list(pools.get(key, []))
-        if not items:
+def load_legacy_question_ids(paths=None):
+    """旧档位 K=5/6000 核查表的独立 question_id 集合（共享契约 §2：37 个旧题在新抽样中优先保留）。"""
+    qids = []
+    for path in (paths or LEGACY_IDS_FILES):
+        path = Path(path)
+        if not path.exists():
             continue
-        random.Random(seed * 1000 + i).shuffle(items)
-        picked.extend(items[: int(quota.get(key, 0))])
-    return picked
+        try:
+            with path.open(encoding="utf-8-sig", newline="") as f:
+                for row in csv.DictReader(f):
+                    qid = (row.get("question_id") or "").strip()
+                    if qid and qid not in qids:
+                        qids.append(qid)
+        except Exception:
+            continue
+        if qids:
+            break
+    return qids
+
+
+def _sample_stratified(questions, results, schemes, size, seed, per_tier=None, legacy_qids=None):
+    """共享契约 §2 四层定额抽样：22×4=88 条，旧题优先保留，seed=42，层内稳定排序。"""
+    per_tier = int(per_tier) if per_tier else max(1, int(size) // len(STRATA_ORDER))
+    legacy_qids = list(legacy_qids or [])
+    rows = []
+    for q, s, r in _sampling_pool(questions, results, schemes):
+        rows.append(
+            {
+                "question_id": q.id,
+                "scheme": s,
+                "answerable": "否" if q.is_impossible else "是",
+                "_q": q,
+                "_s": s,
+                "_r": r,
+            }
+        )
+    selected = plan_stratified_sample(rows, legacy_qids, per_tier=per_tier, seed=seed)
+    tier_order = {f"{label}_{scheme}": i for i, (label, scheme) in enumerate(STRATA_ORDER)}
+    selected = sorted(
+        selected,
+        key=lambda row: (tier_order.get(f"{row['answerable']}_{row['scheme']}", 99), row["question_id"], row["scheme"]),
+    )
+    return [(row["_q"], row["_s"], row["_r"]) for row in selected]
 
 
 def _next_free_check_id(taken, num):
@@ -503,11 +536,20 @@ def _build_row(check_id, q, s, r, corpus, excerpt_chars=760):
         excerpt = extract_excerpt(cid, text, q.question, r.answer, r.cited_ids, corpus, excerpt_chars)
         parts.append(f"[{cid}] {excerpt}")
     is_gold = bool(set(r.cited_ids) & set(q.gold_ids))
+    tier = f"{'否' if q.is_impossible else '是'}_{s}"
+    # 共享契约 §4：evidence_sentence 用成员 A 的 evidence_excerpt.extract_evidence_excerpt 生成
+    if r.cited_ids:
+        evidence_sentence = extract_evidence_excerpt(
+            r.cited_ids[0], r.answer, cited_ids=r.cited_ids, corpus=corpus, max_chars=excerpt_chars
+        )
+    else:
+        evidence_sentence = ""
     return {
         "check_id": check_id,
         "scheme": s,
         "question_id": q.id,
         "answerable": "否" if q.is_impossible else "是",
+        "tier": tier,
         "question": q.question,
         "gold_answer": q.answer,
         "model_answer": r.answer,
@@ -515,6 +557,7 @@ def _build_row(check_id, q, s, r, corpus, excerpt_chars=760):
         "gold_ids": " ".join(q.gold_ids),
         "auto_cited_is_gold": "是" if is_gold else "否",
         "cited_evidence_excerpt": " || ".join(parts),
+        "evidence_sentence": evidence_sentence,
         "human_supported": "",
         "human_note": "",
         "answer_verdict": "",
@@ -532,13 +575,17 @@ def build_citation_sheet(
     sampling="stratified",
     quota=None,
     saved=None,
+    per_tier=None,
+    legacy_qids=None,
 ):
     """生成核查表行：新抽样 + 合并已有人工列；已标注但不在新抽样内的行原样保留。"""
     saved = saved or {}
     if sampling == "legacy":
         picked = _sample_legacy(questions, results, schemes, size, seed)
     else:
-        picked = _sample_stratified(questions, results, schemes, size, seed, quota)
+        picked = _sample_stratified(
+            questions, results, schemes, size, seed, per_tier=per_tier, legacy_qids=legacy_qids
+        )
 
     taken = {
         e["check_id"]
@@ -547,13 +594,19 @@ def build_citation_sheet(
     }
     cursor = 1
     rows, used_keys = [], set()
-    for q, s, r in picked:
+    for idx, (q, s, r) in enumerate(picked, 1):
         key = (q.id, s)
         entry = saved.get(key) or {}
-        cid = entry.get("check_id") if entry.get("_has_human") and entry.get("check_id") else None
-        if not cid:
-            cid, cursor = _next_free_check_id(taken, cursor)
-            taken.add(cid)
+        if sampling == "legacy":
+            cid = entry.get("check_id") if entry.get("_has_human") and entry.get("check_id") else None
+            if not cid:
+                cid, cursor = _next_free_check_id(taken, cursor)
+                taken.add(cid)
+        else:
+            # 共享契约 §2：新样本按层稳定排序后依次编号 C001…C088（重跑幂等）
+            cid = f"C{idx:03d}"
+            if cid in taken:
+                taken.discard(cid)
         row = _build_row(cid, q, s, r, corpus)
         for col in HUMAN_COLS:
             if entry.get(col):
@@ -602,15 +655,16 @@ def write_citation_sheet(rows, out_dir, sampling_info=None):
     if sampling_info:
         md.append(
             f"抽样规格：{sampling_info.get('sampling')}，目标 {sampling_info.get('size')} 条"
-            f"（`answerable` × `scheme` 四层定额：{sampling_info.get('quota_text')}），seed={sampling_info.get('seed')}；"
+            f"（按共享契约 `docs/引用核查契约.md` 四层定额：{sampling_info.get('quota_text')}），seed={sampling_info.get('seed')}；"
             f"统计单位为「作答样本」（一条非拒答且带引用的 B/C 作答），主键 `(check_id, question_id, scheme)`。"
         )
         md.append("")
     md.append(
         "两列判定严格分离：`human_supported`（是 / 部分 / 否）只判断**所引片段原文是否支撑模型答案**；"
-        "`answer_verdict`（可作答 / 应拒答 / 强答但引文支持）判断**这道题应不应该作答**，两者不重复计分。"
+        "`answer_verdict`（可作答 / 应拒答 / 强答但引文支持 / 正确拒答）判断**这道题应不应该作答**，两者不重复计分。"
         "`cited_evidence_excerpt` 为命中句窗口（关键句用『』标出，… 表示窗口在原文中还有上下文），"
-        "核查表单独即可复核 `human_note`。"
+        "`evidence_sentence` 为成员 A `extract_evidence_excerpt` 生成的证据句窗口（` || ` 连接多段）；"
+        "`tier` 标注所属分层（如 `是_B_bm25`），核查表单独即可复核 `human_note`。"
     )
     md.append("")
     hr = summarize_human_review(rows)
@@ -624,17 +678,18 @@ def write_citation_sheet(rows, out_dir, sampling_info=None):
     md.append("")
     md.append(
         f"**人工核查汇总（应否拒答）**：可作答 {vc['可作答']} 条、应拒答 {vc['应拒答']} 条、"
-        f"强答但引文支持 {vc['强答但引文支持']} 条、待填 {vr['pending']} 条。"
+        f"强答但引文支持 {vc['强答但引文支持']} 条、正确拒答 {vc['正确拒答']} 条、待填 {vr['pending']} 条。"
     )
     md.append("")
     for row in rows:
         md.append(
-            f"### {row['check_id']} · {row['scheme']} · {row['question_id']}（有答案题：{row['answerable']}）\n\n"
+            f"### {row['check_id']} · {row['scheme']} · {row['question_id']}（有答案题：{row['answerable']}，分层：{row.get('tier', '')}）\n\n"
             f"- 问题：{row['question']}\n"
             f"- 参考答案：{row['gold_answer'] or '（无答案）'}\n"
             f"- 模型答案：{row['model_answer']}\n"
             f"- 引用片段：{row['cited_ids']}（gold 片段：{row['gold_ids'] or '（空）'}，初筛：{row['auto_cited_is_gold']}）\n"
             f"- 命中句窗口：{row['cited_evidence_excerpt']}\n"
+            f"- 证据句窗口（契约 evidence_sentence）：{row.get('evidence_sentence', '')}\n"
             f"- 引文是否支撑答案（human_supported）：{row['human_supported'] or '（待填写）'}\n"
             f"- 应否拒答（answer_verdict）：{row['answer_verdict'] or '（待填写）'}\n"
             f"- 核查说明（human_note）：{row['human_note'] or '（待填写）'}\n"
@@ -901,10 +956,10 @@ def write_metrics_md(
     lines.append("## 实验设置")
     lines.append("")
     lines.append(f"- 生成模型：`{config['model']}`（三方案共用，temperature={config['temperature']}，max_tokens={config['max_tokens']}，thinking=disabled）")
-    if meta.get("context_packing") == "truncate_per_chunk_keep_all":
+    if is_new_packing(meta):
         packing_text = (
             f"检索条数 K = {config['k']}，上下文长度上限 = {config['max_context_chars']} 字符，"
-            f"每段截断上限 = {config.get('per_chunk_chars', 800)} 字符（按段截断 + 保证保留 K 段）"
+            f"每段截断上限 = {config.get('max_chunk_chars', config.get('per_chunk_chars', 800))} 字符（按段截断 + 保证保留 K 段）"
         )
     else:
         packing_text = (
@@ -968,7 +1023,8 @@ def write_metrics_md(
         lines.append("")
         lines.append(
             f"**人工核查（应否拒答，`answer_verdict`，独立统计、与引文忠实度分开报告、不重复计分）**："
-            f"可作答 {vc['可作答']} 条、应拒答 {vc['应拒答']} 条、强答但引文支持 {vc['强答但引文支持']} 条、待填 {vr['pending']} 条。"
+            f"可作答 {vc['可作答']} 条、应拒答 {vc['应拒答']} 条、强答但引文支持 {vc['强答但引文支持']} 条、"
+            f"正确拒答 {vc['正确拒答']} 条、待填 {vr['pending']} 条。"
         )
         lines.append("")
     lines.append(
@@ -1011,7 +1067,7 @@ def write_metrics_md(
 
 def tier_display_label(name, k, ctx, packing):
     prefix = "旧档位" if name.startswith("baseline") else ("对照" if name.startswith("tier_") else "主档位")
-    mode = "按段截断" if packing == "truncate_per_chunk_keep_all" else "整段丢弃"
+    mode = "按段截断" if packing in ("truncate", "truncate_per_chunk_keep_all") else "整段丢弃"
     return f"{prefix} K={k}/{ctx}（{mode}）"
 
 
@@ -1066,11 +1122,15 @@ def effective_tier_config(config, meta):
     eff = dict(config)
     meta = meta or {}
     snap = meta.get("config_snapshot") or {}
-    for key in ("k", "max_context_chars", "per_chunk_chars"):
-        if key in meta:
+    for key in ("k", "max_context_chars", "max_chunk_chars", "per_chunk_chars"):
+        if key in meta and meta[key] is not None:
             eff[key] = meta[key]
-        elif key in snap:
+        elif key in snap and snap[key] is not None:
             eff[key] = snap[key]
+    if "max_chunk_chars" not in eff and "per_chunk_chars" in eff:
+        eff["max_chunk_chars"] = eff["per_chunk_chars"]
+    if "per_chunk_chars" not in eff and "max_chunk_chars" in eff:
+        eff["per_chunk_chars"] = eff["max_chunk_chars"]
     return eff
 
 
@@ -1112,21 +1172,23 @@ def main():
     if not args.skip_citation_check:
         sampling = args.sampling or base_config.get("citation_check_sampling", "stratified")
         size = args.sample_size or int(base_config.get("citation_check_sample_size", DEFAULT_STRATA_SIZE))
-        quota = base_config.get("citation_check_strata_quota") if sampling == "stratified" else None
         seed = int(base_config.get("seed", 42))
+        per_tier = None
+        legacy_qids = None
+        if sampling == "stratified":
+            per_tier = int(base_config.get("citation_check_per_tier", max(1, size // len(STRATA_ORDER))))
+            legacy_qids = load_legacy_question_ids()
+            quota_text = (
+                " / ".join(f"{l}|{s} {per_tier}" for l, s in STRATA_ORDER)
+                + f"（共 {per_tier * 4} 条；旧档位 {len(legacy_qids)} 个独立 question_id 优先保留）"
+            )
+        else:
+            quota_text = "不分层（全池随机）"
         saved = load_annotations([out_dir / "citation_check.csv", out_dir / "citation_check_annotated.csv"])
         citation_rows = build_citation_sheet(
             schemes, questions, results, traces, corpus, size, seed,
-            sampling=sampling, quota=quota, saved=saved,
+            sampling=sampling, saved=saved, per_tier=per_tier, legacy_qids=legacy_qids,
         )
-        if sampling == "stratified":
-            eff_quota = quota if quota and sum(int(v) for v in quota.values()) == size else None
-            if eff_quota is None:
-                base, rem = divmod(size, len(STRATA_ORDER))
-                eff_quota = {f"{l}|{s}": base + (1 if i < rem else 0) for i, (l, s) in enumerate(STRATA_ORDER)}
-            quota_text = " / ".join(f"{key} {int(val)}" for key, val in eff_quota.items())
-        else:
-            quota_text = "不分层（全池随机）"
         sampling_info = {"sampling": sampling, "size": size, "seed": seed, "quota_text": quota_text}
         write_citation_sheet(citation_rows, out_dir, sampling_info)
 
@@ -1149,7 +1211,8 @@ def main():
             "max_tokens": config.get("max_tokens"),
             "k": k,
             "max_context_chars": int(config["max_context_chars"]),
-            "per_chunk_chars": (int(config.get("per_chunk_chars", 800)) if meta.get("context_packing") == "truncate_per_chunk_keep_all" else None),
+            "max_chunk_chars": (int(config.get("max_chunk_chars", config.get("per_chunk_chars", 800))) if is_new_packing(meta) else None),
+            "per_chunk_chars": (int(config.get("per_chunk_chars", config.get("max_chunk_chars", 800))) if is_new_packing(meta) else None),
             "context_packing": meta.get("context_packing") or "drop_whole_chunk_legacy",
             "seed": config.get("seed"),
         },

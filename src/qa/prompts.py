@@ -66,6 +66,7 @@ def pack_context(hits, max_chars, per_chunk_chars=DEFAULT_PER_CHUNK_CHARS):
             "truncated": [],
             "chars": {},
             "used_chars": len(EMPTY_CONTEXT),
+            "truncated_chars": 0,
             "budget_exceeded": False,
         }
     ids = [h.chunk_id for h in hits]
@@ -103,6 +104,7 @@ def pack_context(hits, max_chars, per_chunk_chars=DEFAULT_PER_CHUNK_CHARS):
             budget_exceeded = True
 
     blocks, kept, truncated, chars = [], [], [], {}
+    truncated_chars = 0
     for i in range(n):
         text, cut = texts[i], alloc[i]
         if cut <= 0:
@@ -111,6 +113,7 @@ def pack_context(hits, max_chars, per_chunk_chars=DEFAULT_PER_CHUNK_CHARS):
             # 预留 1 个字符给截断标记，保证整段占用不超过分到的字符配额
             piece = text[: max(0, cut - 1)].rstrip() + TRUNCATION_MARK
             truncated.append(ids[i])
+            truncated_chars += len(text) - len(piece)
         else:
             piece = text
         blocks.append(f"[{ids[i]}] {piece}")
@@ -125,24 +128,71 @@ def pack_context(hits, max_chars, per_chunk_chars=DEFAULT_PER_CHUNK_CHARS):
         "truncated": truncated,
         "chars": chars,
         "used_chars": len(context),
+        "truncated_chars": truncated_chars,
         "budget_exceeded": budget_exceeded,
     }
 
 
-def format_context(hits, max_chars, per_chunk_chars=DEFAULT_PER_CHUNK_CHARS):
-    """兼容旧签名：返回 (context_text, kept_ids, dropped_ids)。"""
-    packed = pack_context(hits, max_chars, per_chunk_chars)
-    return packed["text"], packed["kept"], packed["dropped"]
+def format_context(hits, max_chars, max_chunk_chars=DEFAULT_PER_CHUNK_CHARS, guarantee_k=True):
+    """共享契约接口：返回 (context, kept_ids, dropped_ids, truncated_ids, char_usage)。
+
+    guarantee_k=True 走 issue #5 的「按段截断 + 保证保留 K 段 + 余量回填」；
+    guarantee_k=False 复现旧档位「按排名整段丢弃」逻辑（供旧档位回归对照）。
+    """
+    if not hits:
+        return EMPTY_CONTEXT, [], [], [], {
+            "used_chars": 0, "budget_chars": int(max_chars), "truncated_chars": 0
+        }
+    if guarantee_k:
+        packed = pack_context(hits, max_chars, max_chunk_chars)
+        return (
+            packed["text"],
+            packed["kept"],
+            packed["dropped"],
+            packed["truncated"],
+            {
+                "used_chars": packed["used_chars"],
+                "budget_chars": int(max_chars),
+                "truncated_chars": packed["truncated_chars"],
+            },
+        )
+    # 旧档位：按排名整段丢弃放不下的片段
+    lines, kept, dropped, used = [], [], [], 0
+    for hit in hits:
+        line = f"[{hit.chunk_id}] {hit.text.strip()}"
+        if lines and used + len(line) + 1 > max_chars:
+            break
+        if not lines and len(line) > max_chars:
+            line = line[:max_chars]
+        lines.append(line)
+        kept.append(hit.chunk_id)
+        used += len(line) + 1
+    dropped = [h.chunk_id for h in hits if h.chunk_id not in kept]
+    return "\n".join(lines), kept, dropped, [], {
+        "used_chars": used, "budget_chars": int(max_chars), "truncated_chars": 0
+    }
 
 
-def build_messages(question, hits=(), max_chars=4500, per_chunk_chars=DEFAULT_PER_CHUNK_CHARS):
-    """返回 (messages, packed)。hits 为空即 A_direct 的输入条件。"""
-    packed = pack_context(hits, max_chars, per_chunk_chars)
+def build_messages_with_stats(
+    question, hits=(), max_chars=4500, max_chunk_chars=DEFAULT_PER_CHUNK_CHARS, guarantee_k=True
+):
+    """返回 (messages, kept_ids, dropped_ids, truncated_ids, char_usage)。"""
+    context, kept, dropped, truncated, usage = format_context(
+        hits, max_chars, max_chunk_chars, guarantee_k
+    )
     messages = [
         {"role": "system", "content": SYSTEM_PROMPT},
-        {"role": "user", "content": USER_TEMPLATE.format(context=packed["text"], question=question)},
+        {"role": "user", "content": USER_TEMPLATE.format(context=context, question=question)},
     ]
-    return messages, packed
+    return messages, kept, dropped, truncated, usage
+
+
+def build_messages(question, hits=(), max_chars=4500, max_chunk_chars=DEFAULT_PER_CHUNK_CHARS, guarantee_k=True):
+    """共享契约接口：返回 (messages, kept_ids, dropped_ids)。hits 为空即 A_direct 的输入条件。"""
+    messages, kept, dropped, _, _ = build_messages_with_stats(
+        question, hits, max_chars, max_chunk_chars, guarantee_k
+    )
+    return messages, kept, dropped
 
 
 def is_refusal_answer(answer):

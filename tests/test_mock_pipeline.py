@@ -18,7 +18,10 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from schema import QAResult  # noqa: E402
-from src.qa.prompts import CITATION_RE, build_messages, is_refusal_answer, pack_context, parse_answer  # noqa: E402
+from src.qa.prompts import (  # noqa: E402
+    CITATION_RE, build_messages, build_messages_with_stats, format_context,
+    is_refusal_answer, pack_context, parse_answer,
+)
 from src.qa.evaluate import (  # noqa: E402
     SCHEME_LABEL,
     evidence_window,
@@ -102,6 +105,12 @@ def unit_checks():
     assert len(packed["kept"]) == 10 and packed["dropped"] == []
     assert packed["truncated"] and packed["used_chars"] <= 6000
     assert all(chars <= 800 for chars in packed["chars"].values())
+    # 契约接口 format_context：5 元组 + char_usage
+    ctx, kept, dropped, truncated, usage = format_context(hits, 9000, 800)
+    assert len(kept) == 5 and dropped == [] and truncated == []
+    assert usage["budget_chars"] == 9000 and usage["used_chars"] <= 9000 and usage["truncated_chars"] == 0
+    msgs, kept, dropped = build_messages("q", hits, 9000, 800)
+    assert len(msgs) == 2 and len(kept) == 5 and dropped == []
     # 证据句窗口：关键句用『』标出
     win = evidence_window(
         "Completely unrelated first sentence here. Paris is the capital of France and its largest city. "

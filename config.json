@@ -8,10 +8,10 @@
   "extra_body": {
     "enable_thinking": false
   },
-  "k": 10,
+  "k": 8,
   "max_context_chars": 9000,
   "per_chunk_chars": 800,
-  "context_packing": "truncate_per_chunk_keep_all",
+  "context_packing": "truncate",
   "pricing": {
     "currency": "CNY",
     "unit": "per_1m_tokens",
@@ -25,13 +25,15 @@
   "max_workers": 4,
   "refusal_token": "无法回答",
   "citation_check_sampling": "stratified",
-  "citation_check_sample_size": 96,
+  "citation_check_sample_size": 88,
   "citation_check_strata_quota": {
-    "是|B_bm25": 32,
-    "是|C_vector": 32,
-    "否|B_bm25": 16,
-    "否|C_vector": 16
+    "是|B_bm25": 22,
+    "是|C_vector": 22,
+    "否|B_bm25": 22,
+    "否|C_vector": 22
   },
   "baseline_results_dir": "results/baseline_k5_6000",
-  "seed": 42
+  "seed": 42,
+  "max_chunk_chars": 800,
+  "citation_check_per_tier": 22
 }

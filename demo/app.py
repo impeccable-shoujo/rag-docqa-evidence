@@ -17,7 +17,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from src.qa.llm_client import LLMClient, load_env  # noqa: E402
-from src.qa.prompts import CITATION_RE, build_messages, parse_answer  # noqa: E402
+from src.qa.prompts import CITATION_RE, build_messages_with_stats, parse_answer  # noqa: E402
 from src.qa.run_schemes import build_retrievers  # noqa: E402
 
 YELLOW = "\033[1;33m"
@@ -45,13 +45,14 @@ def answer_question(question, config, retrievers, client, scheme="B_bm25", k=Non
         print(f"{DIM}召回片段：（无，方案 A 直接作答）{RESET}")
     if not show_llm:
         return None
-    messages, packed = build_messages(
-        question, hits, int(config["max_context_chars"]), int(config.get("per_chunk_chars", 800))
+    max_chunk = int(config.get("max_chunk_chars", config.get("per_chunk_chars", 800)))
+    messages, kept, dropped, truncated, usage = build_messages_with_stats(
+        question, hits, int(config["max_context_chars"]), max_chunk
     )
     if hits:
         print(
-            f"上下文打包：保留 {len(packed['kept'])}/{len(hits)} 段（按段截断上限 {config.get('per_chunk_chars', 800)} 字符），"
-            f"截断 {len(packed['truncated'])} 段，上下文 {packed['used_chars']} 字符 / 上限 {config['max_context_chars']}"
+            f"上下文打包：保留 {len(kept)}/{len(hits)} 段（按段截断上限 {max_chunk} 字符），"
+            f"截断 {len(truncated)} 段，上下文 {usage['used_chars']} 字符 / 上限 {config['max_context_chars']}"
         )
     out = client.chat(messages)
     answer, cited, is_refusal = parse_answer(out["content"])
