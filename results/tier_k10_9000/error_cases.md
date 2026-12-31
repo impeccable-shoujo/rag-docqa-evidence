@@ -6,7 +6,7 @@
 
 - `5728ec04ff5b5019007da957` · C_vector · gold 片段未进入 Top-K 且答案错误/误拒
   - 问题：When was the early Heian?
-  - 参考：the late 8th and early 9th centuries｜预测：794 A.D（refusal=False，引用=P11348 P11347）
+  - 参考：the late 8th and early 9th centuries｜预测：794（refusal=False，引用=P11347 P11348）
   - gold 片段：P13764｜检索返回：P11348 P11347 P3755 P9204 P10215 P16287 P8461 P16662 P4134 P12514
 - `572f75bd04bcaa1900d7699a` · B_bm25 · gold 片段未进入 Top-K 且答案错误/误拒
   - 问题：Whom did the Nizam ally with in the late 18th century?
@@ -21,7 +21,7 @@
   - 参考：Darwin published his own explanation in the Descent of Man (1871)｜预测：无法回答（refusal=True，引用=无）
   - gold 片段：P11419｜检索返回：P11371 P11380 P11392 P11412 P11385 P11373 P10855 P11384 P11425 P11404
 
-## ② 上下文噪声 / 读错证据（共 94 条）
+## ② 上下文噪声 / 读错证据（共 108 条）
 
 - `5726a066708984140094cc32` · B_bm25 · gold 片段已在上下文中，仍未答对
   - 问题：Pesticides contribute to what sort of pollution?
@@ -40,16 +40,12 @@
   - 参考：The earliest archaeological artifacts in Iran｜预测：Earliest archaeological artifacts（refusal=False，引用=P16605）
   - gold 片段：P16605｜检索返回：P16605 P16606 P14329 P12488 P17042 P16657 P4702 P4765 P16091 P14347
 
-## ③ 硬编答案（无答案题未拒答）（共 72 条）
+## ③ 硬编答案（无答案题未拒答）（共 63 条）
 
 - `5a3968522f14dd001ac722ef` · B_bm25 · 无答案题未拒答
   - 问题：What was Everton's finish spot in 1996?
   - 参考：（无答案）｜预测：sixth（refusal=False，引用=P5873）
   - gold 片段：P5857｜检索返回：P5857 P5873 P5860 P5859 P5874 P5863 P5851 P5867 P5861 P5869
-- `5a3968522f14dd001ac722ef` · C_vector · 无答案题未拒答
-  - 问题：What was Everton's finish spot in 1996?
-  - 参考：（无答案）｜预测：sixth（refusal=False，引用=P5873）
-  - gold 片段：P5857｜检索返回：P5857 P5869 P5863 P5855 P5873 P5856 P5851 P5867 P5866 P5859
 - `5a81f32e31013a001a334fc8` · B_bm25 · 无答案题未拒答
   - 问题：A distinction was drawn between phonology and what?
   - 参考：（无答案）｜预测：phonetics（refusal=False，引用=P4863）
@@ -58,8 +54,12 @@
   - 问题：A distinction was drawn between phonology and what?
   - 参考：（无答案）｜预测：phonetics（refusal=False，引用=P4863）
   - gold 片段：P4864｜检索返回：P4863 P4864 P4861 P4862 P4868 P4882 P4869 P4871 P4881 P4874
+- `5a0f2254d7c85000188645ab` · A_direct · 无答案题未拒答
+  - 问题：Which major river is located east of the Appalachian Mountains
+  - 参考：（无答案）｜预测：Mississippi River（refusal=False，引用=无）
+  - gold 片段：P15616｜检索返回：
 
-## ④ 引用错指（共 17 条）
+## ④ 引用错指（共 16 条）
 
 - `5728ec04ff5b5019007da957` · B_bm25 · 引用片段不含 gold 证据段
   - 问题：When was the early Heian?
@@ -67,7 +67,7 @@
   - gold 片段：P13764｜检索返回：P11350 P11347 P11348 P11349 P11367 P11355 P13766 P13764 P11369 P11354
 - `5728ec04ff5b5019007da957` · C_vector · 引用片段不含 gold 证据段
   - 问题：When was the early Heian?
-  - 参考：the late 8th and early 9th centuries｜预测：794 A.D（refusal=False，引用=P11348 P11347）
+  - 参考：the late 8th and early 9th centuries｜预测：794（refusal=False，引用=P11347 P11348）
   - gold 片段：P13764｜检索返回：P11348 P11347 P3755 P9204 P10215 P16287 P8461 P16662 P4134 P12514
 - `57101252a58dae1900cd685a` · C_vector · 引用片段不含 gold 证据段
   - 问题：Whar words may people use for sexual idenity?

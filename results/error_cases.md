@@ -6,7 +6,7 @@
 
 - `5728ec04ff5b5019007da957` · C_vector · gold 片段未进入 Top-K 且答案错误/误拒
   - 问题：When was the early Heian?
-  - 参考：the late 8th and early 9th centuries｜预测：794（refusal=False，引用=P11347 P11348）
+  - 参考：the late 8th and early 9th centuries｜预测：794 A.D（refusal=False，引用=P11348 P11347）
   - gold 片段：P13764｜检索返回：P11348 P11347 P3755 P9204 P10215 P16287 P8461 P16662
 - `572f75bd04bcaa1900d7699a` · B_bm25 · gold 片段未进入 Top-K 且答案错误/误拒
   - 问题：Whom did the Nizam ally with in the late 18th century?
@@ -21,11 +21,11 @@
   - 参考：Darwin published his own explanation in the Descent of Man (1871)｜预测：无法回答（refusal=True，引用=无）
   - gold 片段：P11419｜检索返回：P11371 P11380 P11392 P11412 P11385 P11373 P10855 P11384
 
-## ② 上下文噪声 / 读错证据（共 92 条）
+## ② 上下文噪声 / 读错证据（共 101 条）
 
 - `5726a066708984140094cc32` · B_bm25 · gold 片段已在上下文中，仍未答对
   - 问题：Pesticides contribute to what sort of pollution?
-  - 参考：water pollution｜预测：Water pollution and soil contamination（refusal=False，引用=P9722）
+  - 参考：water pollution｜预测：water pollution and soil contamination（refusal=False，引用=P9722）
   - gold 片段：P9722｜检索返回：P9722 P10391 P9728 P9725 P9713 P9732 P9733 P9734
 - `5726a066708984140094cc32` · C_vector · gold 片段已在上下文中，仍未答对
   - 问题：Pesticides contribute to what sort of pollution?
@@ -40,7 +40,7 @@
   - 参考：The earliest archaeological artifacts in Iran｜预测：Earliest archaeological artifacts（refusal=False，引用=P16605）
   - gold 片段：P16605｜检索返回：P16605 P16606 P14329 P12488 P17042 P16657 P4702 P4765
 
-## ③ 硬编答案（无答案题未拒答）（共 62 条）
+## ③ 硬编答案（无答案题未拒答）（共 59 条）
 
 - `5a3968522f14dd001ac722ef` · B_bm25 · 无答案题未拒答
   - 问题：What was Everton's finish spot in 1996?
@@ -67,7 +67,7 @@
   - gold 片段：P13764｜检索返回：P11350 P11347 P11348 P11349 P11367 P11355 P13766 P13764
 - `5728ec04ff5b5019007da957` · C_vector · 引用片段不含 gold 证据段
   - 问题：When was the early Heian?
-  - 参考：the late 8th and early 9th centuries｜预测：794（refusal=False，引用=P11347 P11348）
+  - 参考：the late 8th and early 9th centuries｜预测：794 A.D（refusal=False，引用=P11348 P11347）
   - gold 片段：P13764｜检索返回：P11348 P11347 P3755 P9204 P10215 P16287 P8461 P16662
 - `57101252a58dae1900cd685a` · C_vector · 引用片段不含 gold 证据段
   - 问题：Whar words may people use for sexual idenity?

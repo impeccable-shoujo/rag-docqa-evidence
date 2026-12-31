@@ -1,5 +1,5 @@
 {
-  "finished_at": "2026-12-30 17:36:52",
+  "finished_at": "2026-12-31 08:42:55",
   "model": "deepseek-v4.1-flash-1214",
   "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
   "schemes": [
@@ -9,7 +9,7 @@
   ],
   "questions": 300,
   "calls": 900,
-  "elapsed_s": 130.2,
+  "elapsed_s": 115.8,
   "k": 5,
   "max_context_chars": 9000,
   "max_chunk_chars": 800,

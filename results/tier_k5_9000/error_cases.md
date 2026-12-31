@@ -21,7 +21,7 @@
   - 参考：02:28:01 PM China Standard Time｜预测：无法回答（refusal=True，引用=无）
   - gold 片段：P0356｜检索返回：P0397 P0408 P7830 P2704 P3185
 
-## ② 上下文噪声 / 读错证据（共 88 条）
+## ② 上下文噪声 / 读错证据（共 98 条）
 
 - `5726a066708984140094cc32` · B_bm25 · gold 片段已在上下文中，仍未答对
   - 问题：Pesticides contribute to what sort of pollution?
@@ -40,11 +40,11 @@
   - 参考：The earliest archaeological artifacts in Iran｜预测：Earliest archaeological artifacts（refusal=False，引用=P16605）
   - gold 片段：P16605｜检索返回：P16605 P16606 P14329 P12488 P17042
 
-## ③ 硬编答案（无答案题未拒答）（共 71 条）
+## ③ 硬编答案（无答案题未拒答）（共 60 条）
 
 - `5a3968522f14dd001ac722ef` · B_bm25 · 无答案题未拒答
   - 问题：What was Everton's finish spot in 1996?
-  - 参考：（无答案）｜预测：Sixth（refusal=False，引用=P5873）
+  - 参考：（无答案）｜预测：sixth（refusal=False，引用=P5873）
   - gold 片段：P5857｜检索返回：P5857 P5873 P5860 P5859 P5874
 - `5a3968522f14dd001ac722ef` · C_vector · 无答案题未拒答
   - 问题：What was Everton's finish spot in 1996?
@@ -59,7 +59,7 @@
   - 参考：（无答案）｜预测：phonetics（refusal=False，引用=P4863）
   - gold 片段：P4864｜检索返回：P4863 P4864 P4861 P4862 P4868
 
-## ④ 引用错指（共 15 条）
+## ④ 引用错指（共 17 条）
 
 - `5728ec04ff5b5019007da957` · B_bm25 · 引用片段不含 gold 证据段
   - 问题：When was the early Heian?

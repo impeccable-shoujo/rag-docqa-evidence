@@ -20,7 +20,7 @@ sys.path.insert(0, str(ROOT))
 from schema import QAResult  # noqa: E402
 from src.qa.prompts import (  # noqa: E402
     CITATION_RE, build_messages, build_messages_with_stats, format_context,
-    is_refusal_answer, pack_context, parse_answer,
+    is_refusal_answer, parse_answer,
 )
 from src.qa.evaluate import (  # noqa: E402
     SCHEME_LABEL,
@@ -95,22 +95,25 @@ def unit_checks():
     assert refusal and cited == [], "拒答时引用应清空"
     assert set(SCHEME_LABEL) == {"A_direct", "B_bm25", "C_vector"}
 
-    # 上下文打包（issue #5）：总预算有剩余时把余量按排名回填，尽量不截断
+    # 上下文打包（共享契约 §7，成员 A 实现）：逐段截断至 ≤ 800，动态预留，保证 K 段全部保留
     hits = [_H(f"P{i:03d}", "word " * (100 * i)) for i in range(1, 6)]
-    packed = pack_context(hits, 9000, 800)
-    assert len(packed["kept"]) == 5 and packed["dropped"] == []
-    assert packed["used_chars"] <= 9000 and packed["truncated"] == []
-    # 总预算不足时按段截断（先截到 800 再均分），仍保证 K 段全部保留且不超预算
-    packed = pack_context([_H(f"P{i:03d}", "word " * 250) for i in range(1, 11)], 6000, 800)
-    assert len(packed["kept"]) == 10 and packed["dropped"] == []
-    assert packed["truncated"] and packed["used_chars"] <= 6000
-    assert all(chars <= 800 for chars in packed["chars"].values())
-    # 契约接口 format_context：5 元组 + char_usage
     ctx, kept, dropped, truncated, usage = format_context(hits, 9000, 800)
-    assert len(kept) == 5 and dropped == [] and truncated == []
-    assert usage["budget_chars"] == 9000 and usage["used_chars"] <= 9000 and usage["truncated_chars"] == 0
+    assert len(kept) == 5 and dropped == [] and len(truncated) == 4, (kept, truncated)
+    assert usage["budget_chars"] == 9000 and usage["used_chars"] <= 9000 and usage["truncated_chars"] > 0
+    # K=8 / 9000：8 段全部保留，每段 ≤ 800 字符（+ [Pxxx] 前缀），总占用不超上限
+    long_hits = [_H(f"P{i:03d}", "word " * 250) for i in range(1, 9)]
+    ctx, kept, dropped, truncated, usage = format_context(long_hits, 9000, 800)
+    blocks = ctx.split("\n")
+    assert len(kept) == 8 and dropped == [] and len(truncated) == 8
+    assert all(len(b.split("] ", 1)[1]) <= 800 for b in blocks), "单段不得超过 max_chunk_chars"
+    assert usage["used_chars"] <= 9000
+    # legacy 档位：整段丢弃，复现旧打包
+    ctx, kept, dropped, truncated, usage = format_context(long_hits, 2500, 800, guarantee_k=False)
+    assert len(kept) < 8 and len(dropped) == 8 - len(kept)
     msgs, kept, dropped = build_messages("q", hits, 9000, 800)
     assert len(msgs) == 2 and len(kept) == 5 and dropped == []
+    msgs2, kept2, dropped2, trunc2, usage2 = build_messages_with_stats("q", hits, 9000, 800)
+    assert len(msgs2) == 2 and kept2 == kept and usage2["used_chars"] <= 9000
     # 证据句窗口：关键句用『』标出
     win = evidence_window(
         "Completely unrelated first sentence here. Paris is the capital of France and its largest city. "

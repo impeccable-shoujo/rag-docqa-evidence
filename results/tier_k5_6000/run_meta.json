@@ -1,5 +1,5 @@
 {
-  "finished_at": "2026-12-30 17:23:40",
+  "finished_at": "2026-12-30 17:48:54",
   "model": "deepseek-v4.1-flash-1214",
   "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
   "schemes": [
@@ -9,11 +9,12 @@
   ],
   "questions": 300,
   "calls": 900,
-  "elapsed_s": 141.3,
+  "elapsed_s": 131.6,
   "k": 5,
   "max_context_chars": 6000,
+  "max_chunk_chars": 800,
   "per_chunk_chars": 800,
-  "context_packing": "truncate_per_chunk_keep_all",
+  "context_packing": "truncate",
   "config_overrides": {
     "k": 5,
     "max_context_chars": 6000
@@ -28,8 +29,9 @@
     },
     "k": 5,
     "max_context_chars": 6000,
+    "max_chunk_chars": 800,
     "per_chunk_chars": 800,
-    "context_packing": "truncate_per_chunk_keep_all",
+    "context_packing": "truncate",
     "pricing": {
       "currency": "CNY",
       "unit": "per_1m_tokens",

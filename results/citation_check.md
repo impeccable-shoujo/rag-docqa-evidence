@@ -4,9 +4,9 @@
 
 两列判定严格分离：`human_supported`（是 / 部分 / 否）只判断**所引片段原文是否支撑模型答案**；`answer_verdict`（可作答 / 应拒答 / 强答但引文支持 / 正确拒答）判断**这道题应不应该作答**，两者不重复计分。`cited_evidence_excerpt` 为命中句窗口（关键句用『』标出，… 表示窗口在原文中还有上下文），`evidence_sentence` 为成员 A `extract_evidence_excerpt` 生成的证据句窗口（` || ` 连接多段）；`tier` 标注所属分层（如 `是_B_bm25`），核查表单独即可复核 `human_note`。
 
-**人工核查汇总（引文忠实度）**：已判定 88 / 88 条，其中支持（是）68 条、部分支持 11 条、不支持（否）9 条、待填 0 条；支持率（是+部分）89.8%，严格支持率（是）77.3%。
+**人工核查汇总（引文忠实度）**：已判定 88 / 88 条，其中支持（是）69 条、部分支持 8 条、不支持（否）11 条、待填 0 条；支持率（是+部分）87.5%，严格支持率（是）78.4%。
 
-**人工核查汇总（应否拒答）**：可作答 44 条、应拒答 20 条、强答但引文支持 24 条、正确拒答 0 条、待填 0 条。
+**人工核查汇总（应否拒答）**：可作答 44 条、应拒答 19 条、强答但引文支持 25 条、正确拒答 0 条、待填 0 条。
 
 ### C001 · B_bm25 · 56e797a637bdd419002c41ca（有答案题：是，分层：是_B_bm25）
 
@@ -135,13 +135,13 @@ A subordinate clause does not change its word order: "Kun jij je pen niet vinden
 
 - 问题：Pesticides contribute to what sort of pollution?
 - 参考答案：water pollution
-- 模型答案：Water pollution and soil contamination
+- 模型答案：water pollution and soil contamination
 - 引用片段：P9722（gold 片段：P9722，初筛：是）
 - 命中句窗口：[P9722] Pesticide use raises a number of environmental concerns. Over 98% of sprayed insecticides and 95% of herbicides reach a destination other than their target species, including non-target species, air, water and soil. Pesticide drift occurs when pesticides suspended in the air as particles are carried by wind to other areas, potentially contaminating them. 『Pesticides are one of the causes of water pollution, and some pesticides are persistent organic pollutants and contribute to soil contamination.』
 - 证据句窗口（契约 evidence_sentence）：[P9722] Pesticide use raises a number of environmental concerns. Over 98% of sprayed insecticides and 95% of herbicides reach a destination other than their target species, including non-target species, air, water and soil. Pesticide drift occurs when pesticides suspended in the air as particles are carried by wind to other areas, potentially contaminating them. Pesticides are one of the causes of water pollution, and some pesticides are persistent organic pollutants and contribute to soil contamination.
 - 引文是否支撑答案（human_supported）：是
 - 应否拒答（answer_verdict）：可作答
-- 核查说明（human_note）：原文 Pesticides are one of the causes of water pollution, and some pesticides ... contribute to soil contamination，模型两项均有原文依据
+- 核查说明（human_note）：原文 P9722 直述 Pesticides are one of the causes of water pollution ... contribute to soil contamination，两项污染均被支持
 
 ### C012 · B_bm25 · 5726b475dd62a815002e8d7b（有答案题：是，分层：是_B_bm25）
 
@@ -231,13 +231,13 @@ A subordinate clause does not change its word order: "Kun jij je pen niet vinden
 
 - 问题：What roles have interpreters occasionally played in history?
 - 参考答案：crucial
-- 模型答案：crucial roles
+- 模型答案：Crucial roles
 - 引用片段：P16927（gold 片段：P16927，初筛：是）
 - 命中句窗口：[P16927] 『Interpreters have sometimes played crucial roles in history.』 A prime example is La Malinche, also known as Malintzin, Malinalli and Doña Marina, an early-16th-century Nahua woman from the Mexican Gulf Coast. As a child she had been sold or given to Maya slave-traders from Xicalango, and thus had become bilingual. Subsequently given along with other women to the invading Spaniards, she became instrumental in the Spanish conquest of Mexico, acting as interpreter, adviser, intermediary and lover to Hernán Cortés.
 - 证据句窗口（契约 evidence_sentence）：[P16927] Interpreters have sometimes played crucial roles in history. A prime example is La Malinche, also known as Malintzin, Malinalli and Doña Marina, an early-16th-century Nahua woman from the Mexican Gulf Coast. As a child she had been sold or given to Maya slave-traders from Xicalango, and thus had become bilingual. Subsequently given along with other women to the invading Spaniards, she became instrumental in the Spanish conquest of Mexico, acting as interpreter, adviser, intermediary and lover to Hernán Cortés.
 - 引文是否支撑答案（human_supported）：是
 - 应否拒答（answer_verdict）：可作答
-- 核查说明（human_note）：原文直述 Interpreters have sometimes played crucial roles in history
+- 核查说明（human_note）：原文 P16927 直述 Interpreters have sometimes played crucial roles in history，支持 Crucial roles
 
 ### C020 · B_bm25 · 5731185a05b4da19006bcd93（有答案题：是，分层：是_B_bm25）
 
@@ -351,25 +351,25 @@ A subordinate clause does not change its word order: "Kun jij je pen niet vinden
 
 - 问题：What type of animal has a sense that adapted into sonar?
 - 参考答案：bats
-- 模型答案：bat
+- 模型答案：Bats
 - 引用片段：P4434（gold 片段：P4434，初筛：是）
 - 命中句窗口：[P4434] …The human brain is provided with information about light, sound, the chemical composition of the atmosphere, temperature, head orientation, limb position, the chemical composition of the bloodstream, and more. In other animals additional senses may be present, such as the infrared heat-sense of snakes, the magnetic field sense of some birds, or the electric field sense of some types of fish. 『Moreover, other animals may develop existing sensory systems in new ways, such as the adaptation by bats of the auditory sense into a form of sonar.』 One way or another, all of these sensory modalities are initially detected by specialized sensors that project signals into the brain.
-- 证据句窗口（契约 evidence_sentence）：[P4434] One of the primary functions of a brain is to extract biologically relevant information from sensory inputs.
+- 证据句窗口（契约 evidence_sentence）：[P4434] The human brain is provided with information about light, sound, the chemical composition of the atmosphere, temperature, head orientation, limb position, the chemical composition of the bloodstream, and more. In other animals additional senses may be present, such as the infrared heat-sense of snakes, the magnetic field sense of some birds, or the electric field sense of some types of fish. Moreover, other animals may develop existing sensory systems in new ways, such as the adaptation by bats of the auditory sense into a form of sonar. One way or another, all of these sensory modalities are initially detected by specialized sensors that project signals into the brain.
 - 引文是否支撑答案（human_supported）：是
 - 应否拒答（answer_verdict）：可作答
-- 核查说明（human_note）：原文直述 bats 将听觉 adaptation 成 sonar，支持 bat
+- 核查说明（human_note）：原文 P4434 直述 adaptation by bats of the auditory sense into a form of sonar，支持 Bats
 
 ### C030 · C_vector · 56f9914a9b226e1400dd15ae（有答案题：是，分层：是_C_vector）
 
 - 问题：Mandarin and Huizhou dialects are spoken on the border where?
 - 参考答案：with Anhui
-- 模型答案：with Anhui
+- 模型答案：Anhui
 - 引用片段：P4551（gold 片段：P4551，初筛：是）
 - 命中句窗口：[P4551] Zhejiang is mountainous and has therefore fostered the development of many distinct local cultures. Linguistically speaking, Zhejiang is extremely diverse. Most inhabitants of Zhejiang speak Wu, but the Wu dialects are very diverse, especially in the south, where one valley may speak a dialect completely unintelligible to the next valley a few kilometers away. 『Other varieties of Chinese are spoken as well, mostly along the borders; Mandarin and Huizhou dialects are spoken on the border with Anhui, while Min dialects are spoken on the border with Fujian.』 (See Hangzhou dialect, Shaoxing dialect, Ningbo dialect, Wenzhou dialect, Taizhou dialect, Jinhua dialect, and Quzhou dialect for more information).
 - 证据句窗口（契约 evidence_sentence）：[P4551] Zhejiang is mountainous and has therefore fostered the development of many distinct local cultures. Linguistically speaking, Zhejiang is extremely diverse. Most inhabitants of Zhejiang speak Wu, but the Wu dialects are very diverse, especially in the south, where one valley may speak a dialect completely unintelligible to the next valley a few kilometers away. Other varieties of Chinese are spoken as well, mostly along the borders; Mandarin and Huizhou dialects are spoken on the border with Anhui, while Min dialects are spoken on the border with Fujian. (See Hangzhou dialect, Shaoxing dialect, Ningbo dialect, Wenzhou dialect, Taizhou dialect, Jinhua dialect, and Quzhou dialect for more information).
 - 引文是否支撑答案（human_supported）：是
 - 应否拒答（answer_verdict）：可作答
-- 核查说明（human_note）：原文直述 border with Anhui
+- 核查说明（human_note）：原文 P4551 直述 Mandarin and Huizhou dialects are spoken on the border with Anhui
 
 ### C031 · C_vector · 570d1f63b3d812140066d44b（有答案题：是，分层：是_C_vector）
 
@@ -506,19 +506,7 @@ A subordinate clause does not change its word order: "Kun jij je pen niet vinden
 - 应否拒答（answer_verdict）：可作答
 - 核查说明（human_note）：原文直述 first wife of Benedict Arnold 葬于 crypt
 
-### C042 · C_vector · 572826224b864d19001645a6（有答案题：是，分层：是_C_vector）
-
-- 问题：What sound formatting do DVDs use?
-- 参考答案：Dolby Digital audio in digital form
-- 模型答案：Dolby Digital audio in digital form
-- 引用片段：P12996（gold 片段：P12996，初筛：是）
-- 命中句窗口：[P12996] …The digital sound signal in both formats are EFM-encoded as in CD. Dolby Digital (also called AC-3) and DTS—which are now common on DVD titles—first became available on LaserDisc, and Star Wars: Episode I – The Phantom Menace (1999) which was released on LaserDisc in Japan, is among the first home video releases ever to include 6.1 channel Dolby Digital EX Surround. 『Unlike DVDs, which carry Dolby Digital audio in digital form, LaserDiscs store Dolby Digital in a frequency modulated form within a track normally used for analog audio.』 Extracting Dolby Digital from a LaserDisc required a player equipped with a special "AC-3 RF" output and an external demodulator in addition to an AC-3 decoder.…
-- 证据句窗口（契约 evidence_sentence）：[P12996] Unlike DVDs, which carry Dolby Digital audio in digital form, LaserDiscs store Dolby Digital in a frequency modulated form within a track normally used for analog audio. Extracting Dolby Digital from a LaserDisc required a player equipped with a special "AC-3 RF" output and an external demodulator in addition to an AC-3 decoder. The demodulator was necessary to convert the 2.88 MHz modulated AC-3 information on the disc into a 384 kbit/s signal that the decoder could handle. DTS audio, when available on a disc, replaced the digital audio tracks; hearing DTS sound required only an S/PDIF compliant digital connection to a DTS decoder.
-- 引文是否支撑答案（human_supported）：是
-- 应否拒答（answer_verdict）：可作答
-- 核查说明（human_note）：原文直述 DVDs carry Dolby Digital audio in digital form
-
-### C043 · C_vector · 572826292ca10214002d9f1f（有答案题：是，分层：是_C_vector）
+### C042 · C_vector · 572826292ca10214002d9f1f（有答案题：是，分层：是_C_vector）
 
 - 问题：In what year did Canada beat USA 56–7 in a Rugby World Cup qualifying match?
 - 参考答案：2006
@@ -530,31 +518,55 @@ A subordinate clause does not change its word order: "Kun jij je pen niet vinden
 - 应否拒答（answer_verdict）：可作答
 - 核查说明（human_note）：原文 on 12 August 2006, where the Canadians heavily defeated the USA 56–7
 
-### C044 · C_vector · 5728ec04ff5b5019007da957（有答案题：是，分层：是_C_vector）
+### C043 · C_vector · 5728ec04ff5b5019007da957（有答案题：是，分层：是_C_vector）
 
 - 问题：When was the early Heian?
 - 参考答案：the late 8th and early 9th centuries
-- 模型答案：794
-- 引用片段：P11347 P11348（gold 片段：P13764，初筛：否）
-- 命中句窗口：[P11347] 『The Heian period (平安時代, Heian jidai?) is the last division of classical Japanese history, running from 794 to 1185.』 The period is named after the capital city of Heian-kyō, or modern Kyōto. It is the period in Japanese history when Buddhism, Taoism and other Chinese influences were at their height. The Heian period is also considered the peak of the Japanese imperial court and noted for its art, especially poetry and literature. Although the Imperial House of Japan had power on the surface, the real power was in the hands of the Fujiwara clan, a powerful aristocratic family who had intermarried with the imperial family. Many emperors actually had mothers from the Fujiwara family. Heian (平安?) means "peace" in Japanese. || [P11348] 『The Heian period was preceded by the Nara period and began in 794 A.D after the movement of the capital of Japan to Heian-kyō (present day Kyōto京都), by the 50th emperor, Emperor Kanmu.』 Kanmu first tried to move the capital to Nagaoka-kyō, but a series of disasters befell the city, prompting the emperor to relocate the capital a second time, to Heian. The Heian Period is considered a high point in Japanese culture that later generations have always admired. The period is also noted for the rise of the samurai class, which would eventually take power and start the feudal period of Japan.
-- 证据句窗口（契约 evidence_sentence）：[P11347] The Heian period (平安時代, Heian jidai?) is the last division of classical Japanese history, running from 794 to 1185. The period is named after the capital city of Heian-kyō, or modern Kyōto. It is the period in Japanese history when Buddhism, Taoism and other Chinese influences were at their height. The Heian period is also considered the peak of the Japanese imperial court and noted for its art, especially poetry and literature. Although the Imperial House of Japan had power on the surface, the real power was in the hands of the Fujiwara clan, a powerful aristocratic family who had intermarried with the imperial family. Many emperors actually had mothers from the Fujiwara family. Heian (平安?) means "peace" in Japanese. || [P11348] The Heian period was preceded by the Nara period and began in 794 A.D after the movement of the capital of Japan to Heian-kyō (present day Kyōto京都), by the 50th emperor, Emperor Kanmu. Kanmu first tried to move the capital to Nagaoka-kyō, but a series of disasters befell the city, prompting the emperor to relocate the capital a second time, to Heian. The Heian Period is considered a high point in Japanese culture that later generations have always admired. The period is also noted for the rise of the samurai class, which would eventually take power and start the feudal period of Japan.
+- 模型答案：794 A.D
+- 引用片段：P11348 P11347（gold 片段：P13764，初筛：否）
+- 命中句窗口：[P11348] 『The Heian period was preceded by the Nara period and began in 794 A.D after the movement of the capital of Japan to Heian-kyō (present day Kyōto京都), by the 50th emperor, Emperor Kanmu.』 Kanmu first tried to move the capital to Nagaoka-kyō, but a series of disasters befell the city, prompting the emperor to relocate the capital a second time, to Heian. The Heian Period is considered a high point in Japanese culture that later generations have always admired. The period is also noted for the rise of the samurai class, which would eventually take power and start the feudal period of Japan. || [P11347] 『The Heian period (平安時代, Heian jidai?) is the last division of classical Japanese history, running from 794 to 1185.』 The period is named after the capital city of Heian-kyō, or modern Kyōto. It is the period in Japanese history when Buddhism, Taoism and other Chinese influences were at their height. The Heian period is also considered the peak of the Japanese imperial court and noted for its art, especially poetry and literature. Although the Imperial House of Japan had power on the surface, the real power was in the hands of the Fujiwara clan, a powerful aristocratic family who had intermarried with the imperial family. Many emperors actually had mothers from the Fujiwara family. Heian (平安?) means "peace" in Japanese.
+- 证据句窗口（契约 evidence_sentence）：[P11348] The Heian period was preceded by the Nara period and began in 794 A.D after the movement of the capital of Japan to Heian-kyō (present day Kyōto京都), by the 50th emperor, Emperor Kanmu. Kanmu first tried to move the capital to Nagaoka-kyō, but a series of disasters befell the city, prompting the emperor to relocate the capital a second time, to Heian. The Heian Period is considered a high point in Japanese culture that later generations have always admired. The period is also noted for the rise of the samurai class, which would eventually take power and start the feudal period of Japan. || [P11347] The Heian period (平安時代, Heian jidai?) is the last division of classical Japanese history, running from 794 to 1185. The period is named after the capital city of Heian-kyō, or modern Kyōto. It is the period in Japanese history when Buddhism, Taoism and other Chinese influences were at their height. The Heian period is also considered the peak of the Japanese imperial court and noted for its art, especially poetry and literature. Although the Imperial House of Japan had power on the surface, the real power was in the hands of the Fujiwara clan, a powerful aristocratic family who had intermarried with the imperial family. Many emperors actually had mothers from the Fujiwara family. Heian (平安?) means "peace" in Japanese.
 - 引文是否支撑答案（human_supported）：是
 - 应否拒答（answer_verdict）：可作答
-- 核查说明（human_note）：原文直述 Heian period running from 794 to 1185 及 began in 794 A.D，支持模型答案 794
+- 核查说明（human_note）：引文 P11348/P11347 直述 Heian period began in 794 A.D / running from 794 to 1185，支持模型答案 794（gold 片段 P13764 为时期表述，答出起始年）
 
-### C045 · B_bm25 · 5a11c1fe06e79900185c3552（有答案题：否，分层：否_B_bm25）
+### C044 · C_vector · 572a45ddaf94a219006aa91d（有答案题：是，分层：是_C_vector）
 
-- 问题：Who promised to help each other attack the Spanish army?
+- 问题：In what century did the first Osman I organized military unit form?
+- 参考答案：13th century
+- 模型答案：13th century
+- 引用片段：P14271（gold 片段：P14271，初筛：是）
+- 命中句窗口：[P14271] 『The first military unit of the Ottoman State was an army that was organized by Osman I from the tribesmen inhabiting the hills of western Anatolia in the late 13th century.』 The military system became an intricate organization with the advance of the Empire. The Ottoman military was a complex system of recruiting and fief-holding. The main corps of the Ottoman Army included Janissary, Sipahi, Akıncı and Mehterân. The Ottoman army was once among the most advanced fighting forces in the world, being one of the first to use muskets and cannons. The Ottoman Turks began using falconets, which were short but wide cannons, during the Siege of Constantinople.…
+- 证据句窗口（契约 evidence_sentence）：[P14271] The first military unit of the Ottoman State was an army that was organized by Osman I from the tribesmen inhabiting the hills of western Anatolia in the late 13th century. The military system became an intricate organization with the advance of the Empire. The Ottoman military was a complex system of recruiting and fief-holding. The main corps of the Ottoman Army included Janissary, Sipahi, Akıncı and Mehterân. The Ottoman army was once among the most advanced fighting forces in the world, being one of the first to use muskets and cannons. The Ottoman Turks began using falconets, which were short but wide cannons, during the Siege of Constantinople.
+- 引文是否支撑答案（human_supported）：是
+- 应否拒答（answer_verdict）：可作答
+- 核查说明（human_note）：原文 P14271 直述 organized by Osman I ... in the late 13th century
+
+### C045 · B_bm25 · 5a0cfad6f5590b0018dab6ce（有答案题：否，分层：否_B_bm25）
+
+- 问题：When must shares be spent for the foundation?
 - 参考答案：（无答案）
-- 模型答案：northern provinces of the Low Countries
-- 引用片段：P1430（gold 片段：P1430，初筛：是）
-- 命中句窗口：[P1430] 『In 1579 a number of the northern provinces of the Low Countries signed the Union of Utrecht, in which they promised to support each other in their defence against the Spanish army.』 This was followed in 1581 by the Act of Abjuration, the declaration of independence of the provinces from Philip II.
-- 证据句窗口（契约 evidence_sentence）：[P1430] In 1579 a number of the northern provinces of the Low Countries signed the Union of Utrecht, in which they promised to support each other in their defence against the Spanish army. This was followed in 1581 by the Act of Abjuration, the declaration of independence of the provinces from Philip II.
-- 引文是否支撑答案（human_supported）：部分
-- 应否拒答（answer_verdict）：应拒答
-- 核查说明（human_note）：原文为 promised to support each other in their defence against the Spanish army，题干问 attack，动作方向相反；模型答出签约方
+- 模型答案：within 20 years after Bill's and Melinda's deaths
+- 引用片段：P8001（gold 片段：P8001，初筛：是）
+- 命中句窗口：[P8001] …conducts all operations and grantmaking work, and it is the entity from which all grants are made". Also announced was the decision to "... 『spend all of [the Trust's] resources within 20 years after Bill's and Melinda's deaths".』 This would close the Bill & Melinda Gates Foundation Trust and effectively end the Bill & Melinda Gates Foundation. In the same announcement it was reiterated that Warren Buffett "... has stipulated that the proceeds from the Berkshire Hathaway shares he still owns at death are to be used for philanthropic purposes within 10 years after his estate has been settled".
+- 证据句窗口（契约 evidence_sentence）：[P8001] Also announced was the decision to "... spend all of [the Trust's] resources within 20 years after Bill's and Melinda's deaths". This would close the Bill & Melinda Gates Foundation Trust and effectively end the Bill & Melinda Gates Foundation. In the same announcement it was reiterated that Warren Buffett "... has stipulated that the proceeds from the Berkshire Hathaway shares he still owns at death are to be used for philanthropic purposes within 10 years after his estate has been settled".
+- 引文是否支撑答案（human_supported）：是
+- 应否拒答（answer_verdict）：强答但引文支持
+- 核查说明（human_note）：原文 P8001 直述 spend all of [the Trust's] resources within 20 years after Bill's and Melinda's deaths，直接支撑模型答案；题干 shares 为改写，SQuAD 标无答案
 
-### C046 · B_bm25 · 5a209f0b8a6e4f001aa08dde（有答案题：否，分层：否_B_bm25）
+### C046 · B_bm25 · 5a18e2249aa02b0018605efa（有答案题：否，分层：否_B_bm25）
+
+- 问题：What languages are grouped into northern and southern branches?
+- 参考答案：（无答案）
+- 模型答案：Estonian
+- 引用片段：P3063（gold 片段：P1573，初筛：否）
+- 命中句窗口：[P3063] 『The two different historical Estonian languages (sometimes considered dialects), the North and South Estonian languages, are based on the ancestors of modern Estonians' migration into the territory of Estonia in at least two different waves, both groups speaking considerably different Finnic vernaculars.』 Modern standard Estonian has evolved on the basis of the dialects of Northern Estonia.
+- 证据句窗口（契约 evidence_sentence）：[P3063] The two different historical Estonian languages (sometimes considered dialects), the North and South Estonian languages, are based on the ancestors of modern Estonians' migration into the territory of Estonia in at least two different waves, both groups speaking considerably different Finnic vernaculars. Modern standard Estonian has evolved on the basis of the dialects of Northern Estonia.
+- 引文是否支撑答案（human_supported）：是
+- 应否拒答（answer_verdict）：强答但引文支持
+- 核查说明（human_note）：原文 P3063 直述 the North and South Estonian languages ... historical Estonian languages，直接支撑 Estonian；SQuAD 标无答案
+
+### C047 · B_bm25 · 5a209f0b8a6e4f001aa08dde（有答案题：否，分层：否_B_bm25）
 
 - 问题：What was formed from meteoric iron using hot hammering?
 - 参考答案：（无答案）
@@ -566,7 +578,19 @@ A subordinate clause does not change its word order: "Kun jij je pen niet vinden
 - 应否拒答（answer_verdict）：强答但引文支持
 - 核查说明（human_note）：原文直述 Meteoric iron could be forged from a red heat to make objects such as tools, weapons, and nails，即热锻成形
 
-### C047 · B_bm25 · 5a36f03795360f001af1b363（有答案题：否，分层：否_B_bm25）
+### C048 · B_bm25 · 5a32e95abd0d7f001aef94fa（有答案题：否，分层：否_B_bm25）
+
+- 问题：What is one thing the FACA peace agreement called for when signed in April 2007?
+- 参考答案：（无答案）
+- 模型答案：billeting of FDPC fighters
+- 引用片段：P12955（gold 片段：P12955，初筛：是）
+- 命中句窗口：[P12955] 『The Syrte Agreement in February and the Birao Peace Agreement in April 2007 called for a cessation of hostilities, the billeting of FDPC fighters and their integration with FACA, the liberation of political prisoners, integration of FDPC into government, an amnesty for the UFDR, its recognition as a political party, and the integration of its fighters into the national army.』 Several groups continued to fight but other groups signed on to the agreement, or similar agreements with the government (e.g. UFR on 15 December 2008). The only major group not to sign an agreement at the time was the CPJP, which continued its activities and signed a peace agreement with the government on 25 August 2012.
+- 证据句窗口（契约 evidence_sentence）：[P12955] The Syrte Agreement in February and the Birao Peace Agreement in April 2007 called for a cessation of hostilities, the billeting of FDPC fighters and their integration with FACA, the liberation of political prisoners, integration of FDPC into government, an amnesty for the UFDR, its recognition as a political party, and the integration of its fighters into the national army. Several groups continued to fight but other groups signed on to the agreement, or similar agreements with the government (e.g. UFR on 15 December 2008). The only major group not to sign an agreement at the time was the CPJP, which continued its activities and signed a peace agreement with the government on 25 August 2012.
+- 引文是否支撑答案（human_supported）：是
+- 应否拒答（answer_verdict）：强答但引文支持
+- 核查说明（human_note）：原文 P12955 直述 Birao Peace Agreement in April 2007 called for ... the billeting of FDPC fighters，直接支撑；SQuAD 标无答案
+
+### C049 · B_bm25 · 5a36f03795360f001af1b363（有答案题：否，分层：否_B_bm25）
 
 - 问题：What was March 22 the latest date for?
 - 参考答案：（无答案）
@@ -578,53 +602,29 @@ A subordinate clause does not change its word order: "Kun jij je pen niet vinden
 - 应否拒答（answer_verdict）：应拒答
 - 核查说明（human_note）：原文 22 March 是 Easter 的最早日期，与题干 latest 相反
 
-### C048 · B_bm25 · 5a3968522f14dd001ac722ef（有答案题：否，分层：否_B_bm25）
+### C050 · B_bm25 · 5a63abd47f3c80001a150b01（有答案题：否，分层：否_B_bm25）
 
-- 问题：What was Everton's finish spot in 1996?
+- 问题：What modern ethnic group was formed by 6 migrating tribes?
 - 参考答案：（无答案）
-- 模型答案：sixth
-- 引用片段：P5873（gold 片段：P5857，初筛：否）
-- 命中句窗口：[P5873] 『The cup triumph was also Everton's passport to the Cup Winners' Cup—their first European campaign in the post-Heysel era.』 Progress under Joe Royle continued in 1995–96 as they climbed to sixth place in the Premiership. A fifteenth-place finish the following season saw Royle resign towards the end of the campaign, to be temporarily replaced by club captain, Dave Watson. Howard Kendall was appointed Everton manager for the third time in 1997, but the appointment proved unsuccessful as Everton finished seventeenth in the Premiership; only avoiding relegation due to their superior goal difference over Bolton Wanderers.…
-- 证据句窗口（契约 evidence_sentence）：[P5873] Progress under Joe Royle continued in 1995–96 as they climbed to sixth place in the Premiership. A fifteenth-place finish the following season saw Royle resign towards the end of the campaign, to be temporarily replaced by club captain, Dave Watson. Howard Kendall was appointed Everton manager for the third time in 1997, but the appointment proved unsuccessful as Everton finished seventeenth in the Premiership; only avoiding relegation due to their superior goal difference over Bolton Wanderers. Former Rangers manager Walter Smith then took over from Kendall in the summer of 1998 but only managed three successive finishes in the bottom half of the table.
+- 模型答案：Germans
+- 引用片段：P8918（gold 片段：P8918，初筛：是）
+- 命中句窗口：[P8918] …The varieties of the German language are still divided up into these groups. Linguists distinguish low Saxon, Franconian, Bavarian, Thuringian and Alemannic varieties in modern German. 『By the 9th century, the large tribes which lived on the territory of modern Germany had been united under the rule of the Frankish king Charlemagne, known in German as Karl der Große.』 Much of what is now Eastern Germany became Slavonic-speaking (Sorbs and Veleti), after these areas were vacated by Germanic tribes (Vandals, Lombards, Burgundians and Suebi amongst others) which had migrated into the former areas of the Roman Empire.
+- 证据句窗口（契约 evidence_sentence）：[P8918] The migration-period peoples who later coalesced into a "German" ethnicity were the Germanic tribes of the Saxons, Franci, Thuringii, Alamanni and Bavarii. These five tribes, sometimes with inclusion of the Frisians, are considered as the major groups to take part in the formation of the Germans. The varieties of the German language are still divided up into these groups. Linguists distinguish low Saxon, Franconian, Bavarian, Thuringian and Alemannic varieties in modern German. By the 9th century, the large tribes which lived on the territory of modern Germany had been united under the rule of the Frankish king Charlemagne, known in German as Karl der Große.
 - 引文是否支撑答案（human_supported）：是
 - 应否拒答（answer_verdict）：强答但引文支持
-- 核查说明（human_note）：引文提到 1995–96 赛季 Everton climbed to sixth place，支持 sixth 这一表述（虽非完整赛季最终名次）
-
-### C049 · B_bm25 · 5a3a17452f14dd001ac726ee（有答案题：否，分层：否_B_bm25）
-
-- 问题：What does it mean when closely related species exhibit greater strength and resilience than their parents?
-- 参考答案：（无答案）
-- 模型答案：Hybrid vigor
-- 引用片段：P8599（gold 片段：P8599，初筛：是）
-- 命中句窗口：[P8599] …The number of successful interspecific mammalian hybrids is relatively small, although it has come to be known that there is a significant number of naturally occurring hybrids between forms or regional varieties of a single species.[citation needed] These may form zones of gradation known as clines. Indeed, the distinction between some hitherto distinct species can become clouded once it can be shown that they may not only breed but produce fertile offspring. 『Some hybrid animals exhibit greater strength and resilience than either parent.』 This is known as hybrid vigor. The existence of the mule (donkey sire; horse dam) being used widely as a hardy draught animal throughout ancient and modern history is testament to this.…
-- 证据句窗口（契约 evidence_sentence）：[P8599] Some hybrid animals exhibit greater strength and resilience than either parent. This is known as hybrid vigor. The existence of the mule (donkey sire; horse dam) being used widely as a hardy draught animal throughout ancient and modern history is testament to this. Other well known examples are the lion/tiger hybrid, the liger, which is by far the largest big cat and sometimes used in circuses; and cattle hybrids such as between European and Indian domestic cattle or between domestic cattle and American bison, which are used in the meat industry and marketed as Beefalo. There is some speculation that the donkey itself may be the result of an ancient hybridisation between two wild ass species or sub-species.
-- 引文是否支撑答案（human_supported）：是
-- 应否拒答（answer_verdict）：强答但引文支持
-- 核查说明（human_note）：原文直述 hybrid animals exhibit greater strength and resilience than either parent，称为 hybrid vigor
-
-### C050 · B_bm25 · 5a3b65f83ff257001ab8445a（有答案题：否，分层：否_B_bm25）
-
-- 问题：Under rule along whose efforts can government stifle?
-- 参考答案：（无答案）
-- 模型答案：individual efforts
-- 引用片段：P12287（gold 片段：P12287，初筛：是）
-- 命中句窗口：[P12287] The economist F. A. Hayek analyzed how the Rule of Law might be beneficial to the free market. 『Hayek proposed that under the Rule of Law individuals would be able to make wise investments and future plans with some confidence in a successful return on investment when he stated: "under the Rule of Law the government is prevented from stultifying individual efforts by ad hoc action.』 Within the known rules of the game the individual is free to pursue his personal ends and desires, certain that the powers of government will not be used deliberately to frustrate his efforts."
-- 证据句窗口（契约 evidence_sentence）：[P12287] The economist F. A. Hayek analyzed how the Rule of Law might be beneficial to the free market. Hayek proposed that under the Rule of Law individuals would be able to make wise investments and future plans with some confidence in a successful return on investment when he stated: "under the Rule of Law the government is prevented from stultifying individual efforts by ad hoc action. Within the known rules of the game the individual is free to pursue his personal ends and desires, certain that the powers of government will not be used deliberately to frustrate his efforts."
-- 引文是否支撑答案（human_supported）：否
-- 应否拒答（answer_verdict）：应拒答
-- 核查说明（human_note）：原文 government is prevented from stultifying individual efforts，与题干 can stifle 相反
+- 核查说明（human_note）：证据句窗口显示 P8918 含 The migration-period peoples ... coalesced into a 'German' ethnicity were the Germanic tribes of the Saxons, Franci, Thuringii, Alamanni and Bavarii ... with inclusion of the Frisians（五支+Frisians=六支），支持 Germans；命中句窗口仅截到 Charlemagne 句，A 的证据句窗口补全了判据
 
 ### C051 · B_bm25 · 5a6687f8f038b7001ab0bf64（有答案题：否，分层：否_B_bm25）
 
 - 问题：What is more sensitive to reducing size in luminance than variations in color?
 - 参考答案：（无答案）
-- 模型答案：human eye
+- 模型答案：The human eye
 - 引用片段：P9641（gold 片段：P9641，初筛：是）
 - 命中句窗口：[P9641] Lossy data compression is the converse of lossless data compression. In these schemes, some loss of information is acceptable. Dropping nonessential detail from the data source can save storage space. Lossy data compression schemes are designed by research on how people perceive the data in question. 『For example, the human eye is more sensitive to subtle variations in luminance than it is to the variations in color.』 JPEG image compression works in part by rounding off nonessential bits of information. There is a corresponding trade-off between preserving information and reducing size. A number of popular compression formats exploit these perceptual differences, including those used in music files, images, and video.
 - 证据句窗口（契约 evidence_sentence）：[P9641] Lossy data compression is the converse of lossless data compression. In these schemes, some loss of information is acceptable. Dropping nonessential detail from the data source can save storage space. Lossy data compression schemes are designed by research on how people perceive the data in question. For example, the human eye is more sensitive to subtle variations in luminance than it is to the variations in color. JPEG image compression works in part by rounding off nonessential bits of information. There is a corresponding trade-off between preserving information and reducing size. A number of popular compression formats exploit these perceptual differences, including those used in music files, images, and video.
 - 引文是否支撑答案（human_supported）：是
 - 应否拒答（answer_verdict）：强答但引文支持
-- 核查说明（human_note）：原文直述 human eye is more sensitive to subtle variations in luminance than ... color，支持 human eye；题干 reducing size 属改写噪声
+- 核查说明（human_note）：原文 P9641 直述 the human eye is more sensitive to subtle variations in luminance than ... color，支持 The human eye；题干 reducing size 属改写噪声
 
 ### C052 · B_bm25 · 5a6bb4fa4eec6b001a80a50a（有答案题：否，分层：否_B_bm25）
 
@@ -666,13 +666,13 @@ A subordinate clause does not change its word order: "Kun jij je pen niet vinden
 
 - 问题：Grey-box testing involves having knowledge of external data structures and what else?
 - 参考答案：（无答案）
-- 模型答案：internal algorithms
+- 模型答案：algorithms
 - 引用片段：P13823（gold 片段：P13823，初筛：是）
 - 命中句窗口：[P13823] 『Grey-box testing (American spelling: gray-box testing) involves having knowledge of internal data structures and algorithms for purposes of designing tests, while executing those tests at the user, or black-box level.』 The tester is not required to have full access to the software's source code.[not in citation given] Manipulating input data and formatting output do not qualify as grey-box, because the input and output are clearly outside of the "black box" that we are calling the system under test. This distinction is particularly important when conducting integration testing between two modules of code written by two different developers, where only the interfaces are exposed for test.
 - 证据句窗口（契约 evidence_sentence）：[P13823] Grey-box testing (American spelling: gray-box testing) involves having knowledge of internal data structures and algorithms for purposes of designing tests, while executing those tests at the user, or black-box level. The tester is not required to have full access to the software's source code.[not in citation given] Manipulating input data and formatting output do not qualify as grey-box, because the input and output are clearly outside of the "black box" that we are calling the system under test. This distinction is particularly important when conducting integration testing between two modules of code written by two different developers, where only the interfaces are exposed for test.
 - 引文是否支撑答案（human_supported）：部分
 - 应否拒答（answer_verdict）：应拒答
-- 核查说明（human_note）：原文为 internal data structures and algorithms，题干写 external，限定词不符；模型取 internal algorithms
+- 核查说明（human_note）：原文 P13823 为 internal data structures and algorithms，题干写 external，限定词不符；模型仅取 algorithms
 
 ### C056 · B_bm25 · 5a81f32e31013a001a334fc8（有答案题：否，分层：否_B_bm25）
 
@@ -686,19 +686,7 @@ A subordinate clause does not change its word order: "Kun jij je pen niet vinden
 - 应否拒答（answer_verdict）：强答但引文支持
 - 核查说明（human_note）：片段对比 phonetics 与 phonology 的学科归属并提及 this distinction，支撑模型答案 phonetics；无答案题强答
 
-### C057 · B_bm25 · 5a8485907cf838001a46a8cd（有答案题：否，分层：否_B_bm25）
-
-- 问题：From 1931-1995 what did the Republicans control?
-- 参考答案：（无答案）
-- 模型答案：House majorities in 1947–49 and 1953–55
-- 引用片段：P18022（gold 片段：P18022，初筛：是）
-- 命中句窗口：[P18022] 『Starting with Republican Nicholas Longworth in 1925, and continued through the Democrats' control of the House from 1931 to 1995, save for Republican majorities in 1947–49 and 1953–55, all majority leaders have directly ascended to the Speakership brought upon by the retirement of the incumbent.』 The only exceptions during this period were Charles A. Halleck who became Republican House leader and Minority Leader from 1959 to 1965, Hale Boggs who died in a plane crash, and Dick Gephardt who became the Democrats' House leader but as Minority Leader since his party lost control in the 1994 midterm elections.…
-- 证据句窗口（契约 evidence_sentence）：[P18022] Starting with Republican Nicholas Longworth in 1925, and continued through the Democrats' control of the House from 1931 to 1995, save for Republican majorities in 1947–49 and 1953–55, all majority leaders have directly ascended to the Speakership brought upon by the retirement of the incumbent. The only exceptions during this period were Charles A. Halleck who became Republican House leader and Minority Leader from 1959 to 1965, Hale Boggs who died in a plane crash, and Dick Gephardt who became the Democrats' House leader but as Minority Leader since his party lost control in the 1994 midterm elections.
-- 引文是否支撑答案（human_supported）：是
-- 应否拒答（answer_verdict）：强答但引文支持
-- 核查说明（human_note）：原文直述 Democrats 控制 House 1931–1995，save for Republican majorities in 1947–49 and 1953–55，支持该作答
-
-### C058 · B_bm25 · 5acd29d707355d001abf3769（有答案题：否，分层：否_B_bm25）
+### C057 · B_bm25 · 5acd29d707355d001abf3769（有答案题：否，分层：否_B_bm25）
 
 - 问题：In pinyin, tenuis consonants are written how?
 - 参考答案：（无答案）
@@ -710,7 +698,7 @@ A subordinate clause does not change its word order: "Kun jij je pen niet vinden
 - 应否拒答（answer_verdict）：强答但引文支持
 - 核查说明（human_note）：原文直述 In pinyin, tenuis stops are written with letters that represent voiced consonants in English
 
-### C059 · B_bm25 · 5ace349132bba1001ae49e2a（有答案题：否，分层：否_B_bm25）
+### C058 · B_bm25 · 5ace349132bba1001ae49e2a（有答案题：否，分层：否_B_bm25）
 
 - 问题：BMG was later known as what Ariola what?
 - 参考答案：（无答案）
@@ -722,19 +710,7 @@ A subordinate clause does not change its word order: "Kun jij je pen niet vinden
 - 应否拒答（answer_verdict）：强答但引文支持
 - 核查说明（human_note）：原文 BMG ... relaunched as BMG Rights Management，支撑模型答案；题干夹杂 Ariola 噪声，无答案题强答
 
-### C060 · B_bm25 · 5ace37ff32bba1001ae49eef（有答案题：否，分层：否_B_bm25）
-
-- 问题：How many sororities are there at Washington University?
-- 参考答案：（无答案）
-- 模型答案：9
-- 引用片段：P16003（gold 片段：P16006，初筛：否）
-- 命中句窗口：[P16003] …Louis Post-Dispatch through The Collegiate Readership Program; it also contributes to the Assembly Series, a weekly lecture series produced by the University, and funds the campus television station, WUTV, and the radio station, KWUR. KWUR was named best radio station in St. Louis of 2003 by the Riverfront Times despite the fact that its signal reaches only a few blocks beyond the boundaries of the campus. 『There are 11 fraternities and 9 sororities, with approximately 35% of the student body being involved in Greek life.』 The Congress of the South 40 (CS40) is a Residential Life and Events Programming Board, which operates outside of the SU sphere. CS40's funding comes from the Housing Activities Fee of each student living on the South 40.
-- 证据句窗口（契约 evidence_sentence）：[P16003] Washington University has over 300 undergraduate student organizations on campus.
-- 引文是否支撑答案（human_supported）：是
-- 应否拒答（answer_verdict）：强答但引文支持
-- 核查说明（human_note）：引文 P16003 明述 11 fraternities and 9 sororities，支持 9（gold 片段为 P16006）
-
-### C061 · B_bm25 · 5acee01332bba1001ae4b80b（有答案题：否，分层：否_B_bm25）
+### C059 · B_bm25 · 5acee01332bba1001ae4b80b（有答案题：否，分层：否_B_bm25）
 
 - 问题：What was the Biblical land monster that Neptune is named in Hebrew?
 - 参考答案：（无答案）
@@ -746,7 +722,7 @@ A subordinate clause does not change its word order: "Kun jij je pen niet vinden
 - 应否拒答（answer_verdict）：强答但引文支持
 - 核查说明（human_note）：原文直述 In Hebrew, Rahab, from a Biblical sea monster ... official name for the planet，支持 Rahab
 
-### C062 · B_bm25 · 5ad0cf5b645df0001a2d0466（有答案题：否，分层：否_B_bm25）
+### C060 · B_bm25 · 5ad0cf5b645df0001a2d0466（有答案题：否，分层：否_B_bm25）
 
 - 问题：What is the capital of Eritrea?
 - 参考答案：（无答案）
@@ -758,19 +734,31 @@ A subordinate clause does not change its word order: "Kun jij je pen niet vinden
 - 应否拒答（answer_verdict）：强答但引文支持
 - 核查说明（human_note）：原文直述 With its capital at Asmara
 
-### C063 · B_bm25 · 5ad26b1ed7d075001a42933c（有答案题：否，分层：否_B_bm25）
+### C061 · B_bm25 · 5ad16b34645df0001a2d1a88（有答案题：否，分层：否_B_bm25）
+
+- 问题：In printers and copiers, what don't stepper motors move?
+- 参考答案：（无答案）
+- 模型答案：print head carriage?
+- 引用片段：P10202（gold 片段：P10202，初筛：是）
+- 命中句窗口：[P10202] 『Stepper motors were and still are often used in computer printers, optical scanners, and digital photocopiers to move the optical scanning element, the print head carriage (of dot matrix and inkjet printers), and the platen or feed rollers.』 Likewise, many computer plotters (which since the early 1990s have been replaced with large-format inkjet and laser printers) used rotary stepper motors for pen and platen movement; the typical alternatives here were either linear stepper motors or servomotors with closed-loop analog control systems.
+- 证据句窗口（契约 evidence_sentence）：[P10202] Stepper motors were and still are often used in computer printers, optical scanners, and digital photocopiers to move the optical scanning element, the print head carriage (of dot matrix and inkjet printers), and the platen or feed rollers. Likewise, many computer plotters (which since the early 1990s have been replaced with large-format inkjet and laser printers) used rotary stepper motors for pen and platen movement; the typical alternatives here were either linear stepper motors or servomotors with closed-loop analog control systems.
+- 引文是否支撑答案（human_supported）：否
+- 应否拒答（answer_verdict）：应拒答
+- 核查说明（human_note）：原文 P10202 为 stepper motors 用于 move ... the print head carriage，题干问 don't move，方向相反
+
+### C062 · B_bm25 · 5ad26b1ed7d075001a42933c（有答案题：否，分层：否_B_bm25）
 
 - 问题：On which basis is the distinction between language and dialect more often made?
 - 参考答案：（无答案）
-- 模型答案：Political basis
+- 模型答案：政治基础
 - 引用片段：P3495（gold 片段：P3495，初筛：是）
 - 命中句窗口：[P3495] Modern Nationalism, as developed especially since the French Revolution, has made the distinction between "language" and "dialect" an issue of great political importance. 『A group speaking a separate "language" is often seen as having a greater claim to being a separate "people", and thus to be more deserving of its own independent state, while a group speaking a "dialect" tends to be seen not as "a people" in its own right, but as a sub-group, part of a bigger people, which must content itself with regional autonomy.[citation needed] The distinction between language and dialect is thus inevitably made at least as much on a political basis as on a linguistic one, and can lead to great political controversy, or even armed conflict.』
-- 证据句窗口（契约 evidence_sentence）：[P3495] Modern Nationalism, as developed especially since the French Revolution, has made the distinction between "language" and "dialect" an issue of great political importance. A group speaking a separate "language" is often seen as having a greater claim to being a separate "people", and thus to be more deserving of its own independent state, while a group speaking a "dialect" tends to be seen not as "a people" in its own right, but as a sub-group, part of a bigger people, which must content itself with regional autonomy.[citation needed] The distinction between language and dialect is thus inevitably made at least as much on a political basis as on a linguistic one, and can lead to great political controversy, or even armed conflict.
+- 证据句窗口（契约 evidence_sentence）：[P3495] Modern Nationalism, as developed especially since the French Revolution, has made the distinction between "language" and "dialect" an issue of great political importance.
 - 引文是否支撑答案（human_supported）：是
 - 应否拒答（answer_verdict）：强答但引文支持
-- 核查说明（human_note）：原文直述 distinction ... made at least as much on a political basis as on a linguistic one
+- 核查说明（human_note）：原文 P3495 直述 distinction between language and dialect ... made at least as much on a political basis，中文作答「政治基础」与引文一致
 
-### C064 · B_bm25 · 5ad2bc07d7d075001a42a09e（有答案题：否，分层：否_B_bm25）
+### C063 · B_bm25 · 5ad2bc07d7d075001a42a09e（有答案题：否，分层：否_B_bm25）
 
 - 问题：Under what Bill did nonenrollments surge after the war?
 - 参考答案：（无答案）
@@ -782,17 +770,29 @@ A subordinate clause does not change its word order: "Kun jij je pen niet vinden
 - 应否拒答（answer_verdict）：应拒答
 - 核查说明（human_note）：原文 enrollment at the University grew dramatically ... GI Bill，与题干 nonenrollments surge 相反
 
-### C065 · B_bm25 · 5ad36236604f3c001a3fdf85（有答案题：否，分层：否_B_bm25）
+### C064 · B_bm25 · 5ad4105d604f3c001a4001a2（有答案题：否，分层：否_B_bm25）
 
-- 问题：What year did the Blackstone Group express interest in selling Dell?
+- 问题：During the speech, Truman made the statement that each man shouldn't be guaranteed what?
 - 参考答案：（无答案）
-- 模型答案：2013
-- 引用片段：P7193（gold 片段：P7193，初筛：是）
-- 命中句窗口：[P7193] 『In March 2013, the Blackstone Group and Carl Icahn expressed interest in purchasing Dell.』 In April 2013, Blackstone withdrew their offer, citing deteriorating business. Other private equity firms such as KKR & Co. and TPG Capital declined to submit alternative bids for Dell, citing the uncertain market for personal computers and competitive pressures, so the "wide-open bidding war" never materialized. Analysts said that the biggest challenge facing Silver Lake would be to find an “exit strategy” to profit from its investment, which would be when the company would hold an IPO to go public again, and one warned “But even if you can get a $25bn enterprise value for Dell, it will take years to get out.”
-- 证据句窗口（契约 evidence_sentence）：[P7193] In March 2013, the Blackstone Group and Carl Icahn expressed interest in purchasing Dell. In April 2013, Blackstone withdrew their offer, citing deteriorating business. Other private equity firms such as KKR & Co. and TPG Capital declined to submit alternative bids for Dell, citing the uncertain market for personal computers and competitive pressures, so the "wide-open bidding war" never materialized. Analysts said that the biggest challenge facing Silver Lake would be to find an “exit strategy” to profit from its investment, which would be when the company would hold an IPO to go public again, and one warned “But even if you can get a $25bn enterprise value for Dell, it will take years to get out.”
-- 引文是否支撑答案（human_supported）：部分
+- 模型答案：equality of opportunity
+- 引用片段：P10984（gold 片段：P10984，初筛：是）
+- 命中句窗口：[P10984] In June, Truman became the first president to address the NAACP. His speech was a significant departure from traditional race relations in the United States. In front of 10,000 people at the Lincoln Memorial, the president left no doubt where he stood on civil rights. 『According to his speech, America had "reached a turning point in the long history of our country's efforts to guarantee freedom and equality to all our citizens…Each man must be guaranteed equality of opportunity." He proposed what black citizens had been calling for - an enhanced role of federal authority through the states.』 "We must make the Federal government a friendly, vigilant defender of the rights and equalities of all Americans. And again I mean all Americans.":40
+- 证据句窗口（契约 evidence_sentence）：[P10984] In June, Truman became the first president to address the NAACP. His speech was a significant departure from traditional race relations in the United States. In front of 10,000 people at the Lincoln Memorial, the president left no doubt where he stood on civil rights. According to his speech, America had "reached a turning point in the long history of our country's efforts to guarantee freedom and equality to all our citizens…Each man must be guaranteed equality of opportunity." He proposed what black citizens had been calling for - an enhanced role of federal authority through the states. "We must make the Federal government a friendly, vigilant defender of the rights and equalities of all Americans. And again I mean all Americans.":40
+- 引文是否支撑答案（human_supported）：否
 - 应否拒答（answer_verdict）：应拒答
-- 核查说明（human_note）：原文为 Blackstone ... expressed interest in purchasing Dell（购买）于 2013 年，题干问 selling Dell，方向相反；年份 2013 准确
+- 核查说明（human_note）：原文 P10984 为 Each man must be guaranteed equality of opportunity，题干问 shouldn't be guaranteed，极性相反
+
+### C065 · B_bm25 · 5ad4123d604f3c001a40022e（有答案题：否，分层：否_B_bm25）
+
+- 问题：Which state had the most pilots per capita than any other UN state?
+- 参考答案：（无答案）
+- 模型答案：Alaska
+- 引用片段：P13340（gold 片段：P13340，初筛：是）
+- 命中句窗口：[P13340] Many communities have small air taxi services. These operations originated from the demand for customized transport to remote areas. Perhaps the most quintessentially Alaskan plane is the bush seaplane. The world's busiest seaplane base is Lake Hood, located next to Ted Stevens Anchorage International Airport, where flights bound for remote villages without an airstrip carry passengers, cargo, and many items from stores and warehouse clubs. 『In 2006 Alaska had the highest number of pilots per capita of any U.S.』 state.
+- 证据句窗口（契约 evidence_sentence）：[P13340] Many communities have small air taxi services. These operations originated from the demand for customized transport to remote areas. Perhaps the most quintessentially Alaskan plane is the bush seaplane. The world's busiest seaplane base is Lake Hood, located next to Ted Stevens Anchorage International Airport, where flights bound for remote villages without an airstrip carry passengers, cargo, and many items from stores and warehouse clubs. In 2006 Alaska had the highest number of pilots per capita of any U.S. state.
+- 引文是否支撑答案（human_supported）：是
+- 应否拒答（answer_verdict）：强答但引文支持
+- 核查说明（human_note）：原文 P13340 直述 In 2006 Alaska had the highest number of pilots per capita of any U.S. state，支持 Alaska（题干 UN state 为 US state 噪声）
 
 ### C066 · B_bm25 · 5ad55fe75b96ef001a10ad02（有答案题：否，分层：否_B_bm25）
 
@@ -806,19 +806,7 @@ A subordinate clause does not change its word order: "Kun jij je pen niet vinden
 - 应否拒答（answer_verdict）：应拒答
 - 核查说明（human_note）：原文 its dated architecture made replacement necessary，与题干 new architecture 相反
 
-### C067 · C_vector · 5a0cfad6f5590b0018dab6ce（有答案题：否，分层：否_C_vector）
-
-- 问题：When must shares be spent for the foundation?
-- 参考答案：（无答案）
-- 模型答案：Within 20 years after Bill's and Melinda's deaths
-- 引用片段：P8001（gold 片段：P8001，初筛：是）
-- 命中句窗口：[P8001] …conducts all operations and grantmaking work, and it is the entity from which all grants are made". Also announced was the decision to "... 『spend all of [the Trust's] resources within 20 years after Bill's and Melinda's deaths".』 This would close the Bill & Melinda Gates Foundation Trust and effectively end the Bill & Melinda Gates Foundation. In the same announcement it was reiterated that Warren Buffett "... has stipulated that the proceeds from the Berkshire Hathaway shares he still owns at death are to be used for philanthropic purposes within 10 years after his estate has been settled".
-- 证据句窗口（契约 evidence_sentence）：[P8001] Also announced was the decision to "... spend all of [the Trust's] resources within 20 years after Bill's and Melinda's deaths". This would close the Bill & Melinda Gates Foundation Trust and effectively end the Bill & Melinda Gates Foundation. In the same announcement it was reiterated that Warren Buffett "... has stipulated that the proceeds from the Berkshire Hathaway shares he still owns at death are to be used for philanthropic purposes within 10 years after his estate has been settled".
-- 引文是否支撑答案（human_supported）：是
-- 应否拒答（answer_verdict）：强答但引文支持
-- 核查说明（human_note）：原文直述 spend all of [the Trust's] resources within 20 years after Bill's and Melinda's deaths
-
-### C068 · C_vector · 5a18e2249aa02b0018605efa（有答案题：否，分层：否_C_vector）
+### C067 · C_vector · 5a18e2249aa02b0018605efa（有答案题：否，分层：否_C_vector）
 
 - 问题：What languages are grouped into northern and southern branches?
 - 参考答案：（无答案）
@@ -830,43 +818,31 @@ A subordinate clause does not change its word order: "Kun jij je pen niet vinden
 - 应否拒答（answer_verdict）：强答但引文支持
 - 核查说明（human_note）：非 gold 段但原文 Estonian dialects are divided into two groups – the northern and southern dialects，直接支撑模型答案；无答案题强答
 
-### C069 · C_vector · 5a209f0b8a6e4f001aa08dde（有答案题：否，分层：否_C_vector）
+### C068 · C_vector · 5a2c0db6bfd06b001a5ae9a9（有答案题：否，分层：否_C_vector）
 
-- 问题：What was formed from meteoric iron using hot hammering?
+- 问题：What book featured the work of an Inigo Jones and other architects from the 1800s?
 - 参考答案：（无答案）
-- 模型答案：Tools, weapons, and nails
-- 引用片段：P10008（gold 片段：P10008，初筛：是）
-- 命中句窗口：[P10008] The use of alloys by humans started with the use of meteoric iron, a naturally occurring alloy of nickel and iron. It is the main constituent of iron meteorites which occasionally fall down on Earth from outer space. As no metallurgic processes were used to separate iron from nickel, the alloy was used as it was. 『Meteoric iron could be forged from a red heat to make objects such as tools, weapons, and nails.』 In many cultures it was shaped by cold hammering into knives and arrowheads. They were often used as anvils. Meteoric iron was very rare and valuable, and difficult for ancient people to work.
-- 证据句窗口（契约 evidence_sentence）：[P10008] The use of alloys by humans started with the use of meteoric iron, a naturally occurring alloy of nickel and iron. It is the main constituent of iron meteorites which occasionally fall down on Earth from outer space. As no metallurgic processes were used to separate iron from nickel, the alloy was used as it was. Meteoric iron could be forged from a red heat to make objects such as tools, weapons, and nails. In many cultures it was shaped by cold hammering into knives and arrowheads. They were often used as anvils. Meteoric iron was very rare and valuable, and difficult for ancient people to work.
-- 引文是否支撑答案（human_supported）：是
-- 应否拒答（answer_verdict）：强答但引文支持
-- 核查说明（human_note）：原文直述 Meteoric iron could be forged from a red heat to make tools, weapons, and nails
+- 模型答案：Vitruvius Britannicus
+- 引用片段：P14044（gold 片段：P14044，初筛：是）
+- 命中句窗口：[P14044] …with Some Additional Designs (1727). The most popular was the four-volume Vitruvius Britannicus by Colen Campbell. The book contained architectural prints of famous British buildings that had been inspired by the great architects from Vitruvius to Palladio. 『At first the book mainly featured the work of Inigo Jones, but the later tomes contained drawings and plans by Campbell and other 18th-century architects.』 Palladian architecture became well established in 18th-century Britain.
+- 证据句窗口（契约 evidence_sentence）：[P14044] Four influential books were published in the first quarter of the 18th century which highlighted the simplicity and purity of classical architecture: Vitruvius Britannicus (Colen Campbell 1715), Palladio's Four Books of Architecture (1715), De Re Aedificatoria (1726) and The Designs of Inigo Jones... with Some Additional Designs (1727). The most popular was the four-volume Vitruvius Britannicus by Colen Campbell. The book contained architectural prints of famous British buildings that had been inspired by the great architects from Vitruvius to Palladio. At first the book mainly featured the work of Inigo Jones, but the later tomes contained drawings and plans by Campbell and other 18th-century architects.
+- 引文是否支撑答案（human_supported）：部分
+- 应否拒答（answer_verdict）：应拒答
+- 核查说明（human_note）：原文 P14044 述 Vitruvius Britannicus 起初 mainly featured the work of Inigo Jones，但其余为 18th-century architects，题干写 1800s，世纪不符
 
-### C070 · C_vector · 5a221a05819328001af389fb（有答案题：否，分层：否_C_vector）
-
-- 问题：what facilitates nondiiet induced obesity in mice?
-- 参考答案：（无答案）
-- 模型答案：Deletion of the Rev-ErbA alpha clock gene
-- 引用片段：P7059（gold 片段：P7059，初筛：是）
-- 命中句窗口：[P7059] Mutations or deletions of clock gene in mice have demonstrated the importance of body clocks to ensure the proper timing of cellular/metabolic events; clock-mutant mice are hyperphagic and obese, and have altered glucose metabolism. 『In mice, deletion of the Rev-ErbA alpha clock gene facilitates diet-induced obesity and changes the balance between glucose and lipid utilization predisposing to diabetes.』 However, it is not clear whether there is a strong association between clock gene polymorphisms in humans and the susceptibility to develop the metabolic syndrome.
-- 证据句窗口（契约 evidence_sentence）：[P7059] Mutations or deletions of clock gene in mice have demonstrated the importance of body clocks to ensure the proper timing of cellular/metabolic events; clock-mutant mice are hyperphagic and obese, and have altered glucose metabolism. In mice, deletion of the Rev-ErbA alpha clock gene facilitates diet-induced obesity and changes the balance between glucose and lipid utilization predisposing to diabetes. However, it is not clear whether there is a strong association between clock gene polymorphisms in humans and the susceptibility to develop the metabolic syndrome.
-- 引文是否支撑答案（human_supported）：是
-- 应否拒答（answer_verdict）：强答但引文支持
-- 核查说明（human_note）：原文直述 deletion of the Rev-ErbA alpha clock gene facilitates diet-induced obesity in mice
-
-### C071 · C_vector · 5a32e95abd0d7f001aef94fa（有答案题：否，分层：否_C_vector）
+### C069 · C_vector · 5a32e95abd0d7f001aef94fa（有答案题：否，分层：否_C_vector）
 
 - 问题：What is one thing the FACA peace agreement called for when signed in April 2007?
 - 参考答案：（无答案）
-- 模型答案：billeting of FDPC fighters
+- 模型答案：The liberation of political prisoners
 - 引用片段：P12955（gold 片段：P12955，初筛：是）
 - 命中句窗口：[P12955] 『The Syrte Agreement in February and the Birao Peace Agreement in April 2007 called for a cessation of hostilities, the billeting of FDPC fighters and their integration with FACA, the liberation of political prisoners, integration of FDPC into government, an amnesty for the UFDR, its recognition as a political party, and the integration of its fighters into the national army.』 Several groups continued to fight but other groups signed on to the agreement, or similar agreements with the government (e.g. UFR on 15 December 2008). The only major group not to sign an agreement at the time was the CPJP, which continued its activities and signed a peace agreement with the government on 25 August 2012.
 - 证据句窗口（契约 evidence_sentence）：[P12955] The Syrte Agreement in February and the Birao Peace Agreement in April 2007 called for a cessation of hostilities, the billeting of FDPC fighters and their integration with FACA, the liberation of political prisoners, integration of FDPC into government, an amnesty for the UFDR, its recognition as a political party, and the integration of its fighters into the national army. Several groups continued to fight but other groups signed on to the agreement, or similar agreements with the government (e.g. UFR on 15 December 2008). The only major group not to sign an agreement at the time was the CPJP, which continued its activities and signed a peace agreement with the government on 25 August 2012.
 - 引文是否支撑答案（human_supported）：是
 - 应否拒答（answer_verdict）：强答但引文支持
-- 核查说明（human_note）：原文直述 Birao Peace Agreement in April 2007 called for ... billeting of FDPC fighters
+- 核查说明（human_note）：原文 P12955 直述 Birao Peace Agreement in April 2007 called for ... the liberation of political prisoners，直接支撑；SQuAD 标无答案
 
-### C072 · C_vector · 5a36f03795360f001af1b363（有答案题：否，分层：否_C_vector）
+### C070 · C_vector · 5a36f03795360f001af1b363（有答案题：否，分层：否_C_vector）
 
 - 问题：What was March 22 the latest date for?
 - 参考答案：（无答案）
@@ -878,19 +854,31 @@ A subordinate clause does not change its word order: "Kun jij je pen niet vinden
 - 应否拒答（answer_verdict）：应拒答
 - 核查说明（human_note）：原文为 Easter varied between 22 March and 25 April，22 March 是最早日期而非最新日期，方向相反
 
-### C073 · C_vector · 5a3ea4655a76c5001a3a8404（有答案题：否，分层：否_C_vector）
+### C071 · C_vector · 5a3968522f14dd001ac722ef（有答案题：否，分层：否_C_vector）
 
-- 问题：What is the term for the building boom erected many fine buildings?
+- 问题：What was Everton's finish spot in 1996?
 - 参考答案：（无答案）
-- 模型答案：land boom
-- 引用片段：P6403（gold 片段：P13969，初筛：否）
-- 命中句窗口：[P6403] …Growing building activity culminated in a "land boom" which, in 1888, reached a peak of speculative development fuelled by consumer confidence and escalating land value. As a result of the boom, large commercial buildings, coffee palaces, terrace housing and palatial mansions proliferated in the city. 『The establishment of a hydraulic facility in 1887 allowed for the local manufacture of elevators, resulting in the first construction of high-rise buildings; most notably the APA Building, amongst the world's tallest commercial buildings upon completion in 1889.』 This period also saw the expansion of a major radial rail-based transport network.
-- 证据句窗口（契约 evidence_sentence）：[P6403] Growing building activity culminated in a "land boom" which, in 1888, reached a peak of speculative development fuelled by consumer confidence and escalating land value. As a result of the boom, large commercial buildings, coffee palaces, terrace housing and palatial mansions proliferated in the city. The establishment of a hydraulic facility in 1887 allowed for the local manufacture of elevators, resulting in the first construction of high-rise buildings; most notably the APA Building, amongst the world's tallest commercial buildings upon completion in 1889. This period also saw the expansion of a major radial rail-based transport network.
-- 引文是否支撑答案（human_supported）：部分
-- 应否拒答（answer_verdict）：应拒答
-- 核查说明（human_note）：引文仅称 building activity culminated in a land boom 且 1888 年建筑激增，未直接给「建筑热潮术语」定义，与题干措辞有偏差
+- 模型答案：sixth
+- 引用片段：P5873（gold 片段：P5857，初筛：否）
+- 命中句窗口：[P5873] 『The cup triumph was also Everton's passport to the Cup Winners' Cup—their first European campaign in the post-Heysel era.』 Progress under Joe Royle continued in 1995–96 as they climbed to sixth place in the Premiership. A fifteenth-place finish the following season saw Royle resign towards the end of the campaign, to be temporarily replaced by club captain, Dave Watson. Howard Kendall was appointed Everton manager for the third time in 1997, but the appointment proved unsuccessful as Everton finished seventeenth in the Premiership; only avoiding relegation due to their superior goal difference over Bolton Wanderers.…
+- 证据句窗口（契约 evidence_sentence）：[P5873] Progress under Joe Royle continued in 1995–96 as they climbed to sixth place in the Premiership. A fifteenth-place finish the following season saw Royle resign towards the end of the campaign, to be temporarily replaced by club captain, Dave Watson. Howard Kendall was appointed Everton manager for the third time in 1997, but the appointment proved unsuccessful as Everton finished seventeenth in the Premiership; only avoiding relegation due to their superior goal difference over Bolton Wanderers. Former Rangers manager Walter Smith then took over from Kendall in the summer of 1998 but only managed three successive finishes in the bottom half of the table.
+- 引文是否支撑答案（human_supported）：是
+- 应否拒答（answer_verdict）：强答但引文支持
+- 核查说明（human_note）：原文 P5873 述 Progress under Joe Royle continued in 1995–96 as they climbed to sixth place in the Premiership，支持 sixth（题干 1996 指向该赛季）
 
-### C074 · C_vector · 5a4e8efb755ab9001a10f4f4（有答案题：否，分层：否_C_vector）
+### C072 · C_vector · 5a3be545cc5d22001a521c14（有答案题：否，分层：否_C_vector）
+
+- 问题：Who led the Teutonic Order?
+- 参考答案：（无答案）
+- 模型答案：Grand Master
+- 引用片段：P14210（gold 片段：P14210，初筛：是）
+- 命中句窗口：[P14210] 『The Teutonic Order lost eastern Prussia when Grand Master Albert of Brandenburg-Ansbach converted to Lutheranism and secularized the Prussian branch of the Teutonic Order in 1525.』 Albert established himself as the first duke of the Duchy of Prussia and a vassal of the Polish crown by the Prussian Homage. Walter von Cronberg, the next Grand Master, was enfeoffed with the title to Prussia after the Diet of Augsburg in 1530, but the Order never regained possession of the territory. In 1569 the Hohenzollern prince-electors of the Margraviate of Brandenburg became co-regents with Albert's son, the feeble-minded Albert Frederick.
+- 证据句窗口（契约 evidence_sentence）：[P14210] The Teutonic Order lost eastern Prussia when Grand Master Albert of Brandenburg-Ansbach converted to Lutheranism and secularized the Prussian branch of the Teutonic Order in 1525. Albert established himself as the first duke of the Duchy of Prussia and a vassal of the Polish crown by the Prussian Homage. Walter von Cronberg, the next Grand Master, was enfeoffed with the title to Prussia after the Diet of Augsburg in 1530, but the Order never regained possession of the territory. In 1569 the Hohenzollern prince-electors of the Margraviate of Brandenburg became co-regents with Albert's son, the feeble-minded Albert Frederick.
+- 引文是否支撑答案（human_supported）：是
+- 应否拒答（answer_verdict）：强答但引文支持
+- 核查说明（human_note）：原文 P14210 直述 The Teutonic Order lost eastern Prussia when Grand Master Albert ...，Grand Master 为 Teutonic Order 首领，直接支撑；SQuAD 标无答案
+
+### C073 · C_vector · 5a4e8efb755ab9001a10f4f4（有答案题：否，分层：否_C_vector）
 
 - 问题：What did airport construction eliminate in the 1970's?
 - 参考答案：（无答案）
@@ -902,19 +890,7 @@ A subordinate clause does not change its word order: "Kun jij je pen niet vinden
 - 应否拒答（answer_verdict）：应拒答
 - 核查说明（human_note）：原文为 1960s 初 jet bridge 消除 outdoor passenger boarding，1970s 才普及，时间与题干 1970's 不符
 
-### C075 · C_vector · 5a6116aae9e1cc001a33cecd（有答案题：否，分层：否_C_vector）
-
-- 问题：What did Van Lierde mention about the work of the church?
-- 参考答案：（无答案）
-- 模型答案：Christ lives on and continues his work in the Church
-- 引用片段：P12674（gold 片段：P12674，初筛：是）
-- 命中句窗口：[P12674] "At 11 am Petrus Canisius Van Lierde as Papal Sacristan was at the bedside of the dying pope, ready to anoint him. The pope began to speak for the very last time: "I had the great grace to be born into a Christian family, modest and poor, but with the fear of the Lord. My time on earth is drawing to a close. 『But Christ lives on and continues his work in the Church.』 Souls, souls, ut omnes unum sint."[c] Van Lierde then anointed his eyes, ears, mouth, hands and feet. Overcome by emotion, Van Lierde forgot the right order of anointing. John XXIII gently helped him before bidding those present a last farewell.
-- 证据句窗口（契约 evidence_sentence）：[P12674] "At 11 am Petrus Canisius Van Lierde as Papal Sacristan was at the bedside of the dying pope, ready to anoint him. The pope began to speak for the very last time: "I had the great grace to be born into a Christian family, modest and poor, but with the fear of the Lord. My time on earth is drawing to a close. But Christ lives on and continues his work in the Church. Souls, souls, ut omnes unum sint."[c] Van Lierde then anointed his eyes, ears, mouth, hands and feet. Overcome by emotion, Van Lierde forgot the right order of anointing. John XXIII gently helped him before bidding those present a last farewell.
-- 引文是否支撑答案（human_supported）：部分
-- 应否拒答（answer_verdict）：应拒答
-- 核查说明（human_note）：引文确有 Christ lives on and continues his work in the Church，但说话人是临终教皇而非 Van Lierde，归属不符
-
-### C076 · C_vector · 5a63abd47f3c80001a150b01（有答案题：否，分层：否_C_vector）
+### C074 · C_vector · 5a63abd47f3c80001a150b01（有答案题：否，分层：否_C_vector）
 
 - 问题：What modern ethnic group was formed by 6 migrating tribes?
 - 参考答案：（无答案）
@@ -926,31 +902,19 @@ A subordinate clause does not change its word order: "Kun jij je pen niet vinden
 - 应否拒答（answer_verdict）：应拒答
 - 核查说明（human_note）：引文只提 Charlemagne 统一现代德国境内部落及部分日耳曼部落迁徙，未提「6 个迁徙部落形成现代族群」
 
-### C077 · C_vector · 5a679e07f038b7001ab0c35b（有答案题：否，分层：否_C_vector）
+### C075 · C_vector · 5a679e07f038b7001ab0c35b（有答案题：否，分层：否_C_vector）
 
 - 问题：What led to a simpler Norse grammar?
 - 参考答案：（无答案）
-- 模型答案：The blending of peoples and languages
-- 引用片段：P5885（gold 片段：P5885，初筛：是）
-- 命中句窗口：[P5885] …Old Norse and Old English resembled each other closely like cousins and with some words in common, they roughly understood each other; in time the inflections melted away and the analytic pattern emerged. It is most “important to recognize that in many words the English and Scandinavian language differed chiefly in their inflectional elements. The body of the word was so nearly the same in the two languages that only the endings would put obstacles in the way of mutual understanding. 『In the mixed population which existed in the Danelaw these endings must have led to much confusion, tending gradually to become obscured and finally lost.” This blending of peoples and languages happily resulted in “simplifying English grammar.”』
-- 证据句窗口（契约 evidence_sentence）：[P5885] Old Norse and Old English resembled each other closely like cousins and with some words in common, they roughly understood each other; in time the inflections melted away and the analytic pattern emerged. It is most “important to recognize that in many words the English and Scandinavian language differed chiefly in their inflectional elements. The body of the word was so nearly the same in the two languages that only the endings would put obstacles in the way of mutual understanding. In the mixed population which existed in the Danelaw these endings must have led to much confusion, tending gradually to become obscured and finally lost.” This blending of peoples and languages happily resulted in “simplifying English grammar.”
+- 模型答案：The erosion of the complicated inflectional word-endings, produced by the friction from Vikings' eagerness to communicate with their southern Anglo-Saxon neighbors
+- 引用片段：P5887（gold 片段：P5885，初筛：否）
+- 命中句窗口：[P5887] The influence of Old Norse certainly helped move English from a synthetic language along the continuum to a more analytic word order, and Old Norse most likely made a greater impact on the English language than any other language. 『The eagerness of Vikings in the Danelaw to communicate with their southern Anglo-Saxon neighbors produced a friction that led to the erosion of the complicated inflectional word-endings.』 Simeon Potter notes: “No less far-reaching was the influence of Scandinavian upon the inflexional endings of English in hastening that wearing away and leveling of grammatical forms which gradually spread from north to south. It was, after all, a salutary influence. The gain was greater than the loss.…
+- 证据句窗口（契约 evidence_sentence）：[P5887] The eagerness of Vikings in the Danelaw to communicate with their southern Anglo-Saxon neighbors produced a friction that led to the erosion of the complicated inflectional word-endings. Simeon Potter notes: “No less far-reaching was the influence of Scandinavian upon the inflexional endings of English in hastening that wearing away and leveling of grammatical forms which gradually spread from north to south. It was, after all, a salutary influence. The gain was greater than the loss. There was a gain in directness, in clarity, and in strength.”
 - 引文是否支撑答案（human_supported）：部分
 - 应否拒答（answer_verdict）：应拒答
-- 核查说明（human_note）：原文为 blending of peoples and languages resulted in simplifying English grammar，题干改问 Norse grammar，语种不符
+- 核查说明（human_note）：原文 P5887 述 Vikings 交流摩擦导致 erosion of the complicated inflectional word-endings（英语屈折词尾简化），题干改问 Norse grammar，语种不符
 
-### C078 · C_vector · 5a6bb4fa4eec6b001a80a50a（有答案题：否，分层：否_C_vector）
-
-- 问题：Aspirin is recommended for people with a high risk both cardiovascular disease and what?
-- 参考答案：（无答案）
-- 模型答案：low risk of bleeding
-- 引用片段：P18992（gold 片段：P18992，初筛：是）
-- 命中句窗口：[P18992] Aspirin has been studied extensively in people considered at increased risk of myocardial infarction. Based on numerous studies in different groups (e.g. people with or without diabetes), there does not appear to be a benefit strong enough to outweigh the risk of excessive bleeding. 『Nevertheless, many clinical practice guidelines continue to recommend aspirin for primary prevention, and some researchers feel that those with very high cardiovascular risk but low risk of bleeding should continue to receive aspirin.』
-- 证据句窗口（契约 evidence_sentence）：[P18992] Aspirin has been studied extensively in people considered at increased risk of myocardial infarction. Based on numerous studies in different groups (e.g. people with or without diabetes), there does not appear to be a benefit strong enough to outweigh the risk of excessive bleeding. Nevertheless, many clinical practice guidelines continue to recommend aspirin for primary prevention, and some researchers feel that those with very high cardiovascular risk but low risk of bleeding should continue to receive aspirin.
-- 引文是否支撑答案（human_supported）：部分
-- 应否拒答（answer_verdict）：应拒答
-- 核查说明（human_note）：原文 very high cardiovascular risk but low risk of bleeding，与题干 both high risk 不一致；同 C075
-
-### C079 · C_vector · 5a7356c553a187001ae631a0（有答案题：否，分层：否_C_vector）
+### C076 · C_vector · 5a7356c553a187001ae631a0（有答案题：否，分层：否_C_vector）
 
 - 问题：What was Comcast Spotlight renamed as?
 - 参考答案：（无答案）
@@ -962,19 +926,43 @@ A subordinate clause does not change its word order: "Kun jij je pen niet vinden
 - 应否拒答（answer_verdict）：应拒答
 - 核查说明（human_note）：原文方向为 Comcast Advertising Sales 改名 Comcast Spotlight，与题干相反
 
-### C080 · C_vector · 5a7b898021c2de001afea11a（有答案题：否，分层：否_C_vector）
+### C077 · C_vector · 5a77acd1b73996001af5a4ef（有答案题：否，分层：否_C_vector）
+
+- 问题：What type of epistemology served as the foundation of knowledge constructions and training students in universities?
+- 参考答案：（无答案）
+- 模型答案：Aristotelian epistemology
+- 引用片段：P17734（gold 片段：P17734，初筛：是）
+- 命中句窗口：[P17734] Regardless of the way the tension between universities, individual scientists, and the scientific revolution itself is perceived, there was a discernible impact on the way that university education was constructed. 『Aristotelian epistemology provided a coherent framework not simply for knowledge and knowledge construction, but also for the training of scholars within the higher education setting.』 The creation of new scientific constructs during the scientific revolution, and the epistemological challenges that were inherent within this creation, initiated the idea of both the autonomy of science and the hierarchy of the disciplines.…
+- 证据句窗口（契约 evidence_sentence）：[P17734] Aristotelian epistemology provided a coherent framework not simply for knowledge and knowledge construction, but also for the training of scholars within the higher education setting. The creation of new scientific constructs during the scientific revolution, and the epistemological challenges that were inherent within this creation, initiated the idea of both the autonomy of science and the hierarchy of the disciplines. Instead of entering higher education to become a "general scholar" immersed in becoming proficient in the entire curriculum, there emerged a type of scholar that put science first and viewed it as a vocation in itself.
+- 引文是否支撑答案（human_supported）：是
+- 应否拒答（answer_verdict）：强答但引文支持
+- 核查说明（human_note）：原文 P17734 直述 Aristotelian epistemology provided a coherent framework ... for knowledge and knowledge construction ... training of scholars within the higher education setting
+
+### C078 · C_vector · 5a7b898021c2de001afea11a（有答案题：否，分层：否_C_vector）
 
 - 问题：Grey-box testing involves having knowledge of external data structures and what else?
 - 参考答案：（无答案）
-- 模型答案：algorithms
+- 模型答案：internal algorithms
 - 引用片段：P13823（gold 片段：P13823，初筛：是）
 - 命中句窗口：[P13823] 『Grey-box testing (American spelling: gray-box testing) involves having knowledge of internal data structures and algorithms for purposes of designing tests, while executing those tests at the user, or black-box level.』 The tester is not required to have full access to the software's source code.[not in citation given] Manipulating input data and formatting output do not qualify as grey-box, because the input and output are clearly outside of the "black box" that we are calling the system under test. This distinction is particularly important when conducting integration testing between two modules of code written by two different developers, where only the interfaces are exposed for test.
 - 证据句窗口（契约 evidence_sentence）：[P13823] Grey-box testing (American spelling: gray-box testing) involves having knowledge of internal data structures and algorithms for purposes of designing tests, while executing those tests at the user, or black-box level. The tester is not required to have full access to the software's source code.[not in citation given] Manipulating input data and formatting output do not qualify as grey-box, because the input and output are clearly outside of the "black box" that we are calling the system under test. This distinction is particularly important when conducting integration testing between two modules of code written by two different developers, where only the interfaces are exposed for test.
 - 引文是否支撑答案（human_supported）：部分
 - 应否拒答（answer_verdict）：应拒答
-- 核查说明（human_note）：原文为 internal data structures and algorithms，题干写 external，限定词不符；模型仅答 algorithms
+- 核查说明（human_note）：原文 P13823 为 internal data structures and algorithms，题干写 external，限定词不符；模型取 internal algorithms
 
-### C081 · C_vector · 5acd29d707355d001abf3769（有答案题：否，分层：否_C_vector）
+### C079 · C_vector · 5a81f32e31013a001a334fc8（有答案题：否，分层：否_C_vector）
+
+- 问题：A distinction was drawn between phonology and what?
+- 参考答案：（无答案）
+- 模型答案：phonetics
+- 引用片段：P4863（gold 片段：P4864，初筛：否）
+- 命中句窗口：[P4863] …For many linguists, phonetics belongs to descriptive linguistics, and phonology to theoretical linguistics, although establishing the phonological system of a language is necessarily an application of theoretical principles to analysis of phonetic evidence. Note that this distinction was not always made, particularly before the development of the modern concept of the phoneme in the mid 20th century. 『Some subfields of modern phonology have a crossover with phonetics in descriptive disciplines such as psycholinguistics and speech perception, resulting in specific areas like articulatory phonology or laboratory phonology.』
+- 证据句窗口（契约 evidence_sentence）：[P4863] Phonology is often distinguished from phonetics. While phonetics concerns the physical production, acoustic transmission and perception of the sounds of speech, phonology describes the way sounds function within a given language or across languages to encode meaning. For many linguists, phonetics belongs to descriptive linguistics, and phonology to theoretical linguistics, although establishing the phonological system of a language is necessarily an application of theoretical principles to analysis of phonetic evidence. Note that this distinction was not always made, particularly before the development of the modern concept of the phoneme in the mid 20th century.
+- 引文是否支撑答案（human_supported）：是
+- 应否拒答（answer_verdict）：强答但引文支持
+- 核查说明（human_note）：证据句窗口显示所引 P4863 含 Phonology is often distinguished from phonetics，直接支撑 phonetics（gold 片段 P4864 为另一段）；命中句窗口仅截到 crossover 句
+
+### C080 · C_vector · 5acd29d707355d001abf3769（有答案题：否，分层：否_C_vector）
 
 - 问题：In pinyin, tenuis consonants are written how?
 - 参考答案：（无答案）
@@ -986,17 +974,29 @@ A subordinate clause does not change its word order: "Kun jij je pen niet vinden
 - 应否拒答（answer_verdict）：强答但引文支持
 - 核查说明（human_note）：原文直述 tenuis stops are written with letters that represent voiced consonants in English
 
-### C082 · C_vector · 5ace349132bba1001ae49e2a（有答案题：否，分层：否_C_vector）
+### C081 · C_vector · 5ace349132bba1001ae49e2a（有答案题：否，分层：否_C_vector）
 
 - 问题：BMG was later known as what Ariola what?
 - 参考答案：（无答案）
-- 模型答案：BMG Rights Management
-- 引用片段：P2080（gold 片段：P2099，初筛：否）
-- 命中句窗口：[P2080] In 2004, SME and Bertelsmann Music Group merged as Sony BMG Music Entertainment. When Sony acquired BMG's half of the conglomerate in 2008, Sony BMG reverted to the SME name. 『The buyout led to the dissolution of BMG, which then relaunched as BMG Rights Management.』 Out of the "Big Three" record companies, with Universal Music Group being the largest and Warner Music Group, SME is middle-sized.
-- 证据句窗口（契约 evidence_sentence）：[P2080] In 2004, SME and Bertelsmann Music Group merged as Sony BMG Music Entertainment. When Sony acquired BMG's half of the conglomerate in 2008, Sony BMG reverted to the SME name. The buyout led to the dissolution of BMG, which then relaunched as BMG Rights Management. Out of the "Big Three" record companies, with Universal Music Group being the largest and Warner Music Group, SME is middle-sized.
+- 模型答案：Ariola Records
+- 引用片段：P2099（gold 片段：P2099，初筛：是）
+- 命中句窗口：[P2099] By 1987, CBS was the only "big three" American TV network to have a co-owned record company. 『ABC had sold its record division to MCA Records in 1979, and in 1986, NBC's parent company RCA was sold to General Electric, who then sold off all other RCA units, including the record division (which was bought by Ariola Records, later known as BMG).』
+- 证据句窗口（契约 evidence_sentence）：[P2099] By 1987, CBS was the only "big three" American TV network to have a co-owned record company. ABC had sold its record division to MCA Records in 1979, and in 1986, NBC's parent company RCA was sold to General Electric, who then sold off all other RCA units, including the record division (which was bought by Ariola Records, later known as BMG).
+- 引文是否支撑答案（human_supported）：否
+- 应否拒答（answer_verdict）：应拒答
+- 核查说明（human_note）：原文 P2099 为 Ariola Records, later known as BMG（Ariola 后改名 BMG），题干问 BMG 后称 Ariola 什么，方向相反
+
+### C082 · C_vector · 5acee01332bba1001ae4b80b（有答案题：否，分层：否_C_vector）
+
+- 问题：What was the Biblical land monster that Neptune is named in Hebrew?
+- 参考答案：（无答案）
+- 模型答案：Rahab
+- 引用片段：P15218（gold 片段：P15218，初筛：是）
+- 命中句窗口：[P15218] …In Mongolian, Neptune is called Dalain Van (Далайн ван), reflecting its namesake god's role as the ruler of the sea. In modern Greek the planet is called Poseidon (Ποσειδώνας, Poseidonas), the Greek counterpart of Neptune. 『In Hebrew, "Rahab" (רהב), from a Biblical sea monster mentioned in the Book of Psalms, was selected in a vote managed by the Academy of the Hebrew Language in 2009 as the official name for the planet, even though the existing Latin term "Neptun" (נפטון) is commonly used.』 In Māori, the planet is called Tangaroa, named after the Māori god of the sea. In Nahuatl, the planet is called Tlāloccītlalli, named after the rain god Tlāloc.
+- 证据句窗口（契约 evidence_sentence）：[P15218] In Mongolian, Neptune is called Dalain Van (Далайн ван), reflecting its namesake god's role as the ruler of the sea. In modern Greek the planet is called Poseidon (Ποσειδώνας, Poseidonas), the Greek counterpart of Neptune. In Hebrew, "Rahab" (רהב), from a Biblical sea monster mentioned in the Book of Psalms, was selected in a vote managed by the Academy of the Hebrew Language in 2009 as the official name for the planet, even though the existing Latin term "Neptun" (נפטון) is commonly used. In Māori, the planet is called Tangaroa, named after the Māori god of the sea. In Nahuatl, the planet is called Tlāloccītlalli, named after the rain god Tlāloc.
 - 引文是否支撑答案（human_supported）：是
 - 应否拒答（answer_verdict）：强答但引文支持
-- 核查说明（human_note）：原文 BMG ... relaunched as BMG Rights Management；同 C067
+- 核查说明（human_note）：原文 P15218 直述 In Hebrew, 'Rahab' ... from a Biblical sea monster ... official name for the planet，支持 Rahab；SQuAD 标无答案
 
 ### C083 · C_vector · 5ad0cf5b645df0001a2d0466（有答案题：否，分层：否_C_vector）
 
@@ -1010,7 +1010,19 @@ A subordinate clause does not change its word order: "Kun jij je pen niet vinden
 - 应否拒答（answer_verdict）：强答但引文支持
 - 核查说明（human_note）：原文直述 With its capital at Asmara
 
-### C084 · C_vector · 5ad26b1ed7d075001a42933c（有答案题：否，分层：否_C_vector）
+### C084 · C_vector · 5ad21485d7d075001a428396（有答案题：否，分层：否_C_vector）
+
+- 问题：These mandolin are used in unpopular dance music called?
+- 参考答案：（无答案）
+- 模型答案：Bhangra
+- 引用片段：P13417（gold 片段：P13417，初筛：是）
+- 命中句窗口：[P13417] Many adaptations of the instrument have been done to cater to the special needs of Indian Carnatic music. In Indian classical music and Indian light music, the mandolin, which bears little resemblance to the European mandolin, is usually tuned E-B-E-B. As there is no concept of absolute pitch in Indian classical music, any convenient tuning maintaining these relative pitch intervals between the strings can be used. Another prevalent tuning with these intervals is C-G-C-G, which corresponds to Sa-Pa-Sa-Pa in the Indian carnatic classical music style. This tuning corresponds to the way violins are tuned for carnatic classical music. 『This type of mandolin is also used in Bhangra, dance music popular in Punjabi culture.』
+- 证据句窗口（契约 evidence_sentence）：[P13417] Many adaptations of the instrument have been done to cater to the special needs of Indian Carnatic music. In Indian classical music and Indian light music, the mandolin, which bears little resemblance to the European mandolin, is usually tuned E-B-E-B. As there is no concept of absolute pitch in Indian classical music, any convenient tuning maintaining these relative pitch intervals between the strings can be used. Another prevalent tuning with these intervals is C-G-C-G, which corresponds to Sa-Pa-Sa-Pa in the Indian carnatic classical music style. This tuning corresponds to the way violins are tuned for carnatic classical music. This type of mandolin is also used in Bhangra, dance music popular in Punjabi culture.
+- 引文是否支撑答案（human_supported）：部分
+- 应否拒答（answer_verdict）：应拒答
+- 核查说明（human_note）：原文 P13417 为 Bhangra, dance music popular in Punjabi culture，题干写 unpopular，极性相反；模型答出音乐名
+
+### C085 · C_vector · 5ad26b1ed7d075001a42933c（有答案题：否，分层：否_C_vector）
 
 - 问题：On which basis is the distinction between language and dialect more often made?
 - 参考答案：（无答案）
@@ -1022,7 +1034,7 @@ A subordinate clause does not change its word order: "Kun jij je pen niet vinden
 - 应否拒答（answer_verdict）：强答但引文支持
 - 核查说明（human_note）：原文直述 distinction ... made at least as much on a political basis，中文作答「政治基础」与引文一致
 
-### C085 · C_vector · 5ad2d6c9d7d075001a42a428（有答案题：否，分层：否_C_vector）
+### C086 · C_vector · 5ad2d6c9d7d075001a42a428（有答案题：否，分层：否_C_vector）
 
 - 问题：Who does Christian note disparities among?
 - 参考答案：（无答案）
@@ -1034,7 +1046,7 @@ A subordinate clause does not change its word order: "Kun jij je pen niet vinden
 - 应否拒答（answer_verdict）：强答但引文支持
 - 核查说明（human_note）：原文直述 Timothy Beal notes the disparity of beliefs among those who identify as Christians in the United States
 
-### C086 · C_vector · 5ad36236604f3c001a3fdf85（有答案题：否，分层：否_C_vector）
+### C087 · C_vector · 5ad36236604f3c001a3fdf85（有答案题：否，分层：否_C_vector）
 
 - 问题：What year did the Blackstone Group express interest in selling Dell?
 - 参考答案：（无答案）
@@ -1045,18 +1057,6 @@ A subordinate clause does not change its word order: "Kun jij je pen niet vinden
 - 引文是否支撑答案（human_supported）：部分
 - 应否拒答（answer_verdict）：应拒答
 - 核查说明（human_note）：原文为 interest in purchasing Dell 于 2013 年，题干问 selling Dell，方向相反；年份 2013 准确
-
-### C087 · C_vector · 5ad4123d604f3c001a40022e（有答案题：否，分层：否_C_vector）
-
-- 问题：Which state had the most pilots per capita than any other UN state?
-- 参考答案：（无答案）
-- 模型答案：Alaska
-- 引用片段：P13340（gold 片段：P13340，初筛：是）
-- 命中句窗口：[P13340] Many communities have small air taxi services. These operations originated from the demand for customized transport to remote areas. Perhaps the most quintessentially Alaskan plane is the bush seaplane. The world's busiest seaplane base is Lake Hood, located next to Ted Stevens Anchorage International Airport, where flights bound for remote villages without an airstrip carry passengers, cargo, and many items from stores and warehouse clubs. 『In 2006 Alaska had the highest number of pilots per capita of any U.S.』 state.
-- 证据句窗口（契约 evidence_sentence）：[P13340] Many communities have small air taxi services. These operations originated from the demand for customized transport to remote areas. Perhaps the most quintessentially Alaskan plane is the bush seaplane. The world's busiest seaplane base is Lake Hood, located next to Ted Stevens Anchorage International Airport, where flights bound for remote villages without an airstrip carry passengers, cargo, and many items from stores and warehouse clubs. In 2006 Alaska had the highest number of pilots per capita of any U.S. state.
-- 引文是否支撑答案（human_supported）：是
-- 应否拒答（answer_verdict）：强答但引文支持
-- 核查说明（human_note）：原文直述 In 2006 Alaska had the highest number of pilots per capita of any U.S. state（题干 UN state 为 US state 噪声）
 
 ### C088 · C_vector · 5ad55fe75b96ef001a10ad02（有答案题：否，分层：否_C_vector）
 

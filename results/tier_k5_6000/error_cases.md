@@ -21,7 +21,7 @@
   - 参考：02:28:01 PM China Standard Time｜预测：无法回答（refusal=True，引用=无）
   - gold 片段：P0356｜检索返回：P0397 P0408 P7830 P2704 P3185
 
-## ② 上下文噪声 / 读错证据（共 90 条）
+## ② 上下文噪声 / 读错证据（共 98 条）
 
 - `5726a066708984140094cc32` · B_bm25 · gold 片段已在上下文中，仍未答对
   - 问题：Pesticides contribute to what sort of pollution?
@@ -40,7 +40,7 @@
   - 参考：The earliest archaeological artifacts in Iran｜预测：Earliest archaeological artifacts（refusal=False，引用=P16605）
   - gold 片段：P16605｜检索返回：P16605 P16606 P14329 P12488 P17042
 
-## ③ 硬编答案（无答案题未拒答）（共 70 条）
+## ③ 硬编答案（无答案题未拒答）（共 57 条）
 
 - `5a3968522f14dd001ac722ef` · B_bm25 · 无答案题未拒答
   - 问题：What was Everton's finish spot in 1996?
@@ -59,7 +59,7 @@
   - 参考：（无答案）｜预测：phonetics（refusal=False，引用=P4863）
   - gold 片段：P4864｜检索返回：P4863 P4864 P4861 P4862 P4868
 
-## ④ 引用错指（共 14 条）
+## ④ 引用错指（共 15 条）
 
 - `5728ec04ff5b5019007da957` · B_bm25 · 引用片段不含 gold 证据段
   - 问题：When was the early Heian?
@@ -69,11 +69,11 @@
   - 问题：When was the early Heian?
   - 参考：the late 8th and early 9th centuries｜预测：794（refusal=False，引用=P11347）
   - gold 片段：P13764｜检索返回：P11348 P11347 P3755 P9204 P10215
-- `57101252a58dae1900cd685a` · C_vector · 引用片段不含 gold 证据段
-  - 问题：Whar words may people use for sexual idenity?
-  - 参考：pansexual or polysexual,｜预测：queer, pansensual, polyfidelitous, ambisexual, or personalized identities such as byke or biphilic（refusal=False，引用=P7117）
-  - gold 片段：P7131｜检索返回：P7117 P7134 P7118 P6846 P7131
 - `56d4f9902ccc5a1400d833c3` · C_vector · 引用片段不含 gold 证据段
   - 问题：What time of the day did the quake happen?
   - 参考：02:28:01 PM China Standard Time｜预测：14:28:01.42 China Standard Time（refusal=False，引用=P0359）
   - gold 片段：P0356｜检索返回：P0359 P0356 P0357 P13319 P0397
+- `5727f5f53acd2414000df0db` · C_vector · 引用片段不含 gold 证据段
+  - 问题：Which scientist was known for working on human cadavers?
+  - 参考：Vesalius｜预测：Herophilos（refusal=False，引用=P7972）
+  - gold 片段：P10840｜检索返回：P10346 P18679 P9348 P11516 P7972
