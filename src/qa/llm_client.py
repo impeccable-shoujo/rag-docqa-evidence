@@ -67,6 +67,17 @@ def compute_cost(prompt_tokens, completion_tokens, cache_hit_tokens, pricing):
     return round(cost, 8)
 
 
+class ContentFilterError(RuntimeError):
+    """输入/输出触发平台内容审核（HTTP 400），重试无意义，交由上层按统一规则兜底。"""
+
+
+def is_content_filter_error(exc):
+    msg = str(exc).lower()
+    if "inappropriate content" in msg or "data_inspection_failed" in msg or "datainspectionfailed" in msg:
+        return True
+    return "content_filter" in msg or "content filter" in msg
+
+
 class LLMClient:
     def __init__(self, config, env=None, api_key=None):
         env = os.environ if env is None else env
@@ -122,6 +133,9 @@ class LLMClient:
                     ),
                 }
             except Exception as exc:  # 网络抖动 / 限流 / 空响应统一重试
+                if is_content_filter_error(exc):
+                    # 平台内容审核拦截属于确定性失败，重试无意义
+                    raise ContentFilterError(str(exc)) from exc
                 last_err = exc
                 if attempt < self.max_retries:
                     time.sleep(min(2 ** attempt, 8))
