@@ -2,7 +2,7 @@
 
 共抽取 40 条 B/C 作答（非拒答、带引用编号）样本，`auto_cited_is_gold` 为按 gold 片段编号的初筛结果，不能替代人工判断；人工核查口径是看 `cited_evidence_excerpt` 中片段原文是否真的支撑 `model_answer`，在 CSV 的 `human_supported` 列填「是 / 否 / 部分」并在 `human_note` 写理由。
 
-**人工核查汇总**：已判定 40 / 40 条，其中支持（是）34 条、部分支持 4 条、不支持（否）2 条、待填 0 条；支持率（是+部分）95.0%，严格支持率（是）85.0%。
+**人工核查汇总**：已判定 40 / 40 条，其中支持（是）35 条、部分支持 2 条、不支持（否）3 条、待填 0 条；支持率（是+部分）92.5%，严格支持率（是）87.5%。
 
 ### C001 · B_bm25 · 5a6687f8f038b7001ab0bf64（有答案题：否）
 
@@ -11,8 +11,8 @@
 - 模型答案：human eye
 - 引用片段：P9641（gold 片段：P9641，初筛：是）
 - 片段原文节选：[P9641] Lossy data compression is the converse of lossless data compression. In these schemes, some loss of information is acceptable. Dropping nonessential detail from the data source can save storage space. Lossy data compression schemes are designed by research on how people perceive the data in question. For example, the h
-- 人工核查结论：部分
-- 核查说明：片段确有 the human eye is more sensitive to ... luminance than ... color，但题干的 reducing size 语境无法由该句直接支撑；该题在 SQuAD 2.0 标为无答案，属强答
+- 人工核查结论：是
+- 核查说明：片段确有 the human eye is more sensitive to subtle variations in luminance than variations in color，直接支撑模型答案 human eye；题干 reducing size 语境为改写、该题在 SQuAD 2.0 标为无答案，属强答，另记不计入引用支持度
 
 ### C002 · B_bm25 · 56f9914a9b226e1400dd15ae（有答案题：是）
 
@@ -282,8 +282,8 @@ In the Dutch equivalent of a wh-question the word order is: interrogative pronou
 - 模型答案：The earliest date for Easter
 - 引用片段：P6015（gold 片段：P6015，初筛：是）
 - 片段原文节选：[P6015] In addition to the change in the mean length of the calendar year from 365.25 days (365 days 6 hours) to 365.2425 days (365 days 5 hours 49 minutes 12 seconds), a reduction of 10 minutes 48 seconds per year, the Gregorian calendar reform also dealt with the accumulated difference between these lengths. The canonical Ea
-- 人工核查结论：部分
-- 核查说明：原文 the earliest date for Easter was fixed at 22 March；问题问 latest，方向相反，无答案题强答
+- 人工核查结论：否
+- 核查说明：原文 the earliest date for Easter was fixed at 22 March，与问题问 latest 及模型答案方向相反，与 C008/C021 同判否；无答案题强答
 
 ### C029 · B_bm25 · 573072ae396df91900096112（有答案题：是）
 
