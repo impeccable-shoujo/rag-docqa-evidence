@@ -3,6 +3,7 @@ __pycache__/
 .env
 data/raw/
 results/cache/
+results/_mock/
 .venv/
 *.egg-info/
 results/_mock/
